@@ -1,0 +1,84 @@
+##TEST EXECUTION LOG
+
+[INFO] Repository: https://github.com/kimxuyen03/ambulance--route-optimization
+[INFO] Remote: origin
+[INFO] Current branch: main
+[INFO] Python version: 3.13.7
+[INFO] Virtual environment: .venv
+[INFO] Latest commit identified during audit: 61c3ebe (Merge PR #4)
+----------------------------------------------------------------
+[INFO] PHASE 1: REPOSITORY AUDIT
+[INFO] Checking Git repository configuration...
+[PASS] Current branch: main
+[PASS] Local main is up to date with origin/main.
+[PASS] Working tree is clean.
+[PASS] No uncommitted changes detected.
+
+[INFO] Checking Git branches...
+[PASS] Branch found: main
+[PASS] Branch found: buoi2-integration
+[PASS] Branch found: n3-buoi2-time-routing
+
+[INFO] Checking repository structure...
+[PASS] src/
+[PASS] src/algorithms/
+[PASS] src/api/
+[PASS] tests/
+[PASS] docs/
+[PASS] static/
+[PASS] templates/
+[PASS] main.py
+[PASS] hanoi.osm.pbf
+
+[WARN] Python cache files (__pycache__/*.pyc) are tracked by Git.
+[WARN] These files should be excluded from version control.
+[PENDING] Python cache cleanup requires coordination with the repository owner.
+----------------------------------------------------------------
+[INFO] PHASE 2: REGRESSION TEST
+[INFO] Dataset tests: ENABLED
+[INFO] Executing regression tests...
+
+[COMMAND] python -B -m unittest discover -s tests -v
+
+[RESULT] Total tests: 40
+[PASS] Passed: 40
+[RESULT] Failed: 0
+[RESULT] Errors: 0
+[RESULT] Execution time: 80.142 seconds
+
+[PASS] REGRESSION TEST: ALL 40 TESTS PASSED.
+----------------------------------------------------------------
+[INFO] PHASE 3: API SMOKE TEST
+[INFO] Starting API smoke tests...
+
+[PASS] Endpoint: /api/test-cases
+[INFO] Returned test cases: TC01, TC02, TC03
+
+[PASS] Endpoint: /api/traffic-scenarios
+[INFO] Congestion scenarios returned successfully.
+[INFO] Road closure scenarios returned successfully.
+
+[PASS] Endpoint: /api/nearest
+[INFO] Nearest node: node_14233136894
+[INFO] Distance: Approximately 11.06 meters.
+
+[WARN] Endpoint: /api/network/status
+[PENDING] Recheck endpoint after starting the API server.
+-------------------------------------------------------------
+[INFO] PHASE 4: OUTSTANDING ISSUES
+
+[WARN] Python cache files are tracked by Git.
+
+[INFO] FINAL TEST SUMMARY
+
+[PASS] Repository basic audit completed.
+[PASS] Git history, branches and repository structure verified.
+[PASS] Regression tests: 40/40 passed.
+[PASS] API smoke tests: 3 endpoints passed.
+
+[PENDING] Network status endpoint verification.
+[PENDING] Python cache cleanup.
+[INFO] Overall status: PARTIALLY COMPLETED
+[INFO] Test execution date: 16/12/2026
+----------------------------------------------------------------
+END OF LOG

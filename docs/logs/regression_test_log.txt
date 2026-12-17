@@ -1,0 +1,50 @@
+(.venv) PS C:\Users\Admin\Documents\AI\ambulance> $env:RUN_DATASET_TESTS='1'
+>> python -B -m unittest discover -s tests -v
+C:\Users\Admin\Documents\AI\ambulance\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_invalid_inputs_are_422 (test_api.ApiTests.test_invalid_inputs_are_422) ... ok
+test_loading_error_and_nearest (test_api.ApiTests.test_loading_error_and_nearest) ... ok
+test_page_and_assets (test_api.ApiTests.test_page_and_assets) ... ok
+test_route_speed_and_default (test_api.ApiTests.test_route_speed_and_default) ... ok
+test_same_node_and_no_route (test_api.ApiTests.test_same_node_and_no_route) ... ok
+test_test_cases_endpoint_returns_data (test_api.ApiTests.test_test_cases_endpoint_returns_data) ... ok
+test_peak_traffic_events_on_all_hospital_routes (test_dataset.DatasetTests.test_peak_traffic_events_on_all_hospital_routes) ... ok
+test_seeded_road_closures_on_all_hospital_routes (test_dataset.DatasetTests.test_seeded_road_closures_on_all_hospital_routes) ... ok
+test_three_scenarios_through_api (test_dataset.DatasetTests.test_three_scenarios_through_api) ... ok
+test_build_graph_preserves_osm_directions_and_filters_nonroads (test_osm_graph.OsmGraphTests.test_build_graph_preserves_osm_directions_and_filters_nonroads) ... ok
+test_resolve_graph_fetches_and_reuses_fresh_cache (test_osm_graph.OsmGraphTests.test_resolve_graph_fetches_and_reuses_fresh_cache) ... ok
+test_resolve_graph_uses_bundled_graph_when_overpass_is_unavailable (test_osm_graph.OsmGraphTests.test_resolve_graph_uses_bundled_graph_when_overpass_is_unavailable) ... WARNING:root:Overpass is unavailable; using bundled OSM graph: <urlopen error offline>
+ok
+test_cache_round_trip_and_invalidation (test_routing.RoutingTests.test_cache_round_trip_and_invalidation) ... ok
+test_direction_and_unreachable_route (test_routing.RoutingTests.test_direction_and_unreachable_route) ... ok
+test_disconnected_components_have_no_route (test_routing.RoutingTests.test_disconnected_components_have_no_route) ... ok
+test_eta_overflow_is_rejected (test_routing.RoutingTests.test_eta_overflow_is_rejected) ... ok
+test_eta_uses_graph_edges_at_fixed_speed (test_routing.RoutingTests.test_eta_uses_graph_edges_at_fixed_speed) ... ok
+test_existing_api_handler_reports_no_route (test_routing.RoutingTests.test_existing_api_handler_reports_no_route) ... ok
+test_existing_api_handler_returns_eta (test_routing.RoutingTests.test_existing_api_handler_returns_eta) ... ok
+test_explicit_speed_survives_one_way_roads (test_routing.RoutingTests.test_explicit_speed_survives_one_way_roads) ... ok
+test_invalid_speed (test_routing.RoutingTests.test_invalid_speed) ... ok
+test_parallel_edges_and_algorithms_agree (test_routing.RoutingTests.test_parallel_edges_and_algorithms_agree) ... ok
+test_parallel_edges_preserve_id_and_metadata (test_routing.RoutingTests.test_parallel_edges_preserve_id_and_metadata) ... ok
+test_same_node (test_routing.RoutingTests.test_same_node) ... ok
+test_snap_excludes_nodes_without_roads (test_routing.RoutingTests.test_snap_excludes_nodes_without_roads) ... ok
+test_speed_changes_time_without_changing_route (test_routing.RoutingTests.test_speed_changes_time_without_changing_route) ... ok
+test_time_routing_uses_assumed_speed (test_routing.RoutingTests.test_time_routing_uses_assumed_speed) ... ok
+test_zero_cost_edge (test_routing.RoutingTests.test_zero_cost_edge) ... ok
+test_closure_uses_available_candidates_when_some_are_missing (test_traffic_api.TrafficApiTests.test_closure_uses_available_candidates_when_some_are_missing) ... ok
+test_concurrent_scenarios_do_not_mutate_shared_graph (test_traffic_api.TrafficApiTests.test_concurrent_scenarios_do_not_mutate_shared_graph) ... ok
+test_consecutive_scenarios_do_not_mutate_shared_graph (test_traffic_api.TrafficApiTests.test_consecutive_scenarios_do_not_mutate_shared_graph) ... ok
+test_distance_and_time_objectives_are_independent_and_legacy_defaults_to_time (test_traffic_api.TrafficApiTests.test_distance_and_time_objectives_are_independent_and_legacy_defaults_to_time) ... ok
+test_each_tc_uses_12_kmh_on_all_corridor_edges (test_traffic_api.TrafficApiTests.test_each_tc_uses_12_kmh_on_all_corridor_edges) ... ok
+test_scenario_catalog_has_one_peak_jam_for_each_hospital_case (test_traffic_api.TrafficApiTests.test_scenario_catalog_has_one_peak_jam_for_each_hospital_case) ... ok
+test_seeded_closures_block_two_roads_and_keep_other_speeds (test_traffic_api.TrafficApiTests.test_seeded_closures_block_two_roads_and_keep_other_speeds) ... ok
+test_segment_durations_match_individual_speeds_and_sum_to_eta (test_traffic_api.TrafficApiTests.test_segment_durations_match_individual_speeds_and_sum_to_eta) ... ok
+test_time_objective_finds_minimum_time_for_astar_and_dijkstra (test_traffic_api.TrafficApiTests.test_time_objective_finds_minimum_time_for_astar_and_dijkstra) ... ok
+test_traffic_overlay_respects_one_way_event_edge (test_traffic_api.TrafficApiTests.test_traffic_overlay_respects_one_way_event_edge) ... ok
+test_unknown_objective_is_rejected (test_traffic_api.TrafficApiTests.test_unknown_objective_is_rejected) ... ok
+test_unknown_traffic_event_id_is_rejected (test_traffic_api.TrafficApiTests.test_unknown_traffic_event_id_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 80.142s
+
+OK
