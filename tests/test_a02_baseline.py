@@ -38,8 +38,23 @@ class A02BaselineTests(unittest.TestCase):
         )
 
     def test_adapter_respects_one_way_direction(self):
-        result = search(self.graph, "B", "A", CostModel("distance"), "dijkstra")
-        self.assertEqual(result["status"], "no_route")
+        one_way_graph = RoadGraph.from_dict({
+            "nodes": [
+                {"id": "A", "lat": 21.0, "lng": 105.0},
+                {"id": "B", "lat": 21.0, "lng": 105.001},
+            ],
+            "roads": [
+                {"id": "A_to_B", "from": "A", "to": "B",
+                 "distance_km": 0.2, "bidirectional": False},
+            ],
+        })
+        forward = search(one_way_graph, "A", "B",
+                         CostModel("distance"), "dijkstra")
+        backward = search(one_way_graph, "B", "A",
+                          CostModel("distance"), "dijkstra")
+        self.assertEqual(forward["status"], "ok")
+        self.assertEqual(forward["road_ids"], ["A_to_B"])
+        self.assertEqual(backward["status"], "no_route")
 
     def test_distance_cost_model(self):
         result = search(self.graph, "A", "C", CostModel("distance"), "dijkstra")
