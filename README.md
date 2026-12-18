@@ -88,3 +88,47 @@ is polled separately; route requests return only the selected path.
 See [the live API contract](docs/INTERFACE.md) and [integration verification](docs/n2buoi1.md).
 N1 hospital verification sources are still pending. Scenario TC03 snaps its
 start about 385 m; snapping does not establish ambulance access to a hospital.
+
+
+## A03 classical benchmark runner
+
+The A03 runner reads the frozen D03 `cases.json`, `scenarios.json`,
+`event_manifest.json`, and `test_freeze_manifest.json` without regenerating
+or modifying them. It verifies the graph SHA-256 and D03 input checksums,
+then runs Dijkstra, A*, and Weighted A* on the same OD/event/cost input.
+
+The runner validates every returned directed edge, rejects closed edges,
+recomputes route distance and ETA, retains `no_route` cases, and writes raw
+CSV rows including graph/event identifiers and errors. Four repeats over
+90 scenarios and three algorithms produce 1,080 rows.
+
+The D02 snapshot in this repository is currently marked `candidate`.
+It is not an approved official benchmark graph. The explicit
+`--allow-candidate-snapshot` flag is required for internal smoke tests and
+pilot review; outputs from that graph must not be reported as official results.
+
+Example PowerShell smoke run (after extracting the D03 ZIP):
+
+```powershell
+python -m src.runner `
+  --graph "data/hanoi-road-snapshot-candidate-v1/hanoi-road-graph.json" `
+  --d03-dir "C:\path\to\ambulance-d03" `
+  --output "results\a03_smoke.csv" `
+  --allow-candidate-snapshot `
+  --repeats 1 `
+  --limit-scenarios 3
+```
+
+Run all 90 scenarios with four repeats only after the smoke run and data
+approval:
+
+```powershell
+python -m src.runner `
+  --graph "data/hanoi-road-snapshot-candidate-v1/hanoi-road-graph.json" `
+  --d03-dir "C:\path\to\ambulance-d03" `
+  --output "results\a03_classical_raw.csv" `
+  --allow-candidate-snapshot
+```
+
+A*-ML is intentionally not included until D04 supplies a trained model,
+feature schema, and validation evidence.
