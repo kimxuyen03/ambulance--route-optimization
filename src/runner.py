@@ -246,7 +246,8 @@ def run_scenario(
     ]
 
     oracle = rows[0]
-    oracle_reachable = oracle["status"] == "ok"
+    oracle_status = oracle["status"]
+    oracle_reachable = oracle_status == "ok"
     oracle_cost = oracle["cost"] if oracle_reachable else None
     oracle_eta = oracle["eta_s"] if oracle_reachable else None
 
@@ -255,10 +256,14 @@ def run_scenario(
         row["oracle_eta_s"] = oracle_eta
         if row["status"] == "error":
             continue
-        if not oracle_reachable:
+        if oracle_status == "no_route":
             if row["status"] == "ok":
                 row["status"] = "error"
                 row["error"] = "Algorithm found a route while Dijkstra reported no_route"
+            continue
+        if oracle_status == "error":
+            # Keep each algorithm's own outcome. No valid oracle means no gap
+            # can be computed, but it does not invalidate an independent route.
             continue
         if row["status"] == "no_route":
             row["status"] = "error"
