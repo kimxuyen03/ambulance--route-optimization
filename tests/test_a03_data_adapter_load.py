@@ -73,9 +73,18 @@ class D03DatasetLoadTests(unittest.TestCase):
             "graph_sha256": graph_sha,
             "cases_sha256": cases_sha,
             "scenarios_sha256": scenarios_sha,
-            "events": [{}, {}, {}],
+            "total_od_pairs": 1,
+            "total_scenarios": 3,
+            "events": [
+                {"case_id": "case-1", "scenario": "normal"},
+                {"case_id": "case-1", "scenario": "congestion"},
+                {"case_id": "case-1", "scenario": "closure"},
+            ],
         })
         write_json(d03_dir / "test_freeze_manifest.json", {
+            "status": "frozen",
+            "total_od_pairs": 1,
+            "total_scenarios": 3,
             "graph_sha256": graph_sha,
             "file_checksums": {
                 "cases.json": cases_sha,
