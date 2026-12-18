@@ -27,6 +27,8 @@ class DirectedEdge:
     road_id: str
     distance_km: float
     metadata: dict
+    # Stable identifier for one directed arc; compatible with D03 event IDs.
+    edge_id: str = ""
 
 
 class RoadGraph:
@@ -69,9 +71,34 @@ class RoadGraph:
                 raise ValueError(f"Road {road.get('id', index)} has invalid distance")
             road_id = str(road.get("id") or f"road_{index}")
             metadata = dict(road.get("metadata") or {})
-            adjacency[source].append(DirectedEdge(source, target, road_id, distance, metadata))
+
+            # Forward arc: from -> to. Keep the original road-record index
+            # because D03 event IDs are based on this exact input ordering.
+            forward_edge_id = f"{index}:{road_id}:f"
+            adjacency[source].append(
+                DirectedEdge(
+                    source=source,
+                    target=target,
+                    road_id=road_id,
+                    distance_km=distance,
+                    metadata=metadata,
+                    edge_id=forward_edge_id,
+                )
+            )
+
+            # Reverse arc exists only when the source road is bidirectional.
             if road.get("bidirectional", True):
-                adjacency[target].append(DirectedEdge(target, source, road_id, distance, metadata))
+                reverse_edge_id = f"{index}:{road_id}:r"
+                adjacency[target].append(
+                    DirectedEdge(
+                        source=target,
+                        target=source,
+                        road_id=road_id,
+                        distance_km=distance,
+                        metadata=metadata,
+                        edge_id=reverse_edge_id,
+                    )
+                )
 
         if not any(adjacency.values()):
             raise ValueError("D02 graph contains no roads")
@@ -94,13 +121,17 @@ def haversine_km(a: dict, b: dict) -> float:
 
 @dataclass
 class CostModel:
-    """A02 objective costs. Event road IDs are placeholders until D03 is supplied."""
+    """Cost model supporting legacy road IDs and D03 directed-edge IDs."""
 
     objective: str = "distance"
     normal_speed_kmh: float = DEFAULT_SPEED_KMH
     congested_speed_kmh: float = CONGESTED_SPEED_KMH
+    # Legacy A02 event selectors: apply to every direction of a road.
     congested_road_ids: frozenset[str] = frozenset()
     closed_road_ids: frozenset[str] = frozenset()
+    # D03 event selectors: apply only to the specified directed edge.
+    congested_edge_ids: frozenset[str] = frozenset()
+    closed_edge_ids: frozenset[str] = frozenset()
 
     def __post_init__(self):
         if self.objective not in {"distance", "time"}:
@@ -111,16 +142,19 @@ class CostModel:
                 raise ValueError(f"{name} must be finite and positive")
 
     def edge_cost(self, edge: DirectedEdge) -> float | None:
-        if edge.road_id in self.closed_road_ids:
+        if (edge.edge_id in self.closed_edge_ids
+                or edge.road_id in self.closed_road_ids):
             return None
         if self.objective == "distance":
             return edge.distance_km
-        speed = (self.congested_speed_kmh if edge.road_id in self.congested_road_ids
-                 else self.normal_speed_kmh)
-        return edge.distance_km / speed * 3600.0
+        return edge.distance_km / self.edge_speed(edge) * 3600.0
 
     def edge_speed(self, edge: DirectedEdge) -> float:
-        return (self.congested_speed_kmh if edge.road_id in self.congested_road_ids
+        is_congested = (
+            edge.edge_id in self.congested_edge_ids
+            or edge.road_id in self.congested_road_ids
+        )
+        return (self.congested_speed_kmh if is_congested
                 else self.normal_speed_kmh)
 
 
@@ -185,7 +219,7 @@ def search(graph: RoadGraph, start: str, goal: str, model: CostModel,
     runtime_ms = (time.perf_counter() - started) * 1000.0
     if goal not in best_g:
         return {"status": "no_route", "path": [], "road_ids": [],
-                "cost": None, "distance_km": None, "eta_s": None,
+                "edge_ids": [], "cost": None, "distance_km": None, "eta_s": None,
                 "runtime_ms": runtime_ms, "expansions": expansions}
 
     path = [goal]
@@ -204,6 +238,7 @@ def search(graph: RoadGraph, start: str, goal: str, model: CostModel,
                 for edge in chosen_edges)
     return {"status": "ok", "path": path,
             "road_ids": [edge.road_id for edge in chosen_edges],
+            "edge_ids": [edge.edge_id for edge in chosen_edges],
             "cost": best_g[goal], "distance_km": distance_km, "eta_s": eta_s,
             "runtime_ms": runtime_ms, "expansions": expansions}
 
