@@ -156,19 +156,22 @@ class D03Dataset:
         if not isinstance(raw_cases, list) or not isinstance(raw_scenarios, list):
             raise ValueError("D03 cases.json and scenarios.json must contain JSON arrays")
 
+        # Load the large graph exactly once; repeatedly parsing a 13 MB JSON
+        # file for each OD pair would make adapter startup needlessly expensive.
+        graph = RoadGraph.from_json(graph_path)
+        available_node_ids = set(graph.nodes)
         cases: dict[str, dict] = {}
         for case in raw_cases:
             case_id = str(case["id"])
             if case_id in cases:
                 raise ValueError(f"Duplicate D03 case ID: {case_id}")
             start, goal = str(case["start"]), str(case["goal"])
-            if start not in _graph_node_ids(graph_path):
+            if start not in available_node_ids:
                 raise ValueError(f"Case {case_id} has unknown start node {start}")
-            if goal not in _graph_node_ids(graph_path):
+            if goal not in available_node_ids:
                 raise ValueError(f"Case {case_id} has unknown goal node {goal}")
             cases[case_id] = dict(case)
 
-        graph = RoadGraph.from_json(graph_path)
         available_edge_ids = {
             edge.edge_id
             for outgoing in graph.adjacency.values()
@@ -238,8 +241,3 @@ class D03Dataset:
         for scenario in self.scenarios:
             yield self.cases[scenario.case_id], scenario
 
-
-def _graph_node_ids(graph_path: Path) -> set[str]:
-    """Read only node IDs for early OD validation."""
-    data = _read_json(graph_path)
-    return {str(node["id"]) for node in data.get("nodes", [])}
