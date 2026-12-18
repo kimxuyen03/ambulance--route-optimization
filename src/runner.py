@@ -15,7 +15,7 @@ from pathlib import Path
 import time
 from typing import Iterable
 
-from src.a02_baseline import CostModel, RoadGraph, search
+from src.a02_baseline import CostModel, RoadGraph, search, _heuristic_scale
 from src.data_adapter import D03Dataset, D03Scenario
 
 
@@ -134,6 +134,7 @@ def _run_one(
     repeat: int,
     edges: dict[tuple[str, str, str], object],
     event_signature: str | None,
+    heuristic_scale: float | None,
 ) -> dict:
     start, goal = str(case["start"]), str(case["goal"])
     started = time.perf_counter()
@@ -145,6 +146,7 @@ def _run_one(
             model,
             algorithm=algorithm,
             weight=weight,
+            heuristic_scale=heuristic_scale,
         )
         # Measure the whole call, not only the inner queue loop. This includes
         # A02's heuristic-scale preparation and makes overhead visible.
@@ -200,6 +202,8 @@ def run_scenario(
     objective: str = "time",
     weight: float = 1.5,
     event_signature: str | None = None,
+    heuristic_scale: float | None = None,
+    edge_lookup: dict[tuple[str, str, str], object] | None = None,
 ) -> list[dict]:
     """Run Dijkstra, A*, and Weighted A* on one identical input."""
     if repeat < 1:
@@ -208,11 +212,22 @@ def run_scenario(
         raise ValueError("weight must be finite and >= 1")
 
     model = scenario.cost_model(objective=objective)
-    edges = _edge_lookup(graph)
+    edges = edge_lookup if edge_lookup is not None else _edge_lookup(graph)
+    # Direct calls compute the same safe fallback; run_dataset supplies one
+    # graph-wide scale so it is calculated only once for the complete run.
+    if heuristic_scale is None:
+        heuristic_scale = _heuristic_scale(
+            graph,
+            CostModel(
+                objective=objective,
+                normal_speed_kmh=40.0,
+                congested_speed_kmh=12.0,
+            ),
+        )
     rows = [
         _run_one(
             graph, case, scenario, model, algorithm, weight,
-            graph_sha, repeat, edges, event_signature,
+            graph_sha, repeat, edges, event_signature, heuristic_scale,
         )
         for algorithm in ALGORITHMS
     ]
@@ -261,6 +276,13 @@ def run_dataset(
     }
 
     rows: list[dict] = []
+    # The normal-speed lower bound stays admissible after simulated slowdowns
+    # and edge closures: costs only increase or edges disappear.
+    shared_heuristic_scale = _heuristic_scale(
+        dataset.graph,
+        CostModel(objective=objective, normal_speed_kmh=40.0, congested_speed_kmh=12.0),
+    )
+    shared_edge_lookup = _edge_lookup(dataset.graph)
     scenarios: Iterable[D03Scenario] = dataset.scenarios
     if limit_scenarios is not None:
         scenarios = dataset.scenarios[:limit_scenarios]
@@ -279,6 +301,8 @@ def run_dataset(
                     objective=objective,
                     weight=weight,
                     event_signature=signature,
+                    heuristic_scale=shared_heuristic_scale,
+                    edge_lookup=shared_edge_lookup,
                 )
             )
     return rows
