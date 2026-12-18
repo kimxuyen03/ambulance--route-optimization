@@ -32,6 +32,7 @@ CSV_FIELDS = [
     "repeat",
     "status",
     "runtime_ms",
+    "shared_heuristic_prep_ms",
     "expansions",
     "cost",
     "distance_km",
@@ -135,6 +136,7 @@ def _run_one(
     edges: dict[tuple[str, str, str], object],
     event_signature: str | None,
     heuristic_scale: float | None,
+    shared_heuristic_prep_ms: float,
 ) -> dict:
     start, goal = str(case["start"]), str(case["goal"])
     started = time.perf_counter()
@@ -148,8 +150,8 @@ def _run_one(
             weight=weight,
             heuristic_scale=heuristic_scale,
         )
-        # Measure the whole call, not only the inner queue loop. This includes
-        # A02's heuristic-scale preparation and makes overhead visible.
+        # Per-query runtime excludes the one-time graph-wide heuristic setup;
+        # that shared setup cost is reported separately in the raw CSV.
         runtime_ms = (time.perf_counter() - started) * 1000.0
         _validate_result(
             result,
@@ -179,6 +181,9 @@ def _run_one(
         "repeat": repeat,
         "status": status,
         "runtime_ms": runtime_ms,
+        "shared_heuristic_prep_ms": (
+            shared_heuristic_prep_ms if algorithm != "dijkstra" else 0.0
+        ),
         "expansions": result.get("expansions"),
         "cost": result.get("cost"),
         "distance_km": result.get("distance_km"),
@@ -203,6 +208,7 @@ def run_scenario(
     weight: float = 1.5,
     event_signature: str | None = None,
     heuristic_scale: float | None = None,
+    shared_heuristic_prep_ms: float | None = None,
     edge_lookup: dict[tuple[str, str, str], object] | None = None,
 ) -> list[dict]:
     """Run Dijkstra, A*, and Weighted A* on one identical input."""
@@ -216,6 +222,7 @@ def run_scenario(
     # Direct calls compute the same safe fallback; run_dataset supplies one
     # graph-wide scale so it is calculated only once for the complete run.
     if heuristic_scale is None:
+        prep_started = time.perf_counter()
         heuristic_scale = _heuristic_scale(
             graph,
             CostModel(
@@ -224,10 +231,16 @@ def run_scenario(
                 congested_speed_kmh=12.0,
             ),
         )
+        computed_prep_ms = (time.perf_counter() - prep_started) * 1000.0
+        if shared_heuristic_prep_ms is None:
+            shared_heuristic_prep_ms = computed_prep_ms
+    if shared_heuristic_prep_ms is None:
+        shared_heuristic_prep_ms = 0.0
     rows = [
         _run_one(
             graph, case, scenario, model, algorithm, weight,
             graph_sha, repeat, edges, event_signature, heuristic_scale,
+            shared_heuristic_prep_ms,
         )
         for algorithm in ALGORITHMS
     ]
@@ -278,10 +291,12 @@ def run_dataset(
     rows: list[dict] = []
     # The normal-speed lower bound stays admissible after simulated slowdowns
     # and edge closures: costs only increase or edges disappear.
+    heuristic_started = time.perf_counter()
     shared_heuristic_scale = _heuristic_scale(
         dataset.graph,
         CostModel(objective=objective, normal_speed_kmh=40.0, congested_speed_kmh=12.0),
     )
+    shared_heuristic_prep_ms = (time.perf_counter() - heuristic_started) * 1000.0
     shared_edge_lookup = _edge_lookup(dataset.graph)
     scenarios: Iterable[D03Scenario] = dataset.scenarios
     if limit_scenarios is not None:
@@ -302,6 +317,7 @@ def run_dataset(
                     weight=weight,
                     event_signature=signature,
                     heuristic_scale=shared_heuristic_scale,
+                    shared_heuristic_prep_ms=shared_heuristic_prep_ms,
                     edge_lookup=shared_edge_lookup,
                 )
             )
