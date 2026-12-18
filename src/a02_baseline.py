@@ -171,8 +171,14 @@ def _heuristic_scale(graph: RoadGraph, model: CostModel) -> float:
 
 
 def search(graph: RoadGraph, start: str, goal: str, model: CostModel,
-           algorithm: str = "astar", weight: float = 1.0) -> dict:
-    """Run Dijkstra, A*, or Weighted A* and return route plus comparable metrics."""
+           algorithm: str = "astar", weight: float = 1.0,
+           heuristic_scale: float | None = None) -> dict:
+    """Run Dijkstra, A*, or Weighted A* and return route plus comparable metrics.
+
+    A runner may supply a graph-wide lower-bound scale computed once from the
+    unmodified graph. Such a scale remains admissible after edge closures or
+    congestion slowdowns, and avoids rescanning every graph edge per query.
+    """
     start, goal = str(start), str(goal)
     if start not in graph.nodes:
         raise ValueError(f"Unknown start node: {start}")
@@ -185,7 +191,14 @@ def search(graph: RoadGraph, start: str, goal: str, model: CostModel,
     if algorithm != "weighted_astar":
         weight = 1.0
 
-    scale = _heuristic_scale(graph, model) if algorithm != "dijkstra" else 0.0
+    if heuristic_scale is not None:
+        if not math.isfinite(heuristic_scale) or heuristic_scale < 0:
+            raise ValueError("heuristic_scale must be finite and >= 0")
+    scale = (
+        (heuristic_scale if heuristic_scale is not None
+         else _heuristic_scale(graph, model))
+        if algorithm != "dijkstra" else 0.0
+    )
 
     def h(node_id: str) -> float:
         if algorithm == "dijkstra":
