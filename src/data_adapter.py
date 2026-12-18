@@ -103,6 +103,10 @@ class D03Dataset:
         metadata = _read_json(metadata_path)
         freeze = _read_json(required["freeze"])
         event_manifest = _read_json(required["events"])
+        if freeze.get("status") != "frozen":
+            raise ValueError(
+                f"D03 test inputs are not marked frozen: {freeze.get('status')!r}"
+            )
 
         expected_sha = str(freeze.get("graph_sha256", "")).lower()
         metadata_sha = str(metadata.get("sha256", "")).lower()
@@ -155,6 +159,14 @@ class D03Dataset:
         raw_scenarios = _read_json(required["scenarios"])
         if not isinstance(raw_cases, list) or not isinstance(raw_scenarios, list):
             raise ValueError("D03 cases.json and scenarios.json must contain JSON arrays")
+        if freeze.get("total_od_pairs") != len(raw_cases):
+            raise ValueError("D03 frozen OD count does not match cases.json")
+        if freeze.get("total_scenarios") != len(raw_scenarios):
+            raise ValueError("D03 frozen scenario count does not match scenarios.json")
+        if event_manifest.get("total_od_pairs") != len(raw_cases):
+            raise ValueError("D03 event manifest OD count does not match cases.json")
+        if event_manifest.get("total_scenarios") != len(raw_scenarios):
+            raise ValueError("D03 event manifest scenario count does not match scenarios.json")
 
         # Load the large graph exactly once; repeatedly parsing a 13 MB JSON
         # file for each OD pair would make adapter startup needlessly expensive.
@@ -223,8 +235,17 @@ class D03Dataset:
             }
             if seen_pairs != expected_pairs:
                 raise ValueError("Each D03 OD case must have normal, congestion, and closure")
-        if len(scenarios) != len(event_manifest.get("events", [])):
+        manifest_events = event_manifest.get("events", [])
+        if len(scenarios) != len(manifest_events):
             raise ValueError("D03 event manifest count does not match scenarios.json")
+        manifest_pairs = [
+            (str(item.get("case_id")), str(item.get("scenario")))
+            for item in manifest_events
+        ]
+        if len(set(manifest_pairs)) != len(manifest_pairs):
+            raise ValueError("D03 event manifest contains duplicate case/scenario pairs")
+        if set(manifest_pairs) != seen_pairs:
+            raise ValueError("D03 event manifest pairs do not match scenarios.json")
 
         return cls(
             graph=graph,
