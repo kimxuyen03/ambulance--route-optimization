@@ -37,6 +37,21 @@ class A02BaselineTests(unittest.TestCase):
             ["ab_short_slow", "ab_long_fast"],
         )
 
+    def test_directed_edge_ids_are_unique_by_direction(self):
+        forward = [
+            edge for edge in self.graph.adjacency["B"]
+            if edge.road_id == "bc" and edge.source == "B" and edge.target == "C"
+        ]
+        reverse = [
+            edge for edge in self.graph.adjacency["C"]
+            if edge.road_id == "bc" and edge.source == "C" and edge.target == "B"
+        ]
+        self.assertEqual(len(forward), 1)
+        self.assertEqual(len(reverse), 1)
+        self.assertTrue(forward[0].edge_id.endswith(":f"))
+        self.assertTrue(reverse[0].edge_id.endswith(":r"))
+        self.assertNotEqual(forward[0].edge_id, reverse[0].edge_id)
+
     def test_adapter_respects_one_way_direction(self):
         one_way_graph = RoadGraph.from_dict({
             "nodes": [
@@ -55,6 +70,64 @@ class A02BaselineTests(unittest.TestCase):
         self.assertEqual(forward["status"], "ok")
         self.assertEqual(forward["road_ids"], ["A_to_B"])
         self.assertEqual(backward["status"], "no_route")
+
+    def test_closing_one_direction_keeps_reverse_direction_open(self):
+        graph = RoadGraph.from_dict({
+            "nodes": [
+                {"id": "A", "lat": 21.0, "lng": 105.0},
+                {"id": "B", "lat": 21.0, "lng": 105.001},
+            ],
+            "roads": [
+                {
+                    "id": "road_AB",
+                    "from": "A",
+                    "to": "B",
+                    "distance_km": 0.2,
+                    "bidirectional": True,
+                }
+            ],
+        })
+        forward_edge = graph.adjacency["A"][0]
+        reverse_edge = graph.adjacency["B"][0]
+        model = CostModel(
+            objective="distance",
+            closed_edge_ids=frozenset({forward_edge.edge_id}),
+        )
+        forward = search(graph, "A", "B", model, "dijkstra")
+        reverse = search(graph, "B", "A", model, "dijkstra")
+        self.assertEqual(forward["status"], "no_route")
+        self.assertEqual(forward["edge_ids"], [])
+        self.assertEqual(reverse["status"], "ok")
+        self.assertEqual(reverse["edge_ids"], [reverse_edge.edge_id])
+
+    def test_congestion_can_apply_to_one_direction_only(self):
+        graph = RoadGraph.from_dict({
+            "nodes": [
+                {"id": "A", "lat": 21.0, "lng": 105.0},
+                {"id": "B", "lat": 21.0, "lng": 105.001},
+            ],
+            "roads": [
+                {
+                    "id": "road_AB",
+                    "from": "A",
+                    "to": "B",
+                    "distance_km": 0.2,
+                    "bidirectional": True,
+                }
+            ],
+        })
+        forward_edge = graph.adjacency["A"][0]
+        model = CostModel(
+            objective="time",
+            normal_speed_kmh=40,
+            congested_speed_kmh=12,
+            congested_edge_ids=frozenset({forward_edge.edge_id}),
+        )
+        forward = search(graph, "A", "B", model, "dijkstra")
+        reverse = search(graph, "B", "A", model, "dijkstra")
+        self.assertGreater(forward["eta_s"], reverse["eta_s"])
+        self.assertAlmostEqual(forward["eta_s"], 0.2 / 12 * 3600)
+        self.assertAlmostEqual(reverse["eta_s"], 0.2 / 40 * 3600)
 
     def test_distance_cost_model(self):
         result = search(self.graph, "A", "C", CostModel("distance"), "dijkstra")
