@@ -1,0 +1,76 @@
+
+{
+    "snapshot_id": "hanoi-road-snapshot-candidate-v1",
+    "status": "candidate",
+    "description": "Fixed Hanoi road graph for ambulance routing experiments",
+
+    "graph_file": "hanoi-road-graph.json",
+    "file_format": "JSON",
+    "file_size_bytes": 13770058,
+
+    "source": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/",
+    "extraction_service": "Overpass API",
+    "overpass_url": "https://overpass-api.de/api/interpreter",
+    "source_repository": "https://github.com/Anatralmao/ambulance",
+    "source_file": ".cache/osm/hanoi-overpass-graph.json",
+
+    "license": "ODbL 1.0",
+    "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors",
+    "copyright_url": "https://www.openstreetmap.org/copyright",
+
+    "source_file_created_at_utc": "2026-11-10T10:22:53Z",
+    "source_file_modified_at_utc": "2026-11-10T10:22:54Z",
+    "snapshot_created_at_utc": "2026-12-16T12:48:28Z",
+    "osm_data_timestamp_utc": null,
+
+    "coordinate_reference_system": "EPSG:4326",
+    "coordinate_unit": "degree",
+
+    "query_bbox_from_current_code": {
+        "west": 105.8295,
+        "south": 20.9908,
+        "east": 105.8828,
+        "north": 21.0533
+    },
+
+    "query_bbox_verified_for_cached_data": false,
+
+    "observed_bbox": {
+        "west": 105.817391,
+        "south": 20.9828088,
+        "east": 105.895162,
+        "north": 21.0574817
+    },
+
+    "graph_statistics": {
+        "node_count": 37941,
+        "road_record_count": 40901,
+        "one_way_records": 6936,
+        "two_way_records": 33965,
+        "directed_arcs_before_deduplication": 74866,
+        "distance_unit": "kilometer"
+    },
+
+    "validation": {
+        "unique_node_ids": 37941,
+        "duplicate_node_ids": 0,
+        "invalid_road_endpoints": 0,
+        "invalid_distances": 0,
+        "source_and_snapshot_sha256_match": true
+    },
+
+    "checksum_algorithm": "SHA256",
+    "sha256": "7A160BA119536BC9095976A6ED552FFB5618F334F2EA13B207DA593267BDA1B0",
+
+    "notes": [
+        "Snapshot copied without changing the original graph content.",
+        "Traffic conditions used in experiments are simulated.",
+        "The original OSM data extraction timestamp is unknown.",
+        "The query bbox was calculated from the current repository code and has not been independently confirmed for the cached file.",
+        "The observed bbox was calculated directly from all nodes in the snapshot.",
+        "Directed arcs are counted before parallel-edge deduplication.",
+        "Pending team approval for use as the official benchmark dataset."
+    ]
+}
