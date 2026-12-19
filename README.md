@@ -112,8 +112,8 @@ Example PowerShell smoke run (after extracting the D03 ZIP):
 ```powershell
 python -m src.runner `
   --graph "data/hanoi-road-snapshot-candidate-v1/hanoi-road-graph.json" `
-  --d03-dir "C:\path\to\ambulance-d03" `
-  --output "results\a03_smoke.csv" `
+  --d03-dir "C:\\path\\to\\ambulance-d03" `
+  --output "results\\a03_smoke.csv" `
   --allow-candidate-snapshot `
   --repeats 1 `
   --limit-scenarios 3
@@ -125,10 +125,16 @@ approval:
 ```powershell
 python -m src.runner `
   --graph "data/hanoi-road-snapshot-candidate-v1/hanoi-road-graph.json" `
-  --d03-dir "C:\path\to\ambulance-d03" `
-  --output "results\a03_classical_raw.csv" `
+  --d03-dir "C:\\path\\to\\ambulance-d03" `
+  --output "results\\a03_classical_raw.csv" `
   --allow-candidate-snapshot
 ```
+
+The raw run-level output is generated locally as `results/a03_classical_raw.csv`.
+The aggregated results are committed as
+[`results/a03_classical_summary.csv`](results/a03_classical_summary.csv), and the
+full interpretation is available in
+[`docs/A03_CLASSICAL_BENCHMARK_REPORT.md`](docs/A03_CLASSICAL_BENCHMARK_REPORT.md).
 
 A*-ML is intentionally not included until D04 supplies a trained model,
 feature schema, and validation evidence.
