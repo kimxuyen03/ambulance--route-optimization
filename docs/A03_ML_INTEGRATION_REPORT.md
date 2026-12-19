@@ -59,27 +59,93 @@ full benchmark:
 4. test_a02_ml_integration.py – real D04 feature/prediction parity pilot using
    the externally supplied frozen pilot inputs.
 
-## 5. Previous run and reason for rerun
+## 5. Final benchmark result – Run #15
 
-GitHub Actions run
-[50498518060](https://github.com/kimxuyen03/ambulance--route-optimization/actions/runs/50498518060)
-completed successfully on 19 December 2026. That earlier run produced
-1,080 classical rows and 360 A*-ML rows (1,440 total), with zero A*-ML error
-rows. It did not yet separate cumulative feature-extraction and model-inference
-times. It is retained as historical integration evidence only; it must not be
-used as the final 1,350-row benchmark.
+The final run is GitHub Actions
+[Run #15 (50503346201)](https://github.com/kimxuyen03/ambulance--route-optimization/actions/runs/50503346201)
+on commit `7c7a2b9eaeedd77edf3f400c3706a34988adaad8`. The workflow concluded
+**success**. All steps completed, including the three routing/timing regression
+suites, the real D04 integration pilot, the full benchmark, and both artifact
+uploads.
 
-## 6. Updated workflow evidence
+### Run counts
 
-The updated workflow will upload:
-- a03_classical_d03_90scenarios_raw.csv
-- a03_astar_ml_d03_90scenarios_raw.csv
-- a03_full_benchmark_summary.json
-- the D03/D04 package inventory JSON
+| Algorithm | OK | no_route | Errors | Total |
+|---|---:|---:|---:|---:|
+| Dijkstra | 348 | 12 | 0 | 360 |
+| A* | 348 | 12 | 0 | 360 |
+| Weighted A* | 348 | 12 | 0 | 360 |
+| A*-ML | 261 | 9 | 0 | 270 |
+| **Total** | **1,305** | **45** | **0** | **1,350** |
 
-The new run is the authoritative evidence for the 1,350-row target and the
-feature/inference timing distributions. Its result, run URL, and artifact URL
-are to be recorded here after GitHub Actions completes.
+The unreachable cases are three closure scenarios. They are retained as
+`no_route` and are not treated as runtime failures. The summary explicitly
+confirms `total_actual_rows = 1350` and `total_rows_target_met = true`.
+
+### Classical algorithm results
+
+| Metric | Dijkstra | A* | Weighted A* |
+|---|---:|---:|---:|
+| Mean runtime (ms) | 60.33 | 172.53 | 154.35 |
+| P95 runtime (ms) | 134.60 | 211.25 | 170.50 |
+| Mean expansions | 16,782.32 | 4,396.52 | 1,387.46 |
+| Mean empirical gap (%) | 0.00 | 0.00 | 2.03 |
+| Maximum gap (%) | 0.00 | 0.00 | 15.49 |
+
+Runtime values include each algorithm's heuristic preparation as represented by
+the runner. They should not be interpreted as pure priority-queue/search time.
+A* matched Dijkstra's path cost on all 348 reachable runs in this dataset.
+Weighted A* expanded fewer nodes, with an observed route-cost trade-off.
+
+### A*-ML results and new timing fields
+
+| Metric | Result |
+|---|---:|
+| A*-ML rows | 270 |
+| Successful / no_route / errors | 261 / 9 / 0 |
+| Mean total runtime per query | 3,383.71 ms |
+| Median total runtime | 2,416.78 ms |
+| P95 total runtime | 11,859.20 ms |
+| Mean node expansions | 3,805.73 |
+| Mean empirical gap vs Dijkstra | 4.48% |
+| Median / P95 / maximum gap | 2.79% / 12.72% / 34.59% |
+| Total model predictions | 1,137,291 |
+| Mean cumulative inference time per query | 3,100.99 ms |
+| Mean inference time per `model.predict()` | 0.737 ms |
+| Mean cumulative feature extraction per query | 46.84 ms |
+| Mean feature extraction time per call | 0.0112 ms |
+| Non-finite fallbacks | 0 |
+| Negative clamps | 0 |
+
+The `ml_inference_ms` measure accumulates all model calls during one route
+search; `ml_inference_avg_ms` reports the average for one model call.
+Likewise, `feature_extraction_ms` is the cumulative time for one route query,
+and `feature_extraction_avg_ms` is per feature-extraction call. The inference
+count and timing explain most of the A*-ML route runtime: a single prediction is
+sub-millisecond, but thousands of predictions are made per route on this graph.
+
+D04 does not guarantee heuristic admissibility or A*-ML optimality. The
+4.48% mean and 34.59% maximum gaps are empirical measurements on this candidate
+snapshot, not a formal suboptimality guarantee.
+
+### Regression and integration evidence
+
+The workflow ran the focused A02/A03 routing tests and the timing test
+successfully. The real D04 pilot checked nine frozen validation scenarios,
+675 sampled feature rows, and goal-node behaviour. It reported:
+- Feature parity: PASS; maximum feature difference
+  `3.410605131648481e-13`.
+- Prediction parity: PASS; maximum prediction difference `0.0` seconds.
+- `h_ML(goal) = 0`: PASS.
+
+### Final artifacts
+
+- [A03 final benchmark evidence – raw CSVs and summary JSON](https://github.com/kimxuyen03/ambulance--route-optimization/actions/runs/50503346201/artifacts/17316662366)
+- [D03/D04 package inventory](https://github.com/kimxuyen03/ambulance--route-optimization/actions/runs/50503346201/artifacts/17315954146)
+- [Run #15 and complete workflow logs](https://github.com/kimxuyen03/ambulance--route-optimization/actions/runs/50503346201)
+
+The earlier Run #8 (1,440 rows) is historical only. Run #15 is the final
+evidence for the agreed 1,350-row configuration.
 
 ## 7. Constraints and limitations
 
