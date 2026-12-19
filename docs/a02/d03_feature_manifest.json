@@ -1,0 +1,62 @@
+{
+  "manifest_id": "hanoi-feature-schema-v1",
+  "status": "extractor_validated",
+  "graph_sha256": "7a160ba119536bc9095976a6ed552ffb5618f334f2ea13b207da593267bda1b0",
+  "ml_scenarios_sha256": "624efde3596be229d026d35c367f3829358305cdc6bef6c585882ec68cc8e0a5",
+  "label_manifest_sha256": "e817c9495e887b95b4cec7c10701072bd9f05df21b58c1c5e50f999b54823214",
+  "feature_extractor_sha256": "0c4b3fc45c3837d23581a816d4955e21080c5a3d2bbcc8e8288cdb4635b72d21",
+  "feature_order": [
+    "h_geo_s",
+    "delta_lat_deg",
+    "delta_lng_deg",
+    "open_in_degree",
+    "open_out_degree",
+    "mean_out_cost_s",
+    "slow_edge_count",
+    "closed_edge_count",
+    "nearest_affected_edge_km"
+  ],
+  "feature_count": 9,
+  "feature_definitions": {
+    "h_geo_s": "Scaled Haversine time lower bound, seconds",
+    "delta_lat_deg": "Goal latitude minus node latitude, degrees",
+    "delta_lng_deg": "Goal longitude minus node longitude, degrees",
+    "open_in_degree": "Number of incoming open directed edges",
+    "open_out_degree": "Number of outgoing open directed edges",
+    "mean_out_cost_s": "Mean outgoing open edge cost, seconds",
+    "slow_edge_count": "Number of slowed directed edges",
+    "closed_edge_count": "Number of closed directed edges",
+    "nearest_affected_edge_km": "Approximate point-to-segment distance using local projection, km"
+  },
+  "heuristic_scale": 0.999999999999,
+  "normalization": "none",
+  "target": "label_eta_s",
+  "no_open_outgoing_cost_value": 0.0,
+  "no_affected_edge_distance_value": 0.0,
+  "feature_data_generated": false,
+  "traffic_settings": {
+    "scenarios": [
+      "normal",
+      "congestion",
+      "closure"
+    ],
+    "normal_speed_kmh": 40,
+    "congestion_speed_kmh": 12,
+    "max_congestion_edges": 5,
+    "max_closure_edges": 2
+  },
+  "excluded_model_inputs": [
+    "node_id",
+    "goal_id",
+    "case_id",
+    "event_signature",
+    "exact_cost_to_goal",
+    "optimal_route",
+    "reachable_label"
+  ],
+  "validation": {
+    "toy_tests": "PASS",
+    "real_graph_scenarios_tested": 75,
+    "real_graph_tests": "PASS"
+  }
+}
