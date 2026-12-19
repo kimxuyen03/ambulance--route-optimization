@@ -15,7 +15,7 @@ permissions:
 jobs:
   inspect-external-packages:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,6 +39,37 @@ jobs:
 
       - name: Verify ZIP integrity and inventory D03/D04 contents
         run: python -B scripts/a03_external_data_inventory.py /tmp/a03-inputs results/a03_external_package_inventory.json
+
+      - name: Install A03 and D04 runtime dependencies
+        run: |
+          python -m pip install --disable-pip-version-check numpy joblib threadpoolctl scikit-learn==1.10.0
+
+      - name: Validate real D04 integration pilot
+        env:
+          D03_DATA_DIR: /tmp/a03-inputs/d03/ambulance-d03
+          D04_PILOT_DIR: /tmp/a03-inputs/d04/ambulance-d04
+          HANOI_GRAPH_PATH: data/hanoi-road-snapshot-candidate-v1/hanoi-road-graph.json
+        run: python -B -m unittest tests.test_a02_ml_integration -v
+
+      - name: Run complete frozen D03 benchmark and A*-ML comparison
+        run: |
+          python -B scripts/a03_run_full_benchmark.py \
+            --graph data/hanoi-road-snapshot-candidate-v1/hanoi-road-graph.json \
+            --d03-dir /tmp/a03-inputs/d03/ambulance-d03 \
+            --d04-dir /tmp/a03-inputs/d04/ambulance-d04 \
+            --output-dir results/a03-full-benchmark \
+            --repeats 4 \
+            --allow-candidate-snapshot
+
+      - name: Upload benchmark evidence (CSV and summary only; exclude D03/D04 archives and model)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: a03-full-benchmark-evidence
+          path: |
+            results/a03-full-benchmark/*.csv
+            results/a03-full-benchmark/*.json
+          if-no-files-found: warn
 
       - name: Upload package inventory (never upload source ZIPs or model)
         if: always()
