@@ -47,6 +47,12 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check numpy joblib threadpoolctl scikit-learn==1.10.0
 
+      - name: Run routing and ML timing regression tests
+        run: |
+          python -B -m unittest discover -s tests -p "test_a02_ml_search.py" -v
+          python -B -m unittest discover -s tests -p "test_a03_runner.py" -v
+          python -B -m unittest discover -s tests -p "test_a03_ml_timing.py" -v
+
       - name: Validate real D04 integration pilot
         env:
           D03_DATA_DIR: /tmp/a03-inputs/d03/ambulance-d03
@@ -62,6 +68,7 @@ jobs:
             --d04-dir /tmp/a03-inputs/d04/ambulance-d04 \
             --output-dir results/a03-full-benchmark \
             --repeats 4 \
+            --ml-repeats 3 \
             --allow-candidate-snapshot
 
       - name: Upload benchmark evidence (CSV and summary only; exclude D03/D04 archives and model)
