@@ -1,3 +1,4 @@
+
 import unittest
 
 from src.a02_baseline import CostModel, RoadGraph, search
@@ -27,6 +28,7 @@ def tiny_graph():
 
 
 class A02BaselineTests(unittest.TestCase):
+
     def setUp(self):
         self.graph = tiny_graph()
 
@@ -40,17 +42,25 @@ class A02BaselineTests(unittest.TestCase):
     def test_directed_edge_ids_are_unique_by_direction(self):
         forward = [
             edge for edge in self.graph.adjacency["B"]
-            if edge.road_id == "bc" and edge.source == "B" and edge.target == "C"
+            if edge.road_id == "bc"
+            and edge.source == "B"
+            and edge.target == "C"
         ]
         reverse = [
             edge for edge in self.graph.adjacency["C"]
-            if edge.road_id == "bc" and edge.source == "C" and edge.target == "B"
+            if edge.road_id == "bc"
+            and edge.source == "C"
+            and edge.target == "B"
         ]
+
         self.assertEqual(len(forward), 1)
         self.assertEqual(len(reverse), 1)
-        self.assertTrue(forward[0].edge_id.endswith(":f"))
-        self.assertTrue(reverse[0].edge_id.endswith(":r"))
-        self.assertNotEqual(forward[0].edge_id, reverse[0].edge_id)
+        self.assertTrue(forward[0].directed_edge_id.endswith(":f"))
+        self.assertTrue(reverse[0].directed_edge_id.endswith(":r"))
+        self.assertNotEqual(
+            forward[0].directed_edge_id,
+            reverse[0].directed_edge_id,
+        )
 
     def test_adapter_respects_one_way_direction(self):
         one_way_graph = RoadGraph.from_dict({
@@ -63,10 +73,16 @@ class A02BaselineTests(unittest.TestCase):
                  "distance_km": 0.2, "bidirectional": False},
             ],
         })
-        forward = search(one_way_graph, "A", "B",
-                         CostModel("distance"), "dijkstra")
-        backward = search(one_way_graph, "B", "A",
-                          CostModel("distance"), "dijkstra")
+
+        forward = search(
+            one_way_graph, "A", "B",
+            CostModel("distance"), "dijkstra"
+        )
+        backward = search(
+            one_way_graph, "B", "A",
+            CostModel("distance"), "dijkstra"
+        )
+
         self.assertEqual(forward["status"], "ok")
         self.assertEqual(forward["road_ids"], ["A_to_B"])
         self.assertEqual(backward["status"], "no_route")
@@ -87,18 +103,27 @@ class A02BaselineTests(unittest.TestCase):
                 }
             ],
         })
+
         forward_edge = graph.adjacency["A"][0]
         reverse_edge = graph.adjacency["B"][0]
+
         model = CostModel(
             objective="distance",
-            closed_edge_ids=frozenset({forward_edge.edge_id}),
+            closed_directed_edges=frozenset({
+                forward_edge.directed_edge_id
+            }),
         )
+
         forward = search(graph, "A", "B", model, "dijkstra")
         reverse = search(graph, "B", "A", model, "dijkstra")
+
         self.assertEqual(forward["status"], "no_route")
-        self.assertEqual(forward["edge_ids"], [])
+        self.assertEqual(forward["directed_edge_ids"], [])
         self.assertEqual(reverse["status"], "ok")
-        self.assertEqual(reverse["edge_ids"], [reverse_edge.edge_id])
+        self.assertEqual(
+            reverse["directed_edge_ids"],
+            [reverse_edge.directed_edge_id],
+        )
 
     def test_congestion_can_apply_to_one_direction_only(self):
         graph = RoadGraph.from_dict({
@@ -116,54 +141,101 @@ class A02BaselineTests(unittest.TestCase):
                 }
             ],
         })
+
         forward_edge = graph.adjacency["A"][0]
+
         model = CostModel(
             objective="time",
             normal_speed_kmh=40,
             congested_speed_kmh=12,
-            congested_edge_ids=frozenset({forward_edge.edge_id}),
+            slow_directed_edges=frozenset({
+                forward_edge.directed_edge_id
+            }),
         )
+
         forward = search(graph, "A", "B", model, "dijkstra")
         reverse = search(graph, "B", "A", model, "dijkstra")
+
         self.assertGreater(forward["eta_s"], reverse["eta_s"])
         self.assertAlmostEqual(forward["eta_s"], 0.2 / 12 * 3600)
         self.assertAlmostEqual(reverse["eta_s"], 0.2 / 40 * 3600)
 
     def test_distance_cost_model(self):
-        result = search(self.graph, "A", "C", CostModel("distance"), "dijkstra")
+        result = search(
+            self.graph, "A", "C",
+            CostModel("distance"), "dijkstra"
+        )
+
         self.assertAlmostEqual(result["cost"], 0.4)
         self.assertEqual(result["road_ids"], ["ab_short_slow", "bc"])
 
     def test_time_cost_model_can_choose_different_parallel_road(self):
-        model = CostModel("time", normal_speed_kmh=40, congested_speed_kmh=12)
-        # Make the shorter parallel road congested; the longer one remains faster.
-        model.congested_road_ids = frozenset({"ab_short_slow"})
+        slow_edge = next(
+            edge for edge in self.graph.adjacency["A"]
+            if edge.road_id == "ab_short_slow"
+        )
+
+        model = CostModel(
+            objective="time",
+            normal_speed_kmh=40,
+            congested_speed_kmh=12,
+            slow_directed_edges=frozenset({
+                slow_edge.directed_edge_id
+            }),
+        )
+
         result = search(self.graph, "A", "B", model, "dijkstra")
+
         self.assertEqual(result["road_ids"], ["ab_long_fast"])
         self.assertAlmostEqual(result["cost"], 0.3 / 40 * 3600)
 
     def test_closed_roads_are_excluded(self):
-        model = CostModel("distance", closed_road_ids=frozenset({"ab_short_slow", "ab_long_fast"}))
+        closed_edges = frozenset(
+            edge.directed_edge_id
+            for edge in self.graph.adjacency["A"]
+            if edge.road_id in {"ab_short_slow", "ab_long_fast"}
+        )
+
+        model = CostModel(
+            "distance",
+            closed_road_ids=frozenset({
+                "ab_short_slow",
+                "ab_long_fast",
+            }),
+        )
+
         result = search(self.graph, "A", "C", model, "dijkstra")
+
         self.assertEqual(result["road_ids"], ["ad", "dc"])
 
     def test_astar_matches_dijkstra_optimal_cost(self):
         model = CostModel("distance")
+
         dijkstra = search(self.graph, "A", "C", model, "dijkstra")
         astar = search(self.graph, "A", "C", model, "astar")
+
         self.assertAlmostEqual(astar["cost"], dijkstra["cost"])
         self.assertEqual(astar["status"], "ok")
 
     def test_weighted_astar_returns_valid_path(self):
-        result = search(self.graph, "A", "C", CostModel("distance"),
-                        "weighted_astar", weight=1.5)
+        result = search(
+            self.graph, "A", "C",
+            CostModel("distance"),
+            "weighted_astar",
+            weight=1.5,
+        )
+
         self.assertEqual(result["status"], "ok")
         self.assertEqual(result["path"][0], "A")
         self.assertEqual(result["path"][-1], "C")
         self.assertLessEqual(result["cost"], 1.5 * 1.0 + 1e-9)
 
     def test_same_node(self):
-        result = search(self.graph, "A", "A", CostModel("distance"), "astar")
+        result = search(
+            self.graph, "A", "A",
+            CostModel("distance"), "astar"
+        )
+
         self.assertEqual(result["path"], ["A"])
         self.assertEqual(result["cost"], 0)
         self.assertEqual(result["road_ids"], [])
@@ -171,9 +243,14 @@ class A02BaselineTests(unittest.TestCase):
     def test_invalid_objective_and_weight(self):
         with self.assertRaises(ValueError):
             CostModel("duration")
+
         with self.assertRaises(ValueError):
-            search(self.graph, "A", "C", CostModel("distance"),
-                   "weighted_astar", weight=0.5)
+            search(
+                self.graph, "A", "C",
+                CostModel("distance"),
+                "weighted_astar",
+                weight=0.5,
+            )
 
 
 if __name__ == "__main__":

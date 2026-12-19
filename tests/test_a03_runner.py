@@ -89,7 +89,7 @@ class A03RunnerTests(unittest.TestCase):
                 "bidirectional": False,
             }],
         })
-        edge_id = graph.adjacency["A"][0].edge_id
+        edge_id = graph.adjacency["A"][0].directed_edge_id
         scenario = D03Scenario("unreachable", "closure", (), (edge_id,))
         rows = run_scenario(
             graph,
