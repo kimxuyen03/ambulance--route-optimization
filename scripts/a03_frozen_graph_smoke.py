@@ -9,13 +9,17 @@ from collections import deque
 import hashlib
 import json
 from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from src.data_adapter import D03Scenario
 from src.a02_baseline import RoadGraph
 from src.runner import ALGORITHMS, run_scenario, write_raw_csv
 
 
-ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT = ROOT / "data" / "hanoi-road-snapshot-candidate-v1"
 GRAPH_PATH = SNAPSHOT / "hanoi-road-graph.json"
 METADATA_PATH = SNAPSHOT / "metadata.json"
