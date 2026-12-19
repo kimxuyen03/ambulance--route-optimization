@@ -1,5 +1,6 @@
 import hashlib
 import json
+import time
 from pathlib import Path
 
 import joblib
@@ -42,6 +43,7 @@ class MLHeuristic:
         self.fallback_count = 0
         self.negative_count = 0
         self.goal_count = 0
+        self.inference_time_ns = 0
 
     @classmethod
     def from_artifacts(cls, directory):
@@ -146,9 +148,15 @@ class MLHeuristic:
         # Predict remaining travel time
         self.prediction_count += 1
 
-        result = self.model.predict(
-            X.reshape(1, -1)
-        )
+        inference_started = time.perf_counter_ns()
+        try:
+            result = self.model.predict(
+                X.reshape(1, -1)
+            )
+        finally:
+            self.inference_time_ns += (
+                time.perf_counter_ns() - inference_started
+            )
 
         result = np.asarray(result)
 
@@ -183,4 +191,9 @@ class MLHeuristic:
             "nonfinite_fallbacks": self.fallback_count,
             "negative_clamps": self.negative_count,
             "goal_shortcuts": self.goal_count,
+            "inference_time_ms": self.inference_time_ns / 1_000_000.0,
+            "inference_avg_ms": (
+                self.inference_time_ns / self.prediction_count / 1_000_000.0
+                if self.prediction_count else None
+            ),
         }
