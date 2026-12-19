@@ -6,6 +6,9 @@ on:
       - feature/A03-temporal-data-pipeline
     paths:
       - "scripts/a03_external_data_inventory.py"
+      - "scripts/a03_run_full_benchmark.py"
+      - "src/**"
+      - "tests/**"
       - ".github/workflows/a03-external-data-intake.yml"
   workflow_dispatch:
 
