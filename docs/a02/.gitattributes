@@ -1,0 +1,9 @@
+# Preserve checksummed research artifacts byte-for-byte.
+classical_pilot.csv -text whitespace=cr-at-eol
+classical_pilot_manifest.json -text whitespace=cr-at-eol
+d03_feature_manifest.json -text whitespace=cr-at-eol
+d04_model_schema.json -text whitespace=cr-at-eol
+ml_interface_schema.json -text whitespace=cr-at-eol
+
+# Use LF for human-readable documentation.
+README.md text eol=lf

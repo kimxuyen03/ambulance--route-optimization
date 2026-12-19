@@ -1,0 +1,152 @@
+{
+  "schema_version": "d04-model-v1",
+  "model": {
+    "file": "model.joblib",
+    "sha256": "7568fbb91eb5a5db3d59c6584c7f3432962905d4eb5c924697dd9a77dd09eda7",
+    "type": "HistGradientBoostingRegressor",
+    "framework": "scikit-learn",
+    "framework_version": "1.10.0",
+    "serialization": "joblib",
+    "training_rows": 2138455,
+    "random_seed": 20261217,
+    "parameters": {
+      "categorical_features": "from_dtype",
+      "early_stopping": false,
+      "interaction_cst": null,
+      "l2_regularization": 0.0,
+      "learning_rate": 0.1,
+      "loss": "squared_error",
+      "max_bins": 255,
+      "max_depth": null,
+      "max_features": 1.0,
+      "max_iter": 100,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "monotonic_cst": null,
+      "n_iter_no_change": 10,
+      "quantile": null,
+      "random_state": 20261217,
+      "scoring": "loss",
+      "tol": 1e-07,
+      "validation_fraction": 0.1,
+      "verbose": 1,
+      "warm_start": false
+    }
+  },
+  "graph": {
+    "snapshot_id": "hanoi-road-snapshot-candidate-v1",
+    "sha256": "7a160ba119536bc9095976a6ed552ffb5618f334f2ea13b207da593267bda1b0",
+    "node_count": 37941,
+    "road_record_count": 40901,
+    "directed_arc_count": 74866,
+    "directed_edge_id_format": "{road_index}:{road_id}:{direction}",
+    "direction_values": [
+      "f",
+      "r"
+    ]
+  },
+  "input": {
+    "feature_count": 9,
+    "feature_order": [
+      "h_geo_s",
+      "delta_lat_deg",
+      "delta_lng_deg",
+      "open_in_degree",
+      "open_out_degree",
+      "mean_out_cost_s",
+      "slow_edge_count",
+      "closed_edge_count",
+      "nearest_affected_edge_km"
+    ],
+    "dtype": "float64",
+    "shape": [
+      "n_samples",
+      9
+    ],
+    "finite_values_required": true,
+    "feature_extractor_file": "feature_extractor.py",
+    "feature_extractor_sha256": "0c4b3fc45c3837d23581a816d4955e21080c5a3d2bbcc8e8288cdb4635b72d21",
+    "feature_manifest_file": "feature_manifest.json",
+    "feature_manifest_sha256": "7aec26b3cf3318b4fd37446b4bf65ddf21d2a2c0e68af68795362e922ad8108d",
+    "metadata_columns_are_not_features": true,
+    "runtime_dependencies": {
+      "generate_events.py": "0b40b8112459a87f3bb3bd9abddd7cd235091dfb8ee7faf1fa62645a108d862d"
+    }
+  },
+  "output": {
+    "target": "label_eta_s",
+    "unit": "seconds",
+    "shape": [
+      "n_samples"
+    ],
+    "meaning": "Estimated remaining travel time to the specified goal"
+  },
+  "cost_model": {
+    "objective": "time",
+    "normal_speed_kmh": 40.0,
+    "congested_speed_kmh": 12.0,
+    "edge_cost_formula": "3600 * distance_km / speed_kmh",
+    "closed_directed_edges": "excluded",
+    "traffic_type": "simulated"
+  },
+  "heuristic_runtime_contract": {
+    "goal_heuristic": 0.0,
+    "negative_prediction": "clamp_to_zero",
+    "nonfinite_prediction": "fallback_to_h_geo_s",
+    "track_fallback_count": true,
+    "reopen_on_improved_g": true,
+    "discard_stale_heap_entries": true,
+    "comparison_oracle": "dijkstra",
+    "admissibility_guaranteed": false,
+    "optimality_guaranteed": false,
+    "suboptimality_bound_claimed": false
+  },
+  "data_provenance": {
+    "training_data_sha256": "e7fcd28a4ab4409fd9b67816f755ce6e2a00913d0269b5d6401ede393ea0581f",
+    "validation_data_sha256": "16d3862dca9d8390809be01021d3cbb48cec7dc2bb35547afbf59bb1aad3eee7",
+    "split_manifest_sha256": "276260d76948a34ccd0834f3d75312e6e5e1ddf985e9fdefc4f0c00b190696da",
+    "feature_data_manifest_sha256": "f6ba55462b07289b28c947ef9ddf38267fd6377d0a9025e3324d1ae70d32e52d",
+    "surrogate_train_goals": 20,
+    "surrogate_validation_goals": 5,
+    "hospital_test_goals": 3,
+    "validation_used_for_fitting": false,
+    "test_used_for_training": false
+  },
+  "validation": {
+    "rows": 552995,
+    "metrics": {
+      "rows": 552995,
+      "mae_s": 55.22180692485621,
+      "rmse_s": 83.2170786638851,
+      "median_absolute_error_s": 35.830540522783224,
+      "p95_absolute_error_s": 185.4967527928068,
+      "mean_signed_error_s": 38.05772333541534,
+      "overestimate_rate_pct": 80.40922612320183,
+      "max_overestimate_s": 530.6529000940568
+    },
+    "geographical_baseline": {
+      "rows": 552995,
+      "mae_s": 105.51938129234674,
+      "rmse_s": 124.57508424201045,
+      "median_absolute_error_s": 95.04392342864622,
+      "p95_absolute_error_s": 198.741622859759,
+      "mean_signed_error_s": -105.51938129234674,
+      "overestimate_rate_pct": 0.0,
+      "max_overestimate_s": 0.0
+    },
+    "report": "validation_metrics.json",
+    "results_by_group": "validation_by_group.csv"
+  },
+  "reproducibility": {
+    "report": "reproducibility_check.json",
+    "status": "PASS",
+    "exact_prediction_match": true,
+    "scope": "same_data_configuration_and_environment"
+  },
+  "integration_status": {
+    "model_training": "completed",
+    "validation": "completed",
+    "reproducibility": "passed",
+    "astar_ml_real_graph_pilot": "pending"
+  }
+}
