@@ -4,6 +4,7 @@ import hashlib
 import importlib
 import json
 import sys
+import time
 from pathlib import Path
 
 from .a02_baseline import RoadGraph, CostModel
@@ -32,6 +33,8 @@ class MLQueryHeuristic:
         self.extractor = extractor
         self.predictor = predictor
         self.goal_id = goal_id
+        self.feature_extraction_time_ns = 0
+        self.feature_extraction_calls = 0
 
         # Prepare traffic information once per query
         self.context = extractor.prepare_event(event)
@@ -48,11 +51,18 @@ class MLQueryHeuristic:
             )
 
         # Calculate the original nine D03 features
-        features = self.extractor.vector(
-            node_id,
-            goal_id,
-            self.context
-        )
+        feature_started = time.perf_counter_ns()
+        self.feature_extraction_calls += 1
+        try:
+            features = self.extractor.vector(
+                node_id,
+                goal_id,
+                self.context
+            )
+        finally:
+            self.feature_extraction_time_ns += (
+                time.perf_counter_ns() - feature_started
+            )
 
         # Predict the remaining travel time
         return self.predictor.estimate(
@@ -62,7 +72,19 @@ class MLQueryHeuristic:
         )
 
     def get_counters(self):
-        return self.predictor.get_counters()
+        counters = self.predictor.get_counters()
+        counters.update({
+            "feature_extraction_calls": self.feature_extraction_calls,
+            "feature_extraction_ms": (
+                self.feature_extraction_time_ns / 1_000_000.0
+            ),
+            "feature_extraction_avg_ms": (
+                self.feature_extraction_time_ns
+                / self.feature_extraction_calls / 1_000_000.0
+                if self.feature_extraction_calls else None
+            ),
+        })
+        return counters
 
 
 class MLRoutingEngine:
