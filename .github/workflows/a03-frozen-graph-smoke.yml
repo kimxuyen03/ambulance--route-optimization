@@ -27,6 +27,9 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Run A03 unit and adapter tests
+        run: python -B -m unittest discover -s tests -p "test_a03_*.py" -v
+
       - name: Run classical A03 runner on frozen candidate graph
         run: python -B scripts/a03_frozen_graph_smoke.py
 
