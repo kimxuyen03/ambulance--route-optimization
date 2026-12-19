@@ -201,6 +201,8 @@ def main() -> None:
 
     if args.repeats < 1 or args.ml_repeats < 1:
         raise SystemExit("--repeats and --ml-repeats must be >= 1")
+    if args.ml_repeats > args.repeats:
+        raise SystemExit("--ml-repeats cannot exceed --repeats because each ML row requires a matching Dijkstra oracle repeat")
 
     graph_path = Path(args.graph)
     d03_dir = Path(args.d03_dir)
