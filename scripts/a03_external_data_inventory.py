@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(sys.argv[1])
 OUT = Path(sys.argv[2])
 REQUIRED_D03 = {"cases.json", "scenarios.json", "event_manifest.json", "test_freeze_manifest.json"}
-REQUIRED_D04 = {"model.joblib", "model_schema.json", "feature_extractor.py", "feature_manifest.json", "generate_events.py"}
+REQUIRED_D04 = {"model.joblib", "d04_model_schema.json", "d03_feature_manifest.json", "feature_extractor.py", "generate_events.py"}
 
 def inspect(label: str, folder: Path, required: set[str]) -> dict:
     files = [p for p in folder.rglob("*") if p.is_file()]
