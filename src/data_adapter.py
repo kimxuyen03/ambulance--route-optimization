@@ -51,8 +51,8 @@ class D03Scenario:
             objective=objective,
             normal_speed_kmh=normal_speed_kmh,
             congested_speed_kmh=congested_speed_kmh,
-            congested_edge_ids=frozenset(self.slow_directed_edges),
-            closed_edge_ids=frozenset(self.closed_directed_edges),
+            slow_directed_edges=frozenset(self.slow_directed_edges),
+            closed_directed_edges=frozenset(self.closed_directed_edges),
         )
 
 
@@ -185,7 +185,7 @@ class D03Dataset:
             cases[case_id] = dict(case)
 
         available_edge_ids = {
-            edge.edge_id
+            edge.directed_edge_id
             for outgoing in graph.adjacency.values()
             for edge in outgoing
         }

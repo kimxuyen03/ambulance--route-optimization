@@ -97,9 +97,12 @@ The A03 runner reads the frozen D03 `cases.json`, `scenarios.json`,
 or modifying them. It verifies the graph SHA-256 and D03 input checksums,
 then runs Dijkstra, A*, and Weighted A* on the same OD/event/cost input.
 
-The runner validates every returned directed edge, rejects closed edges,
-recomputes route distance and ETA, retains `no_route` cases, and writes raw
-CSV rows including graph/event identifiers and errors. Four repeats over
+The runner uses the current A02 `directed_edge_id` / `directed_edge_ids` contract.
+It validates every returned directed edge, rejects closed edges, recomputes route
+cost, distance and ETA, retains `no_route` cases, and writes raw CSV rows including
+graph/event identifiers, A02 search diagnostics and errors. `runtime_ms` covers
+the complete A02 `search()` call (including its heuristic preparation);
+`heuristic_prepare_ms` records that preparation as a separate diagnostic. Four repeats over
 90 scenarios and three algorithms produce 1,080 rows.
 
 The D02 snapshot in this repository is currently marked `candidate`.
@@ -136,5 +139,7 @@ The aggregated results are committed as
 full interpretation is available in
 [`docs/A03_CLASSICAL_BENCHMARK_REPORT.md`](docs/A03_CLASSICAL_BENCHMARK_REPORT.md).
 
-A*-ML is intentionally not included until D04 supplies a trained model,
-feature schema, and validation evidence.
+This A03 runner currently freezes the three classical configurations. The A02
+ML integration modules and D04 schemas are present in the branch, but A*-ML is
+not included in this classical runner until the D04 runtime artifacts and the
+group's GO decision are supplied and separately validated.

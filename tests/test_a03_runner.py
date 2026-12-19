@@ -63,7 +63,7 @@ class A03RunnerTests(unittest.TestCase):
             "toy-1",
             "closure",
             (),
-            (forward_edge.edge_id,),
+            (forward_edge.directed_edge_id,),
         )
         # The alternative A-C edge remains available, so the route is still valid.
         rows = run_scenario(

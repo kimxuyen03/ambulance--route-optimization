@@ -25,7 +25,7 @@ class D03ScenarioAdapterTests(unittest.TestCase):
         scenario = D03Scenario(
             case_id="case-1",
             scenario="congestion",
-            slow_directed_edges=(forward.edge_id,),
+            slow_directed_edges=(forward.directed_edge_id,),
             closed_directed_edges=(),
         )
         model = scenario.cost_model()
@@ -41,7 +41,7 @@ class D03ScenarioAdapterTests(unittest.TestCase):
             case_id="case-1",
             scenario="closure",
             slow_directed_edges=(),
-            closed_directed_edges=(forward.edge_id,),
+            closed_directed_edges=(forward.directed_edge_id,),
         )
         model = scenario.cost_model()
         result_forward = search(self.graph, "A", "B", model, "dijkstra")

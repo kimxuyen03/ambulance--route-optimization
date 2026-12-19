@@ -1,8 +1,8 @@
-"""Common classical benchmark runner for frozen D03 OD/event scenarios.
+"""Shared A03 benchmark runner for frozen D03 OD/event scenarios.
 
-All algorithms receive the same graph, OD pair, event-modified cost model,
-and objective. Runtime is measured around the complete search() call so
-heuristic preparation performed inside A02 is included.
+The runner calls the current A02 public search interface. Search runtime includes
+A02's per-query heuristic preparation; that preparation is also reported as a
+separate diagnostic so it is not mistaken for model inference time.
 """
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from pathlib import Path
 import time
 from typing import Iterable
 
-from src.a02_baseline import CostModel, RoadGraph, search, _heuristic_scale
+from src.a02_baseline import CostModel, RoadGraph, search
 from src.data_adapter import D03Dataset, D03Scenario
 
 
@@ -32,8 +32,14 @@ CSV_FIELDS = [
     "repeat",
     "status",
     "runtime_ms",
-    "shared_heuristic_prep_ms",
+    "heuristic_prepare_ms",
     "expansions",
+    "unique_expansions",
+    "reopen_count",
+    "stale_pops",
+    "heuristic_calls",
+    "heuristic_fallbacks",
+    "negative_clamps",
     "cost",
     "distance_km",
     "eta_s",
@@ -53,13 +59,18 @@ def _canonical_event_hash(scenario: D03Scenario) -> str:
         "slow_directed_edges": sorted(scenario.slow_directed_edges),
         "closed_directed_edges": sorted(scenario.closed_directed_edges),
     }
-    encoded = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    encoded = json.dumps(
+        payload, sort_keys=True, separators=(",", ":")
+    ).encode("utf-8")
     return hashlib.sha256(encoded).hexdigest()
 
 
-def _edge_lookup(graph: RoadGraph) -> dict[tuple[str, str, str], object]:
+def _edge_lookup(
+    graph: RoadGraph,
+) -> dict[tuple[str, str, str], object]:
+    """Index edges by direction as well as endpoints (parallel roads are valid)."""
     return {
-        (edge.source, edge.target, edge.edge_id): edge
+        (edge.source, edge.target, edge.directed_edge_id): edge
         for outgoing in graph.adjacency.values()
         for edge in outgoing
     }
@@ -68,23 +79,22 @@ def _edge_lookup(graph: RoadGraph) -> dict[tuple[str, str, str], object]:
 def _validate_result(
     result: dict,
     *,
-    graph: RoadGraph,
     model: CostModel,
     start: str,
     goal: str,
     edges: dict[tuple[str, str, str], object],
 ) -> None:
-    """Raise ValueError if a returned route is inconsistent with the input graph."""
+    """Recompute route metrics and reject unknown, reversed, or closed edges."""
     status = result.get("status")
     path = result.get("path") or []
-    edge_ids = result.get("edge_ids") or []
+    edge_ids = result.get("directed_edge_ids") or []
 
     if status == "no_route":
         if path or edge_ids:
-            raise ValueError("no_route result must not contain a path or edge IDs")
+            raise ValueError("no_route result must not contain a path or directed edge IDs")
         return
     if status != "ok":
-        raise ValueError(f"Unexpected search status: {status!r}")
+        raise ValueError(f"Unexpected A02 search status: {status!r}")
     if not path or path[0] != start or path[-1] != goal:
         raise ValueError("Returned path does not connect the requested start and goal")
     if len(edge_ids) != len(path) - 1:
@@ -100,14 +110,14 @@ def _validate_result(
             raise ValueError(
                 f"Route uses an unknown directed edge: {source}->{target} ({edge_id})"
             )
-        if edge.edge_id in model.closed_edge_ids or edge.road_id in model.closed_road_ids:
-            raise ValueError(f"Route uses a closed edge: {edge.edge_id}")
+
+        edge_cost = model.edge_cost(edge)
+        if edge_cost is None:
+            raise ValueError(f"Route uses a closed directed edge: {edge_id}")
+
         distance_km += edge.distance_km
         eta_s += edge.distance_km / model.edge_speed(edge) * 3600.0
-        cost = model.edge_cost(edge)
-        if cost is None:
-            raise ValueError(f"Route includes an edge with no traversal cost: {edge.edge_id}")
-        objective_cost += cost
+        objective_cost += edge_cost
 
     for field, recomputed in (
         ("distance_km", distance_km),
@@ -135,12 +145,13 @@ def _run_one(
     repeat: int,
     edges: dict[tuple[str, str, str], object],
     event_signature: str | None,
-    heuristic_scale: float | None,
-    shared_heuristic_prep_ms: float,
 ) -> dict:
     start, goal = str(case["start"]), str(case["goal"])
     started = time.perf_counter()
+    result: dict = {}
     try:
+        # Current A02 search() does its own per-query heuristic preparation.
+        # Do not pass the removed heuristic_scale keyword from the old runner.
         result = search(
             graph,
             start,
@@ -148,14 +159,10 @@ def _run_one(
             model,
             algorithm=algorithm,
             weight=weight,
-            heuristic_scale=heuristic_scale,
         )
-        # Per-query runtime excludes the one-time graph-wide heuristic setup;
-        # that shared setup cost is reported separately in the raw CSV.
         runtime_ms = (time.perf_counter() - started) * 1000.0
         _validate_result(
             result,
-            graph=graph,
             model=model,
             start=start,
             goal=goal,
@@ -163,7 +170,7 @@ def _run_one(
         )
         status = result["status"]
         error = ""
-    except Exception as exc:  # retain failures as raw benchmark rows
+    except Exception as exc:  # preserve failed runs as raw evidence
         runtime_ms = (time.perf_counter() - started) * 1000.0
         result = {}
         status = "error"
@@ -181,10 +188,14 @@ def _run_one(
         "repeat": repeat,
         "status": status,
         "runtime_ms": runtime_ms,
-        "shared_heuristic_prep_ms": (
-            shared_heuristic_prep_ms if algorithm != "dijkstra" else 0.0
-        ),
+        "heuristic_prepare_ms": result.get("heuristic_prepare_ms"),
         "expansions": result.get("expansions"),
+        "unique_expansions": result.get("unique_expansions"),
+        "reopen_count": result.get("reopen_count"),
+        "stale_pops": result.get("stale_pops"),
+        "heuristic_calls": result.get("heuristic_calls"),
+        "heuristic_fallbacks": result.get("heuristic_fallbacks"),
+        "negative_clamps": result.get("negative_clamps"),
         "cost": result.get("cost"),
         "distance_km": result.get("distance_km"),
         "eta_s": result.get("eta_s"),
@@ -192,7 +203,11 @@ def _run_one(
         "oracle_eta_s": None,
         "gap_pct": None,
         "path_json": json.dumps(result.get("path", []), separators=(",", ":")),
-        "edge_ids_json": json.dumps(result.get("edge_ids", []), separators=(",", ":")),
+        # Kept as edge_ids_json for CSV compatibility; values are A02
+        # directed_edge_ids, not the legacy/ambiguous road IDs.
+        "edge_ids_json": json.dumps(
+            result.get("directed_edge_ids", []), separators=(",", ":")
+        ),
         "error": error,
     }
 
@@ -207,11 +222,9 @@ def run_scenario(
     objective: str = "time",
     weight: float = 1.5,
     event_signature: str | None = None,
-    heuristic_scale: float | None = None,
-    shared_heuristic_prep_ms: float | None = None,
     edge_lookup: dict[tuple[str, str, str], object] | None = None,
 ) -> list[dict]:
-    """Run Dijkstra, A*, and Weighted A* on one identical input."""
+    """Run Dijkstra, A*, and Weighted A* on one identical OD/event input."""
     if repeat < 1:
         raise ValueError("repeat must be >= 1")
     if not math.isfinite(weight) or weight < 1:
@@ -219,58 +232,54 @@ def run_scenario(
 
     model = scenario.cost_model(objective=objective)
     edges = edge_lookup if edge_lookup is not None else _edge_lookup(graph)
-    # Direct calls compute the same safe fallback; run_dataset supplies one
-    # graph-wide scale so it is calculated only once for the complete run.
-    if heuristic_scale is None:
-        prep_started = time.perf_counter()
-        heuristic_scale = _heuristic_scale(
-            graph,
-            CostModel(
-                objective=objective,
-                normal_speed_kmh=40.0,
-                congested_speed_kmh=12.0,
-            ),
-        )
-        computed_prep_ms = (time.perf_counter() - prep_started) * 1000.0
-        if shared_heuristic_prep_ms is None:
-            shared_heuristic_prep_ms = computed_prep_ms
-    if shared_heuristic_prep_ms is None:
-        shared_heuristic_prep_ms = 0.0
     rows = [
         _run_one(
-            graph, case, scenario, model, algorithm, weight,
-            graph_sha, repeat, edges, event_signature, heuristic_scale,
-            shared_heuristic_prep_ms,
+            graph,
+            case,
+            scenario,
+            model,
+            algorithm,
+            weight,
+            graph_sha,
+            repeat,
+            edges,
+            event_signature,
         )
         for algorithm in ALGORITHMS
     ]
 
+    # Dijkstra is the oracle for the same objective and scenario.
     oracle = rows[0]
     oracle_status = oracle["status"]
-    oracle_reachable = oracle_status == "ok"
-    oracle_cost = oracle["cost"] if oracle_reachable else None
-    oracle_eta = oracle["eta_s"] if oracle_reachable else None
+    oracle_cost = oracle["cost"] if oracle_status == "ok" else None
+    oracle_eta = oracle["eta_s"] if oracle_status == "ok" else None
 
     for row in rows:
         row["oracle_cost"] = oracle_cost
         row["oracle_eta_s"] = oracle_eta
-        if row["status"] == "error":
+
+        if row["status"] == "error" or oracle_status == "error":
             continue
+
         if oracle_status == "no_route":
             if row["status"] == "ok":
                 row["status"] = "error"
                 row["error"] = "Algorithm found a route while Dijkstra reported no_route"
             continue
-        if oracle_status == "error":
-            # Keep each algorithm's own outcome. No valid oracle means no gap
-            # can be computed, but it does not invalidate an independent route.
-            continue
+
         if row["status"] == "no_route":
             row["status"] = "error"
             row["error"] = "Algorithm reported no_route while Dijkstra found a valid route"
             continue
-        if oracle_eta is not None and oracle_eta > 0:
-            row["gap_pct"] = 100.0 * (float(row["eta_s"]) - oracle_eta) / oracle_eta
+
+        if oracle_cost is not None:
+            if oracle_cost > 0:
+                row["gap_pct"] = (
+                    100.0 * (float(row["cost"]) - oracle_cost) / oracle_cost
+                )
+            elif math.isclose(float(row["cost"]), 0.0, abs_tol=1e-12):
+                row["gap_pct"] = 0.0
+
     return rows
 
 
@@ -282,7 +291,7 @@ def run_dataset(
     weight: float = 1.5,
     limit_scenarios: int | None = None,
 ) -> list[dict]:
-    """Run all frozen scenarios; defaults to four repeats (90 x 3 x 4 = 1,080 rows)."""
+    """Run frozen D03 scenarios (90 x 3 algorithms x 4 repeats = 1,080 rows)."""
     if repeats < 1:
         raise ValueError("repeats must be >= 1")
     if limit_scenarios is not None and limit_scenarios < 1:
@@ -292,21 +301,12 @@ def run_dataset(
         (str(item["case_id"]), str(item["scenario"])): item.get("event_signature")
         for item in dataset.event_manifest.get("events", [])
     }
-
-    rows: list[dict] = []
-    # The normal-speed lower bound stays admissible after simulated slowdowns
-    # and edge closures: costs only increase or edges disappear.
-    heuristic_started = time.perf_counter()
-    shared_heuristic_scale = _heuristic_scale(
-        dataset.graph,
-        CostModel(objective=objective, normal_speed_kmh=40.0, congested_speed_kmh=12.0),
-    )
-    shared_heuristic_prep_ms = (time.perf_counter() - heuristic_started) * 1000.0
-    shared_edge_lookup = _edge_lookup(dataset.graph)
     scenarios: Iterable[D03Scenario] = dataset.scenarios
     if limit_scenarios is not None:
         scenarios = dataset.scenarios[:limit_scenarios]
 
+    shared_edge_lookup = _edge_lookup(dataset.graph)
+    rows: list[dict] = []
     for scenario in scenarios:
         case = dataset.cases[scenario.case_id]
         signature = signature_lookup.get((scenario.case_id, scenario.scenario))
@@ -321,8 +321,6 @@ def run_dataset(
                     objective=objective,
                     weight=weight,
                     event_signature=signature,
-                    heuristic_scale=shared_heuristic_scale,
-                    shared_heuristic_prep_ms=shared_heuristic_prep_ms,
                     edge_lookup=shared_edge_lookup,
                 )
             )
@@ -354,8 +352,12 @@ def main() -> None:
     parser.add_argument("--repeats", type=int, default=4)
     parser.add_argument("--objective", choices=("time", "distance"), default="time")
     parser.add_argument("--weight", type=float, default=1.5)
-    parser.add_argument("--limit-scenarios", type=int, default=None,
-                        help="Optional smoke/pilot limit; omit to run all 90 scenarios")
+    parser.add_argument(
+        "--limit-scenarios",
+        type=int,
+        default=None,
+        help="Optional smoke/pilot limit; omit to run all 90 scenarios",
+    )
     args = parser.parse_args()
 
     dataset = D03Dataset.load(
@@ -371,19 +373,26 @@ def main() -> None:
         limit_scenarios=args.limit_scenarios,
     )
     output = write_raw_csv(rows, args.output)
+
     counts: dict[str, int] = {}
     for row in rows:
         counts[row["status"]] = counts.get(row["status"], 0) + 1
 
+    executed_scenarios = min(
+        len(dataset.scenarios), args.limit_scenarios or len(dataset.scenarios)
+    )
     print(f"Graph SHA-256: {dataset.graph_sha256}")
-    print(f"Scenarios executed: {min(len(dataset.scenarios), args.limit_scenarios or len(dataset.scenarios))}")
+    print(f"Scenarios executed: {executed_scenarios}")
     print(f"Algorithms: {', '.join(ALGORITHMS)}")
     print(f"Repeats: {args.repeats}")
     print(f"Rows written: {len(rows)}")
     print(f"Status counts: {counts}")
     print(f"CSV: {output}")
     if dataset.snapshot_metadata.get("status") == "candidate":
-        print("WARNING: candidate snapshot only; results are internal review evidence, not official benchmark results.")
+        print(
+            "WARNING: candidate snapshot only; outputs are internal review "
+            "evidence, not official benchmark results."
+        )
 
 
 if __name__ == "__main__":
