@@ -15,6 +15,8 @@ import time
 from collections import Counter
 from pathlib import Path
 
+from threadpoolctl import threadpool_limits
+
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
@@ -38,6 +40,9 @@ ML_FIELDS = [
     "expansions", "unique_expansions", "reopen_count", "stale_pops",
     "heuristic_calls", "ml_requests", "ml_predictions",
     "ml_fallbacks", "ml_negative_clamps", "ml_goal_shortcuts",
+    "feature_extraction_calls", "feature_extraction_ms",
+    "feature_extraction_avg_ms", "ml_inference_ms",
+    "ml_inference_avg_ms",
     "cost", "distance_km", "eta_s", "oracle_cost", "oracle_eta_s",
     "gap_pct", "path_json", "edge_ids_json", "error",
 ]
@@ -147,6 +152,11 @@ def _run_ml(dataset: D03Dataset, graph_path: Path, d04_dir: Path, repeats: int) 
                 "ml_fallbacks": counters.get("nonfinite_fallbacks"),
                 "ml_negative_clamps": counters.get("negative_clamps"),
                 "ml_goal_shortcuts": counters.get("goal_shortcuts"),
+                "feature_extraction_calls": counters.get("feature_extraction_calls"),
+                "feature_extraction_ms": counters.get("feature_extraction_ms"),
+                "feature_extraction_avg_ms": counters.get("feature_extraction_avg_ms"),
+                "ml_inference_ms": counters.get("inference_time_ms"),
+                "ml_inference_avg_ms": counters.get("inference_avg_ms"),
                 "cost": result.get("cost"),
                 "distance_km": result.get("distance_km"),
                 "eta_s": result.get("eta_s"),
@@ -182,12 +192,15 @@ def main() -> None:
     parser.add_argument("--d03-dir", required=True)
     parser.add_argument("--d04-dir", required=True)
     parser.add_argument("--output-dir", default="results")
-    parser.add_argument("--repeats", type=int, default=4)
+    parser.add_argument("--repeats", type=int, default=4,
+                        help="Repeats for Dijkstra, A*, and Weighted A*")
+    parser.add_argument("--ml-repeats", type=int, default=3,
+                        help="Repeats for A*-ML; 3 gives 1,080 classical + 270 ML = 1,350 rows")
     parser.add_argument("--allow-candidate-snapshot", action="store_true")
     args = parser.parse_args()
 
-    if args.repeats < 1:
-        raise SystemExit("--repeats must be >= 1")
+    if args.repeats < 1 or args.ml_repeats < 1:
+        raise SystemExit("--repeats and --ml-repeats must be >= 1")
 
     graph_path = Path(args.graph)
     d03_dir = Path(args.d03_dir)
@@ -220,9 +233,12 @@ def main() -> None:
         )
     classical_csv = write_raw_csv(classical_rows, out / "a03_classical_d03_90scenarios_raw.csv")
 
-    # D04 A*-ML benchmark, same frozen scenarios and repeat count.
-    ml_rows = _run_ml(dataset, graph_path, d04_dir, args.repeats)
-    expected_ml = 90 * args.repeats
+    # D04 A*-ML benchmark. Three repeats are paired with the first three
+    # Dijkstra repeats, yielding the agreed 1,350 total rows:
+    # 90 x 3 classical algorithms x 4 + 90 x 3 A*-ML = 1,350.
+    with threadpool_limits(limits=1):
+        ml_rows = _run_ml(dataset, graph_path, d04_dir, args.ml_repeats)
+    expected_ml = 90 * args.ml_repeats
     if len(ml_rows) != expected_ml:
         raise RuntimeError(f"A*-ML row count mismatch: {len(ml_rows)} != {expected_ml}")
 
@@ -238,8 +254,9 @@ def main() -> None:
         if row["status"] == "error":
             continue
         if row["status"] != baseline["status"]:
+            actual_status = row["status"]
             row["status"] = "error"
-            row["error"] = f'A*-ML status {row["status"]} differs from Dijkstra {baseline["status"]}'
+            row["error"] = f'A*-ML status {actual_status} differs from Dijkstra {baseline["status"]}'
             continue
         if row["status"] == "ok" and baseline["cost"] is not None:
             if float(baseline["cost"]) > 0:
@@ -260,9 +277,16 @@ def main() -> None:
         "d03_freeze_status": dataset.freeze_manifest.get("status"),
         "d03_od_pairs": len(dataset.cases),
         "d03_scenarios": len(dataset.scenarios),
-        "repeats": args.repeats,
+        "classical_repeats": args.repeats,
+        "astar_ml_repeats": args.ml_repeats,
         "classical_expected_rows": expected_classical,
         "classical_actual_rows": len(classical_rows),
+        "total_expected_rows": expected_classical + expected_ml,
+        "total_actual_rows": len(classical_rows) + len(ml_rows),
+        "total_rows_target": 1350,
+        "total_rows_target_met": (
+            len(classical_rows) + len(ml_rows) == 1350
+        ),
         "classical_statuses": dict(Counter(row["status"] for row in classical_rows)),
         "classical_by_algorithm": _summary(classical_rows, "algorithm"),
         "astar_ml_expected_rows": expected_ml,
@@ -271,6 +295,12 @@ def main() -> None:
         "astar_ml_by_scenario": _summary(ml_rows, "scenario"),
         "astar_ml_runtime_ms": _stats(ml_rows, "runtime_ms"),
         "astar_ml_expansions": _stats(ml_rows, "expansions"),
+        "ml_feature_extraction_ms": _stats(ml_rows, "feature_extraction_ms"),
+        "ml_feature_extraction_avg_ms": _stats(ml_rows, "feature_extraction_avg_ms"),
+        "ml_inference_ms": _stats(ml_rows, "ml_inference_ms"),
+        "ml_inference_avg_ms": _stats(ml_rows, "ml_inference_avg_ms"),
+        "ml_prediction_count": sum(int(row.get("ml_predictions") or 0) for row in ml_rows),
+        "threadpool_limit": 1,
         "astar_ml_gap_pct": _stats(ml_rows, "gap_pct"),
         "astar_ml_error_count": len(ml_errors),
         "astar_ml_errors_sample": ml_errors[:10],
