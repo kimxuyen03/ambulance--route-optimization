@@ -90,56 +90,64 @@ N1 hospital verification sources are still pending. Scenario TC03 snaps its
 start about 385 m; snapping does not establish ambulance access to a hospital.
 
 
-## A03 classical benchmark runner
+## A03 frozen benchmark and A*-ML integration
 
-The A03 runner reads the frozen D03 `cases.json`, `scenarios.json`,
-`event_manifest.json`, and `test_freeze_manifest.json` without regenerating
-or modifying them. It verifies the graph SHA-256 and D03 input checksums,
-then runs Dijkstra, A*, and Weighted A* on the same OD/event/cost input.
+The A03 runner compares Dijkstra, A*, Weighted A*, and the D04 A*-ML heuristic
+on the same frozen D03 OD/scenario inputs. It verifies D03 checksums, the D02
+graph hash, the D04 model and feature-interface hashes, and the scikit-learn
+runtime version before running the model.
 
-The runner uses the current A02 `directed_edge_id` / `directed_edge_ids` contract.
-It validates every returned directed edge, rejects closed edges, recomputes route
-cost, distance and ETA, retains `no_route` cases, and writes raw CSV rows including
-graph/event identifiers, A02 search diagnostics and errors. `runtime_ms` covers
-the complete A02 `search()` call (including its heuristic preparation);
-`heuristic_prepare_ms` records that preparation as a separate diagnostic. Four repeats over
-90 scenarios and three algorithms produce 1,080 rows.
+### Benchmark design
 
-The D02 snapshot in this repository is currently marked `candidate`.
-It is not an approved official benchmark graph. The explicit
-`--allow-candidate-snapshot` flag is required for internal smoke tests and
-pilot review; outputs from that graph must not be reported as official results.
+- 30 origin-destination pairs and 90 frozen scenarios: 30 normal, 30 congestion,
+  and 30 closure.
+- Dijkstra, A*, and Weighted A*: four repeats each.
+- A*-ML: three repeats, paired with the first three repeats of Dijkstra.
+- Total: 90 × 3 classical algorithms × 4 + 90 × 1 ML algorithm × 3 =
+  **1,350 rows**.
+- The runner retains unreachable outcomes as `no_route`; they are not counted
+  as algorithm crashes or silently removed.
 
-Example PowerShell smoke run (after extracting the D03 ZIP):
+The A*-ML CSV records total runtime, query preparation time, feature-extraction
+time, model-inference time, prediction/fallback counters, search diagnostics,
+and empirical path-cost gap against the matching Dijkstra result. Numerical
+library thread pools are limited to one thread during the ML runs because the
+model is queried one feature row at a time.
 
-```powershell
-python -m src.runner `
-  --graph "data/hanoi-road-snapshot-candidate-v1/hanoi-road-graph.json" `
-  --d03-dir "C:\\path\\to\\ambulance-d03" `
-  --output "results\\a03_smoke.csv" `
-  --allow-candidate-snapshot `
-  --repeats 1 `
-  --limit-scenarios 3
-```
+### Local reproduction
 
-Run all 90 scenarios with four repeats only after the smoke run and data
-approval:
+Extract the D03 and D04 ZIP packages into local folders, then run:
 
-```powershell
-python -m src.runner `
-  --graph "data/hanoi-road-snapshot-candidate-v1/hanoi-road-graph.json" `
-  --d03-dir "C:\\path\\to\\ambulance-d03" `
-  --output "results\\a03_classical_raw.csv" `
+```bash
+python -m pip install numpy joblib threadpoolctl scikit-learn==1.10.0
+python -B scripts/a03_run_full_benchmark.py \
+  --graph data/hanoi-road-snapshot-candidate-v1/hanoi-road-graph.json \
+  --d03-dir "/path/to/ambulance-d03" \
+  --d04-dir "/path/to/ambulance-d04" \
+  --output-dir results/a03-full-benchmark \
+  --repeats 4 \
+  --ml-repeats 3 \
   --allow-candidate-snapshot
 ```
 
-The raw run-level output is generated locally as `results/a03_classical_raw.csv`.
-The aggregated results are committed as
-[`results/a03_classical_summary.csv`](results/a03_classical_summary.csv), and the
-full interpretation is available in
-[`docs/A03_CLASSICAL_BENCHMARK_REPORT.md`](docs/A03_CLASSICAL_BENCHMARK_REPORT.md).
+Run the focused routing regression tests with:
 
-This A03 runner currently freezes the three classical configurations. The A02
-ML integration modules and D04 schemas are present in the branch, but A*-ML is
-not included in this classical runner until the D04 runtime artifacts and the
-group's GO decision are supplied and separately validated.
+```bash
+python -B -m unittest discover -s tests -p "test_a02_ml_search.py" -v
+python -B -m unittest discover -s tests -p "test_a03_runner.py" -v
+python -B -m unittest discover -s tests -p "test_a03_ml_timing.py" -v
+```
+
+### GitHub Actions evidence
+
+The workflow downloads D03 and D04 to temporary runner storage, verifies
+archive integrity and file hashes, runs routing regression tests and the real
+D04 integration pilot, then runs the full benchmark. It uploads only the
+package inventory and CSV/JSON evidence; the original D03/D04 ZIP packages and
+trained model are not committed or uploaded as benchmark artifacts.
+
+The road graph currently has status **candidate**. Results generated with the
+candidate flag are internal validation evidence, not approved official Hanoi
+benchmark results. D04 does not guarantee an admissible heuristic, optimal
+A*-ML paths, or a suboptimality bound. Report empirical path-cost gaps rather
+than claiming optimality.
