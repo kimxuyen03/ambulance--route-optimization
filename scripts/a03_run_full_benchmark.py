@@ -203,6 +203,11 @@ def main() -> None:
         raise SystemExit("--repeats and --ml-repeats must be >= 1")
     if args.ml_repeats > args.repeats:
         raise SystemExit("--ml-repeats cannot exceed --repeats because each ML row requires a matching Dijkstra oracle repeat")
+    if (args.repeats, args.ml_repeats) != (4, 3):
+        raise SystemExit(
+            "The frozen A03 benchmark is configured for exactly 1,350 rows: "
+            "use --repeats 4 --ml-repeats 3"
+        )
 
     graph_path = Path(args.graph)
     d03_dir = Path(args.d03_dir)
@@ -243,6 +248,11 @@ def main() -> None:
     expected_ml = 90 * args.ml_repeats
     if len(ml_rows) != expected_ml:
         raise RuntimeError(f"A*-ML row count mismatch: {len(ml_rows)} != {expected_ml}")
+    if len(classical_rows) + len(ml_rows) != 1350:
+        raise RuntimeError(
+            "Frozen A03 benchmark must contain exactly 1,350 rows; got "
+            f"{len(classical_rows) + len(ml_rows)}"
+        )
 
     oracle = {
         (row["case_id"], row["scenario"], int(row["repeat"])): row
