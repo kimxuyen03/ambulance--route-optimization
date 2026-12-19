@@ -1,0 +1,49 @@
+name: A03 external D03-D04 package intake
+
+on:
+  push:
+    branches:
+      - feature/A03-temporal-data-pipeline
+    paths:
+      - "scripts/a03_external_data_inventory.py"
+      - ".github/workflows/a03-external-data-intake.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect-external-packages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/A03-temporal-data-pipeline
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Google Drive downloader
+        run: python -m pip install --disable-pip-version-check gdown
+
+      - name: Download D03 and D04 to temporary runner storage
+        env:
+          D04_FILE_ID: 1VQoI60pMWKvPah1XYtbFiU8RTcqZyD1l
+          D03_FILE_ID: 14YprrUWKWp9WHf1HKk8BqVpRyiqYGhIG
+        run: |
+          mkdir -p /tmp/a03-inputs
+          gdown "$D03_FILE_ID" -O /tmp/a03-inputs/d03.zip
+          gdown "$D04_FILE_ID" -O /tmp/a03-inputs/d04.zip
+
+      - name: Verify ZIP integrity and inventory D03/D04 contents
+        run: python -B scripts/a03_external_data_inventory.py /tmp/a03-inputs results/a03_external_package_inventory.json
+
+      - name: Upload package inventory (never upload source ZIPs or model)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: a03-external-package-inventory
+          path: results/a03_external_package_inventory.json
+          if-no-files-found: warn
