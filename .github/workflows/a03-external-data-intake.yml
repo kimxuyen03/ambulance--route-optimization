@@ -34,10 +34,8 @@ jobs:
           D03_FILE_ID: 14YprrUWKWp9WHf1HKk8BqVpRyiqYGhIG
         run: |
           mkdir -p /tmp/a03-inputs
-          gdown --fuzzy "https://drive.google.com/file/d/${D03_FILE_ID}/view" -O /tmp/a03-inputs/d03-package.zip
-          gdown --fuzzy "https://drive.google.com/file/d/${D04_FILE_ID}/view" -O /tmp/a03-inputs/d04-package.zip
-          mv /tmp/a03-inputs/d03-package.zip /tmp/a03-inputs/d03.zip
-          mv /tmp/a03-inputs/d04-package.zip /tmp/a03-inputs/d04.zip
+          gdown "$D03_FILE_ID" -O /tmp/a03-inputs/d03.zip
+          gdown "$D04_FILE_ID" -O /tmp/a03-inputs/d04.zip
 
       - name: Verify ZIP integrity and inventory D03/D04 contents
         run: python -B scripts/a03_external_data_inventory.py /tmp/a03-inputs results/a03_external_package_inventory.json
