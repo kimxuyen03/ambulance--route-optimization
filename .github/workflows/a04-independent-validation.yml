@@ -7,6 +7,8 @@ on:
     paths:
       - "scripts/a04_validate_routes.py"
       - "tests/test_a04_route_validation.py"
+      - "scripts/a04_reverse_cache_reference.py"
+      - "tests/test_a04_reverse_cache_reference.py"
       - ".github/workflows/a04-independent-validation.yml"
   workflow_dispatch:
 
