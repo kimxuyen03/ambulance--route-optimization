@@ -5,3 +5,6 @@ pyproj
 numpy
 scipy
 ijson
+joblib
+scikit-learn
+threadpoolctl

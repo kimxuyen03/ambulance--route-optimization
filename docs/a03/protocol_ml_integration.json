@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "scope": "validation_only",
+  "a03_ml_interface": "protocol_13_features",
+  "graph_sha256": "7a160ba119536bc9095976a6ed552ffb5618f334f2ea13b207da593267bda1b0",
+  "model_sha256": "ce8e59b8e19fe5ec309006a05da8778ebc975073a8c896c031244084c60b5db2",
+  "feature_count": 13,
+  "scenarios_checked": 9,
+  "sampled_rows_checked": 225,
+  "goal_zero_checks": 9,
+  "cache_isolation_checks": 9,
+  "max_feature_difference": 0.0,
+  "max_prediction_difference_s": 0.0,
+  "cost_model_event_checks": "PASS",
+  "feature_parity": "PASS",
+  "prediction_parity": "PASS",
+  "cache_validation": "PASS",
+  "common_runner_pilot": "pending",
+  "test_data_loaded": false
+}

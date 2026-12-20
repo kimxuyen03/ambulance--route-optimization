@@ -1,0 +1,44 @@
+name: A03 frozen graph smoke
+
+on:
+  push:
+    branches:
+      - feature/A03-temporal-data-pipeline
+    paths:
+      - "src/**"
+      - "scripts/a03_frozen_graph_smoke.py"
+      - "data/hanoi-road-snapshot-candidate-v1/**"
+      - ".github/workflows/a03-frozen-graph-smoke.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  frozen-graph-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout A03 branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run A03 unit and adapter tests
+        run: python -B -m unittest discover -s tests -p "test_a03_*.py" -v
+
+      - name: Run classical A03 runner on frozen candidate graph
+        run: python -B scripts/a03_frozen_graph_smoke.py
+
+      - name: Upload smoke-test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: a03-frozen-graph-smoke
+          path: |
+            results/a03_frozen_graph_smoke.csv
+            results/a03_frozen_graph_smoke_summary.txt
+          if-no-files-found: warn

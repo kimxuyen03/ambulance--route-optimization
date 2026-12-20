@@ -1,0 +1,29 @@
+{
+  "artifact": "classical_pilot.csv",
+  "purpose": "Classical baseline pilot results for A02",
+  "provenance": "Unmodified classical rows extracted from the original verified D04 pilot",
+  "independent_new_experiment": false,
+  "source_file": "D04/pilot_results.csv",
+  "source_csv_sha256": "4561b7f0904a0105e1e1e7128bc869d8a414001030814b63fa9e8d19289b67cc",
+  "a02_execution_commit": "00991a279a812280da66ee122793fc8002b0af09",
+  "graph_sha256": "7a160ba119536bc9095976a6ed552ffb5618f334f2ea13b207da593267bda1b0",
+  "pilot_protocol_sha256": "70a132a9eff58b8a4860ef7b96eb81bcd9d29b912fbbd5540db10e68c79832a0",
+  "pilot_cases_sha256": "29e3ea702423ffcedee82d8d1d7f22e4c9b5410acf0b1bbe3f3e37355a514685",
+  "pilot_scenarios_sha256": "7e0aaa56416f9b192f04c70210b633c577cbcec6abccb54936cd4439662b8272",
+  "split": "validation",
+  "od_count": 3,
+  "scenario_count": 9,
+  "algorithm_count": 4,
+  "repeats": 1,
+  "thread_limit": 1,
+  "rows": 36,
+  "rows_per_algorithm": {
+    "Dijkstra": 9,
+    "A*": 9,
+    "WA*-1.5": 9,
+    "WA*-2.0": 9
+  },
+  "correctness_passed": 36,
+  "test_data_loaded": false,
+  "csv_sha256": "d82a77ad67c4e1d1d6fd3f4addbb08d96474101657e79f08bdfc5483b6dc1f7b"
+}

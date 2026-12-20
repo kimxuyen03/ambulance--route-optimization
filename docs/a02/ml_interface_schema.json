@@ -1,0 +1,92 @@
+{
+  "schema_version": "a02-ml-interface-v1",
+  "a02_execution_commit": "00991a279a812280da66ee122793fc8002b0af09",
+  "routing_objective": "time",
+  "cost_unit": "seconds",
+  "graph_sha256": "7a160ba119536bc9095976a6ed552ffb5618f334f2ea13b207da593267bda1b0",
+  "traffic_assumptions": {
+    "normal_speed_kmh": 40.0,
+    "congestion_speed_kmh": 12.0,
+    "closed_edges_available": false
+  },
+  "feature_input": {
+    "count": 9,
+    "order": [
+      "h_geo_s",
+      "delta_lat_deg",
+      "delta_lng_deg",
+      "open_in_degree",
+      "open_out_degree",
+      "mean_out_cost_s",
+      "slow_edge_count",
+      "closed_edge_count",
+      "nearest_affected_edge_km"
+    ],
+    "dtype": "float64",
+    "vector_shape": [
+      9
+    ],
+    "source": "Original D03 RoadFeatureExtractor"
+  },
+  "prediction_output": {
+    "quantity": "Estimated remaining travel time",
+    "unit": "seconds"
+  },
+  "entrypoints": {
+    "routing_engine": {
+      "module": "src.ml_integration",
+      "class": "MLRoutingEngine",
+      "constructor_signature": "(graph_path, artifact_dir)"
+    },
+    "prepare_query": {
+      "signature": "(self, event, goal_id)",
+      "returns": [
+        "CostModel",
+        "MLQueryHeuristic"
+      ]
+    },
+    "heuristic_callback": {
+      "signature": "(self, node_id, goal_id)"
+    },
+    "prediction_wrapper": {
+      "signature": "(self, node_id, goal_node_id, features=None)"
+    },
+    "search": {
+      "signature": "(graph: 'RoadGraph', start: 'str', goal: 'str', model: 'CostModel', algorithm: 'str' = 'astar', weight: 'float' = 1.0, ml_heuristic=None) -> 'dict'",
+      "algorithm": "astar_ml",
+      "model_weight": 1.0
+    }
+  },
+  "runtime_contract": {
+    "goal_heuristic_zero": true,
+    "negative_prediction_handling": "Clamp to zero",
+    "nonfinite_prediction_fallback": "Geographic heuristic h_geo_s",
+    "invalid_feature_vector": "Reject invalid input",
+    "node_reopening": true,
+    "stale_heap_entries": "Skip",
+    "oracle": "Dijkstra using the same cost model",
+    "ml_admissibility_guaranteed": false,
+    "ml_optimality_bound_claimed": false
+  },
+  "d04_artifacts": {
+    "model_file": "model.joblib",
+    "model_sha256": "7568fbb91eb5a5db3d59c6584c7f3432962905d4eb5c924697dd9a77dd09eda7",
+    "model_schema_reference": "d04_model_schema.json",
+    "model_schema_sha256": "acca55371d956b746e01488d05c1061d63e7336b6d9ebcd5edaeee6d97e0d6e2",
+    "feature_manifest_reference": "d03_feature_manifest.json",
+    "feature_manifest_sha256": "7aec26b3cf3318b4fd37446b4bf65ddf21d2a2c0e68af68795362e922ad8108d",
+    "feature_extractor_sha256": "0c4b3fc45c3837d23581a816d4955e21080c5a3d2bbcc8e8288cdb4635b72d21",
+    "runtime_dependencies": {
+      "generate_events.py": "0b40b8112459a87f3bb3bd9abddd7cd235091dfb8ee7faf1fa62645a108d862d"
+    }
+  },
+  "validation": {
+    "scope": "Validation OD pairs only",
+    "feature_parity_samples": 675,
+    "maximum_feature_difference": 0.0,
+    "maximum_prediction_difference": 0.0,
+    "goal_heuristic_check": "PASS",
+    "real_graph_pilot_correctness": "45/45 PASS",
+    "test_data_used": false
+  }
+}

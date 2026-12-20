@@ -1,0 +1,61 @@
+Frozen validation pilot inputs: PASS
+Setup time (ms): 1597.6160999853164
+Execution mode: pilot
+Decision: PILOT
+OD pairs: 3
+OD/scenario pairs: 9
+[1/45] VA01-reference | normal | A*-ML | repeat=1 | PENDING_ORACLE
+[2/45] VA01-reference | normal | A* | repeat=1 | PENDING_ORACLE
+[3/45] VA01-reference | normal | WA*-1.5 | repeat=1 | PENDING_ORACLE
+[4/45] VA01-reference | normal | Dijkstra | repeat=1 | PENDING_ORACLE
+[5/45] VA01-reference | normal | WA*-2.0 | repeat=1 | PENDING_ORACLE
+[6/45] VA01-reference | congestion | WA*-2.0 | repeat=1 | PENDING_ORACLE
+[7/45] VA01-reference | congestion | A*-ML | repeat=1 | PENDING_ORACLE
+[8/45] VA01-reference | congestion | A* | repeat=1 | PENDING_ORACLE
+[9/45] VA01-reference | congestion | Dijkstra | repeat=1 | PENDING_ORACLE
+[10/45] VA01-reference | congestion | WA*-1.5 | repeat=1 | PENDING_ORACLE
+[11/45] VA01-reference | closure | Dijkstra | repeat=1 | PENDING_ORACLE
+[12/45] VA01-reference | closure | WA*-1.5 | repeat=1 | PENDING_ORACLE
+[13/45] VA01-reference | closure | A*-ML | repeat=1 | PENDING_ORACLE
+[14/45] VA01-reference | closure | A* | repeat=1 | PENDING_ORACLE
+[15/45] VA01-reference | closure | WA*-2.0 | repeat=1 | PENDING_ORACLE
+[16/45] VA02-reference | normal | A* | repeat=1 | PENDING_ORACLE
+[17/45] VA02-reference | normal | WA*-1.5 | repeat=1 | PENDING_ORACLE
+[18/45] VA02-reference | normal | Dijkstra | repeat=1 | PENDING_ORACLE
+[19/45] VA02-reference | normal | A*-ML | repeat=1 | PENDING_ORACLE
+[20/45] VA02-reference | normal | WA*-2.0 | repeat=1 | PENDING_ORACLE
+[21/45] VA02-reference | congestion | WA*-2.0 | repeat=1 | PENDING_ORACLE
+[22/45] VA02-reference | congestion | Dijkstra | repeat=1 | PENDING_ORACLE
+[23/45] VA02-reference | congestion | A*-ML | repeat=1 | PENDING_ORACLE
+[24/45] VA02-reference | congestion | WA*-1.5 | repeat=1 | PENDING_ORACLE
+[25/45] VA02-reference | congestion | A* | repeat=1 | PENDING_ORACLE
+[26/45] VA02-reference | closure | Dijkstra | repeat=1 | PENDING_ORACLE
+[27/45] VA02-reference | closure | A*-ML | repeat=1 | PENDING_ORACLE
+[28/45] VA02-reference | closure | A* | repeat=1 | PENDING_ORACLE
+[29/45] VA02-reference | closure | WA*-2.0 | repeat=1 | PENDING_ORACLE
+[30/45] VA02-reference | closure | WA*-1.5 | repeat=1 | PENDING_ORACLE
+[31/45] VA03-reference | normal | A* | repeat=1 | PENDING_ORACLE
+[32/45] VA03-reference | normal | WA*-2.0 | repeat=1 | PENDING_ORACLE
+[33/45] VA03-reference | normal | Dijkstra | repeat=1 | PENDING_ORACLE
+[34/45] VA03-reference | normal | WA*-1.5 | repeat=1 | PENDING_ORACLE
+[35/45] VA03-reference | normal | A*-ML | repeat=1 | PENDING_ORACLE
+[36/45] VA03-reference | congestion | WA*-1.5 | repeat=1 | PENDING_ORACLE
+[37/45] VA03-reference | congestion | WA*-2.0 | repeat=1 | PENDING_ORACLE
+[38/45] VA03-reference | congestion | Dijkstra | repeat=1 | PENDING_ORACLE
+[39/45] VA03-reference | congestion | A* | repeat=1 | PENDING_ORACLE
+[40/45] VA03-reference | congestion | A*-ML | repeat=1 | PENDING_ORACLE
+[41/45] VA03-reference | closure | Dijkstra | repeat=1 | PENDING_ORACLE
+[42/45] VA03-reference | closure | A* | repeat=1 | PENDING_ORACLE
+[43/45] VA03-reference | closure | WA*-1.5 | repeat=1 | PENDING_ORACLE
+[44/45] VA03-reference | closure | WA*-2.0 | repeat=1 | PENDING_ORACLE
+[45/45] VA03-reference | closure | A*-ML | repeat=1 | PENDING_ORACLE
+============================================================
+Total runs: 45
+Correctness passed: 45
+Failed runs: 0
+No-route runs: 0
+Total time (s): 32.672
+Sampled peak RAM (MiB): 256.18
+Test data loaded: False
+Output directory: docs\a03\common_runner_pilot
+A03 COMMON RUNNER EXECUTION COMPLETED
