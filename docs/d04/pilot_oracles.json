@@ -1,0 +1,65 @@
+[
+  {
+    "case_id": "VA01-reference",
+    "scenario": "normal",
+    "start": "node_8259084760",
+    "goal": "node_5719106773",
+    "oracle_eta_s": 498.427673012264
+  },
+  {
+    "case_id": "VA01-reference",
+    "scenario": "congestion",
+    "start": "node_8259084760",
+    "goal": "node_5719106773",
+    "oracle_eta_s": 507.29458351362433
+  },
+  {
+    "case_id": "VA01-reference",
+    "scenario": "closure",
+    "start": "node_8259084760",
+    "goal": "node_5719106773",
+    "oracle_eta_s": 500.22766415675665
+  },
+  {
+    "case_id": "VA02-reference",
+    "scenario": "normal",
+    "start": "node_10131967124",
+    "goal": "node_10139319551",
+    "oracle_eta_s": 405.6453369709136
+  },
+  {
+    "case_id": "VA02-reference",
+    "scenario": "congestion",
+    "start": "node_10131967124",
+    "goal": "node_10139319551",
+    "oracle_eta_s": 410.5721156959936
+  },
+  {
+    "case_id": "VA02-reference",
+    "scenario": "closure",
+    "start": "node_10131967124",
+    "goal": "node_10139319551",
+    "oracle_eta_s": 410.6321531107907
+  },
+  {
+    "case_id": "VA03-reference",
+    "scenario": "normal",
+    "start": "node_14184463447",
+    "goal": "node_14318252829",
+    "oracle_eta_s": 297.213805236823
+  },
+  {
+    "case_id": "VA03-reference",
+    "scenario": "congestion",
+    "start": "node_14184463447",
+    "goal": "node_14318252829",
+    "oracle_eta_s": 306.7153730842061
+  },
+  {
+    "case_id": "VA03-reference",
+    "scenario": "closure",
+    "start": "node_14184463447",
+    "goal": "node_14318252829",
+    "oracle_eta_s": 320.34711947532355
+  }
+]

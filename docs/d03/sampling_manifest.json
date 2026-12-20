@@ -1,0 +1,1227 @@
+{
+  "manifest_id": "hanoi-ml-sampling-protocol-v1",
+  "status": "sampled_pending_validation",
+  "graph_sha256": "7a160ba119536bc9095976a6ed552ffb5618f334f2ea13b207da593267bda1b0",
+  "config_sha256": "d4ac3ed406e30024b9f00a269ff7711fbc10e55fe5d0447acb8f27198570f5ea",
+  "source_label_manifest_sha256": "e817c9495e887b95b4cec7c10701072bd9f05df21b58c1c5e50f999b54823214",
+  "test_freeze_sha256": "761a6fcdaee2bfb3300a92736b870f97a0dbf14a6ef9a57e331deecccf895025",
+  "test_labels_loaded": false,
+  "results": {
+    "train": {
+      "source_file": "train_labels.csv.gz",
+      "source_sha256": "5629e57db09f5bce8d214a8f6a4e290e5793c6cb51db8fb4096dc2597259f982",
+      "sampled_rows": 29250,
+      "file": "sampled_train_labels.csv.gz",
+      "sha256": "a9fd876aa0748960b369e299b8f55f026e115663e94f00ca806ce9eade9acec2"
+    },
+    "validation": {
+      "source_file": "val_labels.csv.gz",
+      "source_sha256": "cd9c3b63536bc7d2ccc558c18e41997f8861ecd7d2e26f602c841bc184b1e28d",
+      "sampled_rows": 7500,
+      "file": "sampled_val_labels.csv.gz",
+      "sha256": "26ca2a90dcdae3f3bd1bec04d00e0bbf89621bd31aaeddf317111027673f1fb2"
+    }
+  },
+  "groups": [
+    {
+      "split": "train",
+      "goal_id": "TR01",
+      "scenario": "normal",
+      "event_signature": "",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 635995910648712096,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR01",
+      "scenario": "congestion",
+      "event_signature": "4567368fc3304f2795b20aa816596947b4a4dacbe5f6c94597d47df89b0d58e6",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 11577251934175981284,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR01",
+      "scenario": "closure",
+      "event_signature": "deb786f10c10c2dd6fc3b2781c2296c6f9b51fc12e1f567e37f0114f570b3a6d",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 8687759008196860252,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR02",
+      "scenario": "normal",
+      "event_signature": "",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 9545240106645967577,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR02",
+      "scenario": "congestion",
+      "event_signature": "81b506cf64ed2221fb32684fd23da5857f09124a6b0dbf652a84cff448f2248d",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 4102100290011106472,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR02",
+      "scenario": "closure",
+      "event_signature": "72881188d03035d473d887e282f2cf00ac1c92f27f5028df0d8fb54c758e2f7a",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 8650443331941115349,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR03",
+      "scenario": "normal",
+      "event_signature": "",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 10973566274277769783,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR03",
+      "scenario": "congestion",
+      "event_signature": "b180b84d9af83a5e94b11e52e93877f928cb5da04a612045b699a87148b4762d",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 2877895378524573519,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR03",
+      "scenario": "closure",
+      "event_signature": "ee2f173a076990c6e1b961d536fb9f4e04fdc36d63aa45241f8d910d255965ca",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 14488647184405848713,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR04",
+      "scenario": "normal",
+      "event_signature": "",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 11951069979777608836,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR04",
+      "scenario": "congestion",
+      "event_signature": "0a1e2e0a965587be91a4dab1f28593ffbeb8fde1389db7504d3b1ec2c8628346",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 885191989588574022,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR04",
+      "scenario": "closure",
+      "event_signature": "244eea4b30188e294e109672b657f62411ec15d625df3f81c7550bdb618e225e",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 4666968564259322575,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR05",
+      "scenario": "normal",
+      "event_signature": "",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 13597053409818493350,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR05",
+      "scenario": "congestion",
+      "event_signature": "94afe12dc4f2a722043eb7edd70a74d2fbdf4dfcb286bcdebb10dd8da8f8a38d",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 9266237878504149632,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR05",
+      "scenario": "closure",
+      "event_signature": "4f0a8d292323f8db1ed5d89483ee85833d844b3be129dd1ea33e2acd7837073e",
+      "eligible": 36865,
+      "unreachable": 1075,
+      "goal_excluded": 1,
+      "seed": 2942422587492260704,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR06",
+      "scenario": "normal",
+      "event_signature": "",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 6870900983468989088,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR06",
+      "scenario": "congestion",
+      "event_signature": "a8c57e9fdd242f6d43d388531bdd1f44a959af2a57da30a855aad7ba510b6243",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 9539565222283123360,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR06",
+      "scenario": "closure",
+      "event_signature": "3ca68106dab50992bc92546616416e8be0c8eadf6868c96b7000e81e4dc551d3",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 15651581004182707138,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR07",
+      "scenario": "normal",
+      "event_signature": "",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 2246489161060695548,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR07",
+      "scenario": "congestion",
+      "event_signature": "462f5e4dcd969309b52168ddb411af59f01d2ccac7468a71c41b391576c17e97",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 12989185407300772364,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR07",
+      "scenario": "closure",
+      "event_signature": "f617b5a75cfecc23931850052e0a5d1c04200dd3fd04517cd5633255768e46e2",
+      "eligible": 36865,
+      "unreachable": 1075,
+      "goal_excluded": 1,
+      "seed": 1902372320425838311,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR08",
+      "scenario": "normal",
+      "event_signature": "",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 9202747521298550535,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR08",
+      "scenario": "congestion",
+      "event_signature": "2e207f3e3cb04f10377162bfd7fe6aa5d5ba73b26ff59edca877203989cab3b8",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 11932823379090123634,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR08",
+      "scenario": "closure",
+      "event_signature": "303a3321e2f211607536cef91c7a0b57ab31853d9823e941b745398042270eeb",
+      "eligible": 36863,
+      "unreachable": 1077,
+      "goal_excluded": 1,
+      "seed": 12808065933475328062,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR09",
+      "scenario": "normal",
+      "event_signature": "",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 8552132856932339887,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR09",
+      "scenario": "congestion",
+      "event_signature": "32feeba39d911566fdbc04709c1e2331290c3ce8f1103da5d3431d3b8269ba21",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 12727461633334852536,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR09",
+      "scenario": "closure",
+      "event_signature": "80005037aa82d70ea5bc8d457de91b8cf854cb3fa388c41c6e619cb4e0f6842b",
+      "eligible": 73,
+      "unreachable": 37867,
+      "goal_excluded": 1,
+      "seed": 7510679847059582434,
+      "sampled": 73,
+      "stratum_counts": {
+        "near": 25,
+        "mid": 24,
+        "far": 24
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR10",
+      "scenario": "normal",
+      "event_signature": "",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 14324009112222108859,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR10",
+      "scenario": "congestion",
+      "event_signature": "69a11e3da3c36d75fef5841f58a12afe70c532ef1d394a066c9560a9a982edb4",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 236734826346783972,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR10",
+      "scenario": "closure",
+      "event_signature": "d95197ae2eceb6d0d414b603eb104fc0a9c02e7aee66485a2ba058d2f5c6aa21",
+      "eligible": 36854,
+      "unreachable": 1086,
+      "goal_excluded": 1,
+      "seed": 2500021272464746603,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR11",
+      "scenario": "normal",
+      "event_signature": "",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 5688796014849758596,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR11",
+      "scenario": "congestion",
+      "event_signature": "ba206f032760fcba891b8add4f8b7f3ec35753c2a191bcb93869a9965f7aed93",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 8196857569007321322,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR11",
+      "scenario": "closure",
+      "event_signature": "9e8b8fde48c3279125ac5545ec30215b9675b6bb6ab5aebaaa57d9d0f2e8ce7d",
+      "eligible": 36862,
+      "unreachable": 1078,
+      "goal_excluded": 1,
+      "seed": 3488542917916707329,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR12",
+      "scenario": "normal",
+      "event_signature": "",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 13356927251516030153,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR12",
+      "scenario": "congestion",
+      "event_signature": "4905e9d2ffe6ad3ac457991406dc83c2a5356428b5ad3673a4e314cf335e5950",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 1503812914922865843,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR12",
+      "scenario": "closure",
+      "event_signature": "8f30985697cca8688ca70227e21e8707c39f97d49fadc4b3cdfe57197a27f335",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 7952842905384587364,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR13",
+      "scenario": "normal",
+      "event_signature": "",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 7549347828504819584,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR13",
+      "scenario": "congestion",
+      "event_signature": "d607ce3b82473b3f940f66b40ad8f55176704b91587097a11ae8239b089f9b9e",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 11877215073804791450,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR13",
+      "scenario": "closure",
+      "event_signature": "3569f5b50bc177133e7e623a1ccb7bad0767cbbc176ac2a5adebabe3f47b8c22",
+      "eligible": 36864,
+      "unreachable": 1076,
+      "goal_excluded": 1,
+      "seed": 165524126878054220,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR14",
+      "scenario": "normal",
+      "event_signature": "",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 1273539531246555294,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR14",
+      "scenario": "congestion",
+      "event_signature": "febde8f757825d239bdb95d3a717d34248602188be4c9950031a55a65acf72cc",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 7165038239294897300,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR14",
+      "scenario": "closure",
+      "event_signature": "b5927f7c5fe68c2aa9e07579e0eb2bd6f5f47af06225dee58ba532783764fad6",
+      "eligible": 36817,
+      "unreachable": 1123,
+      "goal_excluded": 1,
+      "seed": 14583474489648548557,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR15",
+      "scenario": "normal",
+      "event_signature": "",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 15817727579013303549,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR15",
+      "scenario": "congestion",
+      "event_signature": "40a7d7581aa604dc386ab4eba8a2a1902261089d438e66cb3845a4e537e3f430",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 3244551187636019380,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR15",
+      "scenario": "closure",
+      "event_signature": "47f634fdf0e9d01a729ccb0a65da1c5fa0c8ee94700db1401041bfcf4386c54a",
+      "eligible": 177,
+      "unreachable": 37763,
+      "goal_excluded": 1,
+      "seed": 17038017324685139609,
+      "sampled": 177,
+      "stratum_counts": {
+        "near": 59,
+        "mid": 59,
+        "far": 59
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR16",
+      "scenario": "normal",
+      "event_signature": "",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 10463609462787767260,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR16",
+      "scenario": "congestion",
+      "event_signature": "b28e0b20cc45cc596fb77f1af26b1eed72a9cac0c306cedaefeaf8b57c6d24d3",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 17071072806777490268,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR16",
+      "scenario": "closure",
+      "event_signature": "1012e822edc79b3a9b054baacbfb77b6d6913993c0d353ea1b3af7bdb55a8e39",
+      "eligible": 36862,
+      "unreachable": 1078,
+      "goal_excluded": 1,
+      "seed": 10862958295123905094,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR17",
+      "scenario": "normal",
+      "event_signature": "",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 3222576390228533344,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR17",
+      "scenario": "congestion",
+      "event_signature": "fb7fbad48b37aa5e359a1c7fe2f82d5b234c085134371ced391ed2f1d24966d6",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 14721965733851265589,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR17",
+      "scenario": "closure",
+      "event_signature": "76be776c216e472e6ea9f6fdd20fec2c80d8df81dce90325c3faedcfb2f0963d",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 4767953262326244361,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR18",
+      "scenario": "normal",
+      "event_signature": "",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 12292178493295197373,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR18",
+      "scenario": "congestion",
+      "event_signature": "8e8477b49d372e9078167ce606030989752290284f47a12795bfe05e40eb8b1a",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 10230069808194644888,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR18",
+      "scenario": "closure",
+      "event_signature": "94ea30cf7187aff918dec93e5e333b37b8cf9a7b19758826e6f5f2dd5cda6476",
+      "eligible": 36860,
+      "unreachable": 1080,
+      "goal_excluded": 1,
+      "seed": 7132927554903197350,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR19",
+      "scenario": "normal",
+      "event_signature": "",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 16109271467530533637,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR19",
+      "scenario": "congestion",
+      "event_signature": "2930b3b00e1ce296e31b5c59f0d453461705eef1574efdb0b10bc563a907a3b8",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 4715198598137212972,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR19",
+      "scenario": "closure",
+      "event_signature": "dadea758dce793a95342e02e5a0d76e0a0e7972a017d9fb1d906e70c815bdee7",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 10240024218882006530,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR20",
+      "scenario": "normal",
+      "event_signature": "",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 5908468914511978443,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR20",
+      "scenario": "congestion",
+      "event_signature": "a2a2b5400b4f48c1246c008c55327f35b5a16ebbbe984afa0c060d1356824705",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 3901071339510416976,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "train",
+      "goal_id": "TR20",
+      "scenario": "closure",
+      "event_signature": "ab2441ac04a6e935fa5169839b3ca2c894b4e7e500445860d9e0ce677c78d269",
+      "eligible": 36865,
+      "unreachable": 1075,
+      "goal_excluded": 1,
+      "seed": 2366088826812936846,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "validation",
+      "goal_id": "VA01",
+      "scenario": "normal",
+      "event_signature": "",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 11866091707941411407,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "validation",
+      "goal_id": "VA01",
+      "scenario": "congestion",
+      "event_signature": "e71add94260171824c4e2c585eab8767e76162f216af56451c185e0a5e90cd1a",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 2388754171777544190,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "validation",
+      "goal_id": "VA01",
+      "scenario": "closure",
+      "event_signature": "335ac6a7888122b76d78366c3c63e5b3cf83b950474ea60f0efad8c579ea6347",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 11861567599570640298,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "validation",
+      "goal_id": "VA02",
+      "scenario": "normal",
+      "event_signature": "",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 9011969310939687308,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "validation",
+      "goal_id": "VA02",
+      "scenario": "congestion",
+      "event_signature": "f1464940b8a470936339e11207e38defd614f4f2ec09b03059f10ffc4026e8c8",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 14366936066452764738,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "validation",
+      "goal_id": "VA02",
+      "scenario": "closure",
+      "event_signature": "1a62fac453c62cbbad2df344f5383bed77da4a1d01c425165f9e90e4f5a5af32",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 13041326322911467308,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "validation",
+      "goal_id": "VA03",
+      "scenario": "normal",
+      "event_signature": "",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 16232230961168781266,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "validation",
+      "goal_id": "VA03",
+      "scenario": "congestion",
+      "event_signature": "cf5224baf26a3aaeebf9118618e4dc416a08911b6b5698ca242e55384e3cff94",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 6355597250581297956,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "validation",
+      "goal_id": "VA03",
+      "scenario": "closure",
+      "event_signature": "18b77d212cf18c7dc0dc7ee11e8df547e800efbc42f6a149c83ff122a83943fd",
+      "eligible": 36856,
+      "unreachable": 1084,
+      "goal_excluded": 1,
+      "seed": 7957855973232097966,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "validation",
+      "goal_id": "VA04",
+      "scenario": "normal",
+      "event_signature": "",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 14517217472374202168,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "validation",
+      "goal_id": "VA04",
+      "scenario": "congestion",
+      "event_signature": "fc09378925f8afd0cd2e8d4f2a7ed1dced1403e8e3392be4ce28c6589e36ea66",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 853512464646849766,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "validation",
+      "goal_id": "VA04",
+      "scenario": "closure",
+      "event_signature": "af54f72fae9c74d3b4e19c07d355e6529e9f834fdaf9ebb5824f2c908a4a10f5",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 5732878631018260694,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "validation",
+      "goal_id": "VA05",
+      "scenario": "normal",
+      "event_signature": "",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 2667508638405521511,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "validation",
+      "goal_id": "VA05",
+      "scenario": "congestion",
+      "event_signature": "ec4137591b58497d67d6a222ab5f78c90e435afda922ab0b48f1943eab2c4a3e",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 6140560824819262058,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    },
+    {
+      "split": "validation",
+      "goal_id": "VA05",
+      "scenario": "closure",
+      "event_signature": "764d0f47ec47b7121261e76f181aa23d5c0e86ad14b28636026fd921a42b0bcd",
+      "eligible": 36866,
+      "unreachable": 1074,
+      "goal_excluded": 1,
+      "seed": 17008684948887478450,
+      "sampled": 500,
+      "stratum_counts": {
+        "near": 167,
+        "mid": 167,
+        "far": 166
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+
+{
+  "config_id": "hanoi-ml-protocol-alignment-v1",
+  "protocol": {
+    "name": "COSE202 Group 9 L03 Research Protocol",
+    "version": "1.0",
+    "date": "2026-12-17"
+  },
+  "status": "draft_pending_review",
+  "graph_sha256": "7a160ba119536bc9095976a6ed552ffb5618f334f2ea13b207da593267bda1b0",
+  "sampling": {
+    "max_nodes_per_goal_scenario": 500,
+    "reachable_only": true,
+    "exclude_goal": true,
+    "without_replacement": true,
+    "stratification": {
+      "distance_metric": "haversine_km",
+      "method": "equal_count_distance_strata",
+      "strata": ["near", "mid", "far"],
+      "target_counts_when_full": [167, 167, 166],
+      "tie_breaker": "node_id"
+    },
+    "insufficient_nodes_policy": "retain_all_eligible_nodes_without_oversampling",
+    "seeds": {
+      "train": 20261217,
+      "validation": 20261218
+    },
+    "seed_derivation": "stable_sha256_per_split_goal_scenario",
+    "expected_max_train_rows": 30000,
+    "expected_max_validation_rows": 7500
+  },
+  "preserve_frozen_test_inputs": true,
+  "test_labels_generated": false,
+  "test_features_generated": false
+}

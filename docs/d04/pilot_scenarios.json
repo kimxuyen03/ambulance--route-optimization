@@ -1,0 +1,110 @@
+[
+  {
+    "case_id": "VA01-reference",
+    "scenario": "normal",
+    "slow_directed_edges": [],
+    "closed_directed_edges": [],
+    "split": "validation",
+    "goal_id": "VA01",
+    "event_signature": null
+  },
+  {
+    "case_id": "VA01-reference",
+    "scenario": "congestion",
+    "slow_directed_edges": [
+      "15648:osm_way_703204202_segment_0:f",
+      "15649:osm_way_703204202_segment_1:f",
+      "15650:osm_way_703204202_segment_2:f",
+      "15651:osm_way_703204202_segment_3:f",
+      "15652:osm_way_703206412_segment_0:f"
+    ],
+    "closed_directed_edges": [],
+    "split": "validation",
+    "goal_id": "VA01",
+    "event_signature": "e71add94260171824c4e2c585eab8767e76162f216af56451c185e0a5e90cd1a"
+  },
+  {
+    "case_id": "VA01-reference",
+    "scenario": "closure",
+    "slow_directed_edges": [],
+    "closed_directed_edges": [
+      "16294:osm_way_706521501_segment_2:f",
+      "16298:osm_way_706521502_segment_0:r"
+    ],
+    "split": "validation",
+    "goal_id": "VA01",
+    "event_signature": "335ac6a7888122b76d78366c3c63e5b3cf83b950474ea60f0efad8c579ea6347"
+  },
+  {
+    "case_id": "VA02-reference",
+    "scenario": "normal",
+    "slow_directed_edges": [],
+    "closed_directed_edges": [],
+    "split": "validation",
+    "goal_id": "VA02",
+    "event_signature": null
+  },
+  {
+    "case_id": "VA02-reference",
+    "scenario": "congestion",
+    "slow_directed_edges": [
+      "11976:osm_way_601468009_segment_5:f",
+      "11977:osm_way_601468009_segment_6:f",
+      "11978:osm_way_601468009_segment_7:f",
+      "11979:osm_way_601468009_segment_8:f",
+      "11980:osm_way_601468009_segment_9:f"
+    ],
+    "closed_directed_edges": [],
+    "split": "validation",
+    "goal_id": "VA02",
+    "event_signature": "f1464940b8a470936339e11207e38defd614f4f2ec09b03059f10ffc4026e8c8"
+  },
+  {
+    "case_id": "VA02-reference",
+    "scenario": "closure",
+    "slow_directed_edges": [],
+    "closed_directed_edges": [
+      "11971:osm_way_601468009_segment_0:f",
+      "19448:osm_way_848915397_segment_0:f"
+    ],
+    "split": "validation",
+    "goal_id": "VA02",
+    "event_signature": "1a62fac453c62cbbad2df344f5383bed77da4a1d01c425165f9e90e4f5a5af32"
+  },
+  {
+    "case_id": "VA03-reference",
+    "scenario": "normal",
+    "slow_directed_edges": [],
+    "closed_directed_edges": [],
+    "split": "validation",
+    "goal_id": "VA03",
+    "event_signature": null
+  },
+  {
+    "case_id": "VA03-reference",
+    "scenario": "congestion",
+    "slow_directed_edges": [
+      "1880:osm_way_36084921_segment_7:f",
+      "1881:osm_way_36084921_segment_8:f",
+      "1882:osm_way_36084921_segment_9:f",
+      "1883:osm_way_36084921_segment_10:f",
+      "1884:osm_way_36084921_segment_11:f"
+    ],
+    "closed_directed_edges": [],
+    "split": "validation",
+    "goal_id": "VA03",
+    "event_signature": "cf5224baf26a3aaeebf9118618e4dc416a08911b6b5698ca242e55384e3cff94"
+  },
+  {
+    "case_id": "VA03-reference",
+    "scenario": "closure",
+    "slow_directed_edges": [],
+    "closed_directed_edges": [
+      "19271:osm_way_838419180_segment_1:f",
+      "38708:osm_way_1559801495_segment_1:f"
+    ],
+    "split": "validation",
+    "goal_id": "VA03",
+    "event_signature": "18b77d212cf18c7dc0dc7ee11e8df547e800efbc42f6a149c83ff122a83943fd"
+  }
+]

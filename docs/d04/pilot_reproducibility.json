@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "scope": "same_data_configuration_reference_runner",
+  "official_a03_gate_status": "pending",
+  "protocol_sha256": "24b5eae74ef764950d27e37a14d2ed7404b3931471c10e0c576f35402385f711",
+  "model_sha256": "ce8e59b8e19fe5ec309006a05da8778ebc975073a8c896c031244084c60b5db2",
+  "runs_compared": 45,
+  "ml_runs_compared": 9,
+  "exact_route_match": true,
+  "exact_directed_edge_match": true,
+  "exact_expansion_match": true,
+  "exact_reopen_match": true,
+  "exact_ml_counter_match": true,
+  "max_numeric_differences": {
+    "eta_s": 0.0,
+    "oracle_eta_s": 0.0,
+    "distance_km": 0.0,
+    "cost": 0.0,
+    "gap_pct": 0.0
+  },
+  "relative_tolerance": 1e-08,
+  "absolute_tolerance": 1e-06,
+  "original_execution_seconds": 31.84262320000562,
+  "replay_execution_seconds": 31.90231770000537,
+  "original_peak_ram_mib": 280.66796875,
+  "replay_peak_ram_mib": 275.3984375,
+  "timing_exact_match_required": false,
+  "original_outputs_unchanged": true,
+  "test_data_loaded": false,
+  "replay_folder": "../ambulance-d04-protocol-v1-pilot-replay",
+  "replay_output_checksums": {
+    "pilot_results.csv": "bbfd820af091eb987c7ab98a055320dbc992d2f16b4f1499ca3e9249295d0ff1",
+    "pilot_routes.jsonl": "6503274de6538dfd1fc3969873b9db282191149b21d6c4320712d684ffe8a835",
+    "pilot_failures.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pilot_environment.json": "073a5c1127617c413c25aaf4c45243e78c81b680f228c2e02235e94f102d47f8"
+  },
+  "runner_sha256": "15c3adb8cc3db2d44ae04e804f7b2d3a4a520822e770d4ce62067c49e4af2004"
+}

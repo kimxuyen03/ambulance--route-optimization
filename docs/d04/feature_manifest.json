@@ -1,0 +1,49 @@
+{
+  "manifest_id": "hanoi-feature-schema-protocol-v1",
+  "status": "extractor_validated",
+  "graph_sha256": "7a160ba119536bc9095976a6ed552ffb5618f334f2ea13b207da593267bda1b0",
+  "feature_order": [
+    "h_geo_s",
+    "haversine_km",
+    "abs_delta_lat_deg",
+    "abs_delta_lng_deg",
+    "open_out_degree",
+    "open_in_degree",
+    "mean_out_cost_s",
+    "slow_edge_count",
+    "closed_edge_count",
+    "is_normal",
+    "is_congestion",
+    "is_closure",
+    "nearest_affected_endpoint_km"
+  ],
+  "feature_count": 13,
+  "heuristic_scale": 0.999999999999,
+  "target": "label_eta_s",
+  "normalization": "none",
+  "traffic_settings": {
+    "scenarios": [
+      "normal",
+      "congestion",
+      "closure"
+    ],
+    "normal_speed_kmh": 40,
+    "congestion_speed_kmh": 12,
+    "max_congestion_edges": 5,
+    "max_closure_edges": 2
+  },
+  "scenario_key_required": "scenario",
+  "attribution": "OpenStreetMap contributors",
+  "sampling_manifest_sha256": "60d1968d02ac70d36ef60e63c983e87aaf483a36723f52f02d6901cfd9ae9e06",
+  "feature_extractor_sha256": "ee40c124355650ccfaa0b85d446046c4e078318f29f15226c4a7af252866cdde",
+  "runtime_dependencies": {
+    "generate_events.py": "0b40b8112459a87f3bb3bd9abddd7cd235091dfb8ee7faf1fa62645a108d862d"
+  },
+  "validation": {
+    "toy_tests": "PASS",
+    "real_graph_scenarios": 75,
+    "feature_rows_checked": 36750,
+    "shared_feature_agreement": "PASS",
+    "new_features_checked": "PASS"
+  }
+}

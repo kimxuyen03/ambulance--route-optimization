@@ -1,0 +1,37 @@
+{
+  "status": "completed",
+  "review_status": "pending_team_review",
+  "graph_sha256": "7a160ba119536bc9095976a6ed552ffb5618f334f2ea13b207da593267bda1b0",
+  "model_sha256": "ce8e59b8e19fe5ec309006a05da8778ebc975073a8c896c031244084c60b5db2",
+  "validation_data_sha256": "f2cea860ae5c7ffdd2133b00ec6d0eeb802d8f67e56a08624e325ec778f7a274",
+  "validation_rows": 7500,
+  "validation_goals": 5,
+  "validation_groups": 15,
+  "feature_count": 13,
+  "target_unit": "seconds",
+  "overestimation_tolerance_s": 1e-06,
+  "ml": {
+    "rows": 7500,
+    "mae_s": 52.43285407616559,
+    "rmse_s": 73.62161153959498,
+    "overestimation_count": 5643,
+    "overestimation_rate_pct": 75.24,
+    "max_overestimation_s": 394.6180951638753
+  },
+  "geographic": {
+    "rows": 7500,
+    "mae_s": 105.16788909599654,
+    "rmse_s": 124.31933395696811,
+    "overestimation_count": 0,
+    "overestimation_rate_pct": 0.0,
+    "max_overestimation_s": 0.0
+  },
+  "raw_nonfinite_predictions": 0,
+  "raw_negative_predictions": 0,
+  "batch_prediction_seconds": 0.01229129999410361,
+  "cpu_thread_limit": 6,
+  "goal_zero_check": "separate_runtime_interface_test_required",
+  "validation_used_for_fitting": false,
+  "test_data_loaded": false,
+  "model_changed_during_validation": false
+}

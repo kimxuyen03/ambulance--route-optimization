@@ -1,0 +1,185 @@
+{
+  "manifest_id": "hanoi-ml-split-v1",
+  "status": "goals_selected",
+  "graph_sha256": "7a160ba119536bc9095976a6ed552ffb5618f334f2ea13b207da593267bda1b0",
+  "hospital_manifest_sha256": "5521ac3b51be9104b6105141093aabcc91f837a2fbfab02dff7ea2f881b0ad2e",
+  "test_freeze_sha256": "761a6fcdaee2bfb3300a92736b870f97a0dbf14a6ef9a57e331deecccf895025",
+  "selection_method": "Seeded sampling without replacement from the largest strongly connected component, excluding hospital test goals",
+  "largest_component_nodes": 36560,
+  "eligible_surrogate_nodes": 36557,
+  "train_seed": 20261217,
+  "validation_seed": 20261218,
+  "train_goals": [
+    {
+      "goal_id": "TR01",
+      "node_id": "node_11927988220",
+      "lat": 20.9936279,
+      "lng": 105.8636838
+    },
+    {
+      "goal_id": "TR02",
+      "node_id": "node_4802646322",
+      "lat": 21.0428715,
+      "lng": 105.8490708
+    },
+    {
+      "goal_id": "TR03",
+      "node_id": "node_5725064117",
+      "lat": 21.0517438,
+      "lng": 105.8670928
+    },
+    {
+      "goal_id": "TR04",
+      "node_id": "node_11195261428",
+      "lat": 21.0135527,
+      "lng": 105.8808217
+    },
+    {
+      "goal_id": "TR05",
+      "node_id": "node_2105175520",
+      "lat": 21.0232128,
+      "lng": 105.8291791
+    },
+    {
+      "goal_id": "TR06",
+      "node_id": "node_5710267048",
+      "lat": 21.0127247,
+      "lng": 105.8666798
+    },
+    {
+      "goal_id": "TR07",
+      "node_id": "node_13412579936",
+      "lat": 20.9952804,
+      "lng": 105.8543522
+    },
+    {
+      "goal_id": "TR08",
+      "node_id": "node_10698975321",
+      "lat": 21.0223186,
+      "lng": 105.8301996
+    },
+    {
+      "goal_id": "TR09",
+      "node_id": "node_426897230",
+      "lat": 21.0524684,
+      "lng": 105.8771109
+    },
+    {
+      "goal_id": "TR10",
+      "node_id": "node_11011500807",
+      "lat": 21.038614,
+      "lng": 105.8446578
+    },
+    {
+      "goal_id": "TR11",
+      "node_id": "node_11397157170",
+      "lat": 21.0472431,
+      "lng": 105.8455328
+    },
+    {
+      "goal_id": "TR12",
+      "node_id": "node_5707054217",
+      "lat": 21.0211944,
+      "lng": 105.8559752
+    },
+    {
+      "goal_id": "TR13",
+      "node_id": "node_8273316416",
+      "lat": 21.0357257,
+      "lng": 105.8783555
+    },
+    {
+      "goal_id": "TR14",
+      "node_id": "node_5722232994",
+      "lat": 21.0457754,
+      "lng": 105.8817525
+    },
+    {
+      "goal_id": "TR15",
+      "node_id": "node_8299226106",
+      "lat": 21.0548078,
+      "lng": 105.8339616
+    },
+    {
+      "goal_id": "TR16",
+      "node_id": "node_8831991745",
+      "lat": 21.0116179,
+      "lng": 105.8840222
+    },
+    {
+      "goal_id": "TR17",
+      "node_id": "node_14332720743",
+      "lat": 21.0326382,
+      "lng": 105.8389397
+    },
+    {
+      "goal_id": "TR18",
+      "node_id": "node_8277668101",
+      "lat": 21.0375165,
+      "lng": 105.8669085
+    },
+    {
+      "goal_id": "TR19",
+      "node_id": "node_13974000373",
+      "lat": 20.9917081,
+      "lng": 105.8766315
+    },
+    {
+      "goal_id": "TR20",
+      "node_id": "node_12317594597",
+      "lat": 21.0076242,
+      "lng": 105.8372957
+    }
+  ],
+  "validation_goals": [
+    {
+      "goal_id": "VA01",
+      "node_id": "node_5719106773",
+      "lat": 21.0533181,
+      "lng": 105.8641925
+    },
+    {
+      "goal_id": "VA02",
+      "node_id": "node_10139319551",
+      "lat": 21.0185412,
+      "lng": 105.8602928
+    },
+    {
+      "goal_id": "VA03",
+      "node_id": "node_14318252829",
+      "lat": 21.005464,
+      "lng": 105.8380557
+    },
+    {
+      "goal_id": "VA04",
+      "node_id": "node_1497544768",
+      "lat": 21.0213662,
+      "lng": 105.835006
+    },
+    {
+      "goal_id": "VA05",
+      "node_id": "node_10774615777",
+      "lat": 21.0453854,
+      "lng": 105.8693472
+    }
+  ],
+  "test_hospital_goals": [
+    {
+      "goal_id": "H01",
+      "node_id": "node_7707090492"
+    },
+    {
+      "goal_id": "H02",
+      "node_id": "node_8909952787"
+    },
+    {
+      "goal_id": "H03",
+      "node_id": "node_12058600565"
+    }
+  ],
+  "goal_overlap": {
+    "train_validation": 0,
+    "train_test": 0,
+    "validation_test": 0
+  }
+}

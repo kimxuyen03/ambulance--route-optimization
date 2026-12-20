@@ -1,0 +1,453 @@
+{
+  "protocol_id": "d04-protocol-pilot-v1",
+  "status": "frozen",
+  "scope": "validation_only",
+  "pilot_type": "preliminary_reference_runner",
+  "official_a03_gate_status": "pending",
+  "graph_sha256": "7a160ba119536bc9095976a6ed552ffb5618f334f2ea13b207da593267bda1b0",
+  "model_sha256": "ce8e59b8e19fe5ec309006a05da8778ebc975073a8c896c031244084c60b5db2",
+  "a02_reference_commit": "00991a279a812280da66ee122793fc8002b0af09",
+  "a02_baseline_sha256": "bdd5f11f331ec65ac5102f3a31c5eca4bc9cf5388c2baa222ab249d49dc0f886",
+  "feature_count": 13,
+  "pilot_seed": 20261218,
+  "od_count": 3,
+  "scenario_count": 9,
+  "configuration_count": 5,
+  "repeats": 1,
+  "total_runs": 45,
+  "objective": "time",
+  "normal_speed_kmh": 40,
+  "congestion_speed_kmh": 12,
+  "execution_order": "seeded_shuffle_within_each_od_scenario",
+  "cache_scope": "per_query",
+  "cpu_thread_limit": 6,
+  "oracle": "reverse_dijkstra_validation_labels",
+  "a02_cost_model_shared": true,
+  "ml_optimality_bound_claimed": false,
+  "test_data_loaded": false,
+  "d03_source_checksums": {
+    "ml_reference_cases.json": "ecf90f1811ad0869909f9b0f8f9a4839a33ed4b9947664fd397f5bc1bd82fa16",
+    "ml_scenarios.json": "624efde3596be229d026d35c367f3829358305cdc6bef6c585882ec68cc8e0a5",
+    "val_labels.csv.gz": "cd9c3b63536bc7d2ccc558c18e41997f8861ecd7d2e26f602c841bc184b1e28d",
+    "ml_split_manifest.json": "276260d76948a34ccd0834f3d75312e6e5e1ddf985e9fdefc4f0c00b190696da"
+  },
+  "artifact_checksums": {
+    "model.joblib": "ce8e59b8e19fe5ec309006a05da8778ebc975073a8c896c031244084c60b5db2",
+    "model_schema.json": "cf3d3361b8bf0cf56c0ae25b661db55b225f2fc1d13f73ce5763f20305d326eb",
+    "feature_extractor.py": "ee40c124355650ccfaa0b85d446046c4e078318f29f15226c4a7af252866cdde",
+    "feature_manifest.json": "8bc3f282c6a42753974ba2cf847da1596180a0b4986c50dcd40966c40d140802",
+    "generate_events.py": "0b40b8112459a87f3bb3bd9abddd7cd235091dfb8ee7faf1fa62645a108d862d",
+    "protocol_runtime.py": "a868ebafe098bd6c9e615feaf11d2b1614c4048b02008dc1201e2456f275c631",
+    "runtime_interface_validation.json": "242b8cc4a5ad1b9ff0afaaf5c69b0697e08e470f382280498db595aaee0bb067",
+    "pilot_cases.json": "44793533a9fbc6650ad150dfca14de5912218b91473214e9592a540d4936d80e",
+    "pilot_scenarios.json": "0c65d74adda20d17a3ab734eb40fedb375c33e89f1db34502e1536b5571ba8ff",
+    "pilot_oracles.json": "8f85e0c067bb59a0451fd662733d9391b6692de32375b8438bc243d54feb99ea"
+  },
+  "jobs": [
+    {
+      "run_id": 1,
+      "case_id": "VA01-reference",
+      "scenario": "normal",
+      "algorithm": "astar_ml",
+      "config_name": "A*-ML",
+      "weight": 1.0,
+      "repeat": 1
+    },
+    {
+      "run_id": 2,
+      "case_id": "VA01-reference",
+      "scenario": "normal",
+      "algorithm": "astar",
+      "config_name": "A*",
+      "weight": 1.0,
+      "repeat": 1
+    },
+    {
+      "run_id": 3,
+      "case_id": "VA01-reference",
+      "scenario": "normal",
+      "algorithm": "weighted_astar",
+      "config_name": "WA*-1.5",
+      "weight": 1.5,
+      "repeat": 1
+    },
+    {
+      "run_id": 4,
+      "case_id": "VA01-reference",
+      "scenario": "normal",
+      "algorithm": "dijkstra",
+      "config_name": "Dijkstra",
+      "weight": 1.0,
+      "repeat": 1
+    },
+    {
+      "run_id": 5,
+      "case_id": "VA01-reference",
+      "scenario": "normal",
+      "algorithm": "weighted_astar",
+      "config_name": "WA*-2.0",
+      "weight": 2.0,
+      "repeat": 1
+    },
+    {
+      "run_id": 6,
+      "case_id": "VA01-reference",
+      "scenario": "congestion",
+      "algorithm": "weighted_astar",
+      "config_name": "WA*-2.0",
+      "weight": 2.0,
+      "repeat": 1
+    },
+    {
+      "run_id": 7,
+      "case_id": "VA01-reference",
+      "scenario": "congestion",
+      "algorithm": "astar_ml",
+      "config_name": "A*-ML",
+      "weight": 1.0,
+      "repeat": 1
+    },
+    {
+      "run_id": 8,
+      "case_id": "VA01-reference",
+      "scenario": "congestion",
+      "algorithm": "astar",
+      "config_name": "A*",
+      "weight": 1.0,
+      "repeat": 1
+    },
+    {
+      "run_id": 9,
+      "case_id": "VA01-reference",
+      "scenario": "congestion",
+      "algorithm": "dijkstra",
+      "config_name": "Dijkstra",
+      "weight": 1.0,
+      "repeat": 1
+    },
+    {
+      "run_id": 10,
+      "case_id": "VA01-reference",
+      "scenario": "congestion",
+      "algorithm": "weighted_astar",
+      "config_name": "WA*-1.5",
+      "weight": 1.5,
+      "repeat": 1
+    },
+    {
+      "run_id": 11,
+      "case_id": "VA01-reference",
+      "scenario": "closure",
+      "algorithm": "dijkstra",
+      "config_name": "Dijkstra",
+      "weight": 1.0,
+      "repeat": 1
+    },
+    {
+      "run_id": 12,
+      "case_id": "VA01-reference",
+      "scenario": "closure",
+      "algorithm": "weighted_astar",
+      "config_name": "WA*-1.5",
+      "weight": 1.5,
+      "repeat": 1
+    },
+    {
+      "run_id": 13,
+      "case_id": "VA01-reference",
+      "scenario": "closure",
+      "algorithm": "astar_ml",
+      "config_name": "A*-ML",
+      "weight": 1.0,
+      "repeat": 1
+    },
+    {
+      "run_id": 14,
+      "case_id": "VA01-reference",
+      "scenario": "closure",
+      "algorithm": "astar",
+      "config_name": "A*",
+      "weight": 1.0,
+      "repeat": 1
+    },
+    {
+      "run_id": 15,
+      "case_id": "VA01-reference",
+      "scenario": "closure",
+      "algorithm": "weighted_astar",
+      "config_name": "WA*-2.0",
+      "weight": 2.0,
+      "repeat": 1
+    },
+    {
+      "run_id": 16,
+      "case_id": "VA02-reference",
+      "scenario": "normal",
+      "algorithm": "astar",
+      "config_name": "A*",
+      "weight": 1.0,
+      "repeat": 1
+    },
+    {
+      "run_id": 17,
+      "case_id": "VA02-reference",
+      "scenario": "normal",
+      "algorithm": "weighted_astar",
+      "config_name": "WA*-1.5",
+      "weight": 1.5,
+      "repeat": 1
+    },
+    {
+      "run_id": 18,
+      "case_id": "VA02-reference",
+      "scenario": "normal",
+      "algorithm": "dijkstra",
+      "config_name": "Dijkstra",
+      "weight": 1.0,
+      "repeat": 1
+    },
+    {
+      "run_id": 19,
+      "case_id": "VA02-reference",
+      "scenario": "normal",
+      "algorithm": "astar_ml",
+      "config_name": "A*-ML",
+      "weight": 1.0,
+      "repeat": 1
+    },
+    {
+      "run_id": 20,
+      "case_id": "VA02-reference",
+      "scenario": "normal",
+      "algorithm": "weighted_astar",
+      "config_name": "WA*-2.0",
+      "weight": 2.0,
+      "repeat": 1
+    },
+    {
+      "run_id": 21,
+      "case_id": "VA02-reference",
+      "scenario": "congestion",
+      "algorithm": "weighted_astar",
+      "config_name": "WA*-2.0",
+      "weight": 2.0,
+      "repeat": 1
+    },
+    {
+      "run_id": 22,
+      "case_id": "VA02-reference",
+      "scenario": "congestion",
+      "algorithm": "dijkstra",
+      "config_name": "Dijkstra",
+      "weight": 1.0,
+      "repeat": 1
+    },
+    {
+      "run_id": 23,
+      "case_id": "VA02-reference",
+      "scenario": "congestion",
+      "algorithm": "astar_ml",
+      "config_name": "A*-ML",
+      "weight": 1.0,
+      "repeat": 1
+    },
+    {
+      "run_id": 24,
+      "case_id": "VA02-reference",
+      "scenario": "congestion",
+      "algorithm": "weighted_astar",
+      "config_name": "WA*-1.5",
+      "weight": 1.5,
+      "repeat": 1
+    },
+    {
+      "run_id": 25,
+      "case_id": "VA02-reference",
+      "scenario": "congestion",
+      "algorithm": "astar",
+      "config_name": "A*",
+      "weight": 1.0,
+      "repeat": 1
+    },
+    {
+      "run_id": 26,
+      "case_id": "VA02-reference",
+      "scenario": "closure",
+      "algorithm": "dijkstra",
+      "config_name": "Dijkstra",
+      "weight": 1.0,
+      "repeat": 1
+    },
+    {
+      "run_id": 27,
+      "case_id": "VA02-reference",
+      "scenario": "closure",
+      "algorithm": "astar_ml",
+      "config_name": "A*-ML",
+      "weight": 1.0,
+      "repeat": 1
+    },
+    {
+      "run_id": 28,
+      "case_id": "VA02-reference",
+      "scenario": "closure",
+      "algorithm": "astar",
+      "config_name": "A*",
+      "weight": 1.0,
+      "repeat": 1
+    },
+    {
+      "run_id": 29,
+      "case_id": "VA02-reference",
+      "scenario": "closure",
+      "algorithm": "weighted_astar",
+      "config_name": "WA*-2.0",
+      "weight": 2.0,
+      "repeat": 1
+    },
+    {
+      "run_id": 30,
+      "case_id": "VA02-reference",
+      "scenario": "closure",
+      "algorithm": "weighted_astar",
+      "config_name": "WA*-1.5",
+      "weight": 1.5,
+      "repeat": 1
+    },
+    {
+      "run_id": 31,
+      "case_id": "VA03-reference",
+      "scenario": "normal",
+      "algorithm": "astar",
+      "config_name": "A*",
+      "weight": 1.0,
+      "repeat": 1
+    },
+    {
+      "run_id": 32,
+      "case_id": "VA03-reference",
+      "scenario": "normal",
+      "algorithm": "weighted_astar",
+      "config_name": "WA*-2.0",
+      "weight": 2.0,
+      "repeat": 1
+    },
+    {
+      "run_id": 33,
+      "case_id": "VA03-reference",
+      "scenario": "normal",
+      "algorithm": "dijkstra",
+      "config_name": "Dijkstra",
+      "weight": 1.0,
+      "repeat": 1
+    },
+    {
+      "run_id": 34,
+      "case_id": "VA03-reference",
+      "scenario": "normal",
+      "algorithm": "weighted_astar",
+      "config_name": "WA*-1.5",
+      "weight": 1.5,
+      "repeat": 1
+    },
+    {
+      "run_id": 35,
+      "case_id": "VA03-reference",
+      "scenario": "normal",
+      "algorithm": "astar_ml",
+      "config_name": "A*-ML",
+      "weight": 1.0,
+      "repeat": 1
+    },
+    {
+      "run_id": 36,
+      "case_id": "VA03-reference",
+      "scenario": "congestion",
+      "algorithm": "weighted_astar",
+      "config_name": "WA*-1.5",
+      "weight": 1.5,
+      "repeat": 1
+    },
+    {
+      "run_id": 37,
+      "case_id": "VA03-reference",
+      "scenario": "congestion",
+      "algorithm": "weighted_astar",
+      "config_name": "WA*-2.0",
+      "weight": 2.0,
+      "repeat": 1
+    },
+    {
+      "run_id": 38,
+      "case_id": "VA03-reference",
+      "scenario": "congestion",
+      "algorithm": "dijkstra",
+      "config_name": "Dijkstra",
+      "weight": 1.0,
+      "repeat": 1
+    },
+    {
+      "run_id": 39,
+      "case_id": "VA03-reference",
+      "scenario": "congestion",
+      "algorithm": "astar",
+      "config_name": "A*",
+      "weight": 1.0,
+      "repeat": 1
+    },
+    {
+      "run_id": 40,
+      "case_id": "VA03-reference",
+      "scenario": "congestion",
+      "algorithm": "astar_ml",
+      "config_name": "A*-ML",
+      "weight": 1.0,
+      "repeat": 1
+    },
+    {
+      "run_id": 41,
+      "case_id": "VA03-reference",
+      "scenario": "closure",
+      "algorithm": "dijkstra",
+      "config_name": "Dijkstra",
+      "weight": 1.0,
+      "repeat": 1
+    },
+    {
+      "run_id": 42,
+      "case_id": "VA03-reference",
+      "scenario": "closure",
+      "algorithm": "astar",
+      "config_name": "A*",
+      "weight": 1.0,
+      "repeat": 1
+    },
+    {
+      "run_id": 43,
+      "case_id": "VA03-reference",
+      "scenario": "closure",
+      "algorithm": "weighted_astar",
+      "config_name": "WA*-1.5",
+      "weight": 1.5,
+      "repeat": 1
+    },
+    {
+      "run_id": 44,
+      "case_id": "VA03-reference",
+      "scenario": "closure",
+      "algorithm": "weighted_astar",
+      "config_name": "WA*-2.0",
+      "weight": 2.0,
+      "repeat": 1
+    },
+    {
+      "run_id": 45,
+      "case_id": "VA03-reference",
+      "scenario": "closure",
+      "algorithm": "astar_ml",
+      "config_name": "A*-ML",
+      "weight": 1.0,
+      "repeat": 1
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+
+{
+    "sources_id": "hanoi-hospital-sources-v1",
+    "accessed_date": "2026-12-16",
+
+    "sources": [
+        {
+            "source_id": "BM01",
+            "hospital_id": "H01",
+            "hospital_name": "Bach Mai Hospital",
+            "source_type": "Official hospital website",
+            "title": "Huong dan dung do xe khi dua nguoi benh den Benh vien Bach Mai bang o to",
+            "url": "https://bachmai.gov.vn/bai-viet/huong-dan-dung-do-xe-khi-dua-nguoi-benh-den-benh-vien-bach-mai-bang-o-to?id=ed78afbb-389a-4ed6-ae80-f08a5da0ad5d",
+            "publication_date": "2025-03-24",
+            "evidence": "Identifies the main vehicle access gate at 78 Giai Phong and the fountain area.",
+            "limitation": "Does not provide exact entrance coordinates."
+        },
+        {
+            "source_id": "BM02",
+            "hospital_id": "H01",
+            "hospital_name": "Bach Mai Hospital",
+            "source_type": "Official hospital website",
+            "title": "Thong bao dieu chinh thoi gian dong mo cong so 3 va huong dan di chuyen den cac cong cua Benh vien Bach Mai",
+            "url": "https://bachmai.gov.vn/bai-viet/thong-bao-dieu-chinh-thoi-gian-dong-mo-cong-so-3-va-huong-dan-di-chuyen-den-cac-cong-cua-benh-vien-bach-mai?id=0bd2bac3-474d-4755-bbb0-c70e96ad901c",
+            "publication_date": "2025-04-17",
+            "evidence": "Confirms Gate 1 at 78 Giai Phong as a vehicle access gate.",
+            "limitation": "Does not provide exact entrance coordinates."
+        },
+        {
+            "source_id": "BM03",
+            "hospital_id": "H01",
+            "hospital_name": "Bach Mai Hospital",
+            "source_type": "Google Maps satellite imagery",
+            "url": "https://www.google.com/maps/search/?api=1&query=21.001949%2C105.841020",
+            "selected_coordinates": {
+                "lat": 21.001949,
+                "lng": 105.841020
+            },
+            "evidence": "Manual interpretation of the vehicle entrance near the fountain and Giai Phong Street.",
+            "limitation": "Approximate coordinates; no field survey or independent coordinate measurement."
+        },
+        {
+            "source_id": "VD01",
+            "hospital_id": "H02",
+            "hospital_name": "Vietnam-Germany Hospital",
+            "source_type": "Official hospital website",
+            "title": "Benh vien Huu nghi Viet Duc thong bao ve viec tiep nhan nguoi benh den kham cap cuu",
+            "url": "https://benhvienvietduc.org/benh-vien-huu-nghi-viet-duc-thong-bao-ve-viec-tiep-nhan-nguoi-benh-den-kham-cap-cuu.html",
+            "publication_date": "2023-01-17",
+            "evidence": "Identifies the emergency reception center at 12-14 Phu Doan.",
+            "limitation": "Confirms the facility address, not an exact entrance coordinate."
+        },
+        {
+            "source_id": "VD02",
+            "hospital_id": "H02",
+            "hospital_name": "Vietnam-Germany Hospital",
+            "source_type": "Google Maps satellite imagery",
+            "url": "https://www.google.com/maps/search/?api=1&query=21.027915%2C105.847721",
+            "selected_coordinates": {
+                "lat": 21.027915,
+                "lng": 105.847721
+            },
+            "evidence": "Manual interpretation of a driveway connecting the hospital area to Phu Doan Street.",
+            "limitation": "Exact emergency gate and ambulance access permissions have not been independently verified."
+        },
+        {
+            "source_id": "XP01",
+            "hospital_id": "H03",
+            "hospital_name": "Saint Paul General Hospital",
+            "source_type": "Official hospital document",
+            "title": "Hospital security service document identifying Gate 5A",
+            "url": "https://bvxanhpon.vn/Images/chao%20gia/2024/hcqt/cv151024.pdf#page=4",
+            "evidence": "Identifies Gate 5A at 59 Tran Phu as associated with the emergency department.",
+            "limitation": "Does not provide exact gate coordinates."
+        },
+        {
+            "source_id": "XP02",
+            "hospital_id": "H03",
+            "hospital_name": "Saint Paul General Hospital",
+            "source_type": "Google Maps satellite imagery",
+            "url": "https://www.google.com/maps/search/?api=1&query=21.031647%2C105.835604",
+            "selected_coordinates": {
+                "lat": 21.031647,
+                "lng": 105.835604
+            },
+            "evidence": "Representative access point selected on the Tran Phu Street side of the emergency center.",
+            "limitation": "The exact physical gate could not be identified from the available imagery."
+        }
+    ],
+
+    "notes": [
+        "Official documents support hospital entrance or emergency facility identification.",
+        "Satellite imagery was used for approximate coordinate selection.",
+        "No on-site coordinate survey was performed.",
+        "Road node IDs and snap distances were calculated using the fixed OpenStreetMap-derived graph snapshot."
+    ]
+}

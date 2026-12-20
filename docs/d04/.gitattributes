@@ -1,0 +1,3 @@
+* -text whitespace=cr-at-eol
+D04_GATE_REPORT.md whitespace=cr-at-eol,-blank-at-eof
+README.md whitespace=cr-at-eol,-blank-at-eof

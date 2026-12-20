@@ -1,0 +1,30 @@
+{
+  "freeze_id": "hanoi-test-inputs-v1",
+  "status": "frozen",
+  "frozen_at_utc": "2026-12-18T13:56:36.283565+00:00",
+  "graph_sha256": "7a160ba119536bc9095976a6ed552ffb5618f334f2ea13b207da593267bda1b0",
+  "hospital_manifest_sha256": "5521ac3b51be9104b6105141093aabcc91f837a2fbfab02dff7ea2f881b0ad2e",
+  "test_seed": 20261215,
+  "total_od_pairs": 30,
+  "total_scenarios": 90,
+  "unique_non_normal_signatures": 60,
+  "validation": {
+    "status": "PASS",
+    "normal_reachable": 30,
+    "normal_unreachable": 0,
+    "closure_reachable": 27,
+    "closure_unreachable": 3,
+    "unreachable_closure_cases": [
+      "H03-near-02",
+      "H03-near-03",
+      "H03-far-01"
+    ]
+  },
+  "file_checksums": {
+    "experiment_config.json": "e53ade9436bf4d968de909505cb98f6d9483e438fce8634959295b9ce6d1eefd",
+    "cases.json": "55fcdbf1caf900b848e1c2085010716e9bfa330ba6327cd25f42aaaa98012f52",
+    "od_manifest.json": "01c8b8cb61cf2d678e3aac9930f178d55817b80b9e6f8bd950ae46cf22b411a9",
+    "scenarios.json": "1d84f33c06c16e747644d238e769aa378b94aae6f37a82fd75aa09cb88cd4217",
+    "event_manifest.json": "d560b234054526db3147e5d555adf44580053ff590d8963e949328e33f99bd88"
+  }
+}

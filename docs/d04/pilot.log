@@ -1,0 +1,66 @@
+Frozen protocol and artifacts: PASS
+Pilot OD pairs: 3
+Pilot scenarios: 9
+Planned runs: 45
+Graph and model setup: PASS
+Graph nodes: 37941
+Directed edges: 74866
+Setup time (ms): 1616.558
+[1/45] VA01-reference | normal | A*-ML | query=3814.33 ms | PASS
+[2/45] VA01-reference | normal | A* | query=168.90 ms | PASS
+[3/45] VA01-reference | normal | WA*-1.5 | query=137.30 ms | PASS
+[4/45] VA01-reference | normal | Dijkstra | query=148.68 ms | PASS
+[5/45] VA01-reference | normal | WA*-2.0 | query=174.80 ms | PASS
+[6/45] VA01-reference | congestion | WA*-2.0 | query=205.91 ms | PASS
+[7/45] VA01-reference | congestion | A*-ML | query=4681.04 ms | PASS
+[8/45] VA01-reference | congestion | A* | query=169.21 ms | PASS
+[9/45] VA01-reference | congestion | Dijkstra | query=105.03 ms | PASS
+[10/45] VA01-reference | congestion | WA*-1.5 | query=127.85 ms | PASS
+[11/45] VA01-reference | closure | Dijkstra | query=103.55 ms | PASS
+[12/45] VA01-reference | closure | WA*-1.5 | query=122.46 ms | PASS
+[13/45] VA01-reference | closure | A*-ML | query=3308.60 ms | PASS
+[14/45] VA01-reference | closure | A* | query=180.79 ms | PASS
+[15/45] VA01-reference | closure | WA*-2.0 | query=134.01 ms | PASS
+[16/45] VA02-reference | normal | A* | query=220.26 ms | PASS
+[17/45] VA02-reference | normal | WA*-1.5 | query=154.32 ms | PASS
+[18/45] VA02-reference | normal | Dijkstra | query=203.03 ms | PASS
+[19/45] VA02-reference | normal | A*-ML | query=2792.76 ms | PASS
+[20/45] VA02-reference | normal | WA*-2.0 | query=152.16 ms | PASS
+[21/45] VA02-reference | congestion | WA*-2.0 | query=134.19 ms | PASS
+[22/45] VA02-reference | congestion | Dijkstra | query=78.30 ms | PASS
+[23/45] VA02-reference | congestion | A*-ML | query=3981.73 ms | PASS
+[24/45] VA02-reference | congestion | WA*-1.5 | query=155.13 ms | PASS
+[25/45] VA02-reference | congestion | A* | query=153.27 ms | PASS
+[26/45] VA02-reference | closure | Dijkstra | query=69.34 ms | PASS
+[27/45] VA02-reference | closure | A*-ML | query=2852.75 ms | PASS
+[28/45] VA02-reference | closure | A* | query=182.26 ms | PASS
+[29/45] VA02-reference | closure | WA*-2.0 | query=127.55 ms | PASS
+[30/45] VA02-reference | closure | WA*-1.5 | query=124.26 ms | PASS
+[31/45] VA03-reference | normal | A* | query=125.33 ms | PASS
+[32/45] VA03-reference | normal | WA*-2.0 | query=125.84 ms | PASS
+[33/45] VA03-reference | normal | Dijkstra | query=55.08 ms | PASS
+[34/45] VA03-reference | normal | WA*-1.5 | query=122.49 ms | PASS
+[35/45] VA03-reference | normal | A*-ML | query=761.60 ms | PASS
+[36/45] VA03-reference | congestion | WA*-1.5 | query=145.66 ms | PASS
+[37/45] VA03-reference | congestion | WA*-2.0 | query=121.10 ms | PASS
+[38/45] VA03-reference | congestion | Dijkstra | query=59.78 ms | PASS
+[39/45] VA03-reference | congestion | A* | query=133.46 ms | PASS
+[40/45] VA03-reference | congestion | A*-ML | query=1979.47 ms | PASS
+[41/45] VA03-reference | closure | Dijkstra | query=76.56 ms | PASS
+[42/45] VA03-reference | closure | A* | query=138.22 ms | PASS
+[43/45] VA03-reference | closure | WA*-1.5 | query=130.90 ms | PASS
+[44/45] VA03-reference | closure | WA*-2.0 | query=122.34 ms | PASS
+[45/45] VA03-reference | closure | A*-ML | query=998.37 ms | PASS
+============================================================
+Total runs: 45
+Correctness passed: 45
+Failed runs: 0
+Total execution time (s): 31.843
+Sampled peak RAM (MiB): 280.67
+Test data loaded: False
+Saved: pilot_results.csv
+Saved: pilot_routes.jsonl
+Saved: pilot_failures.jsonl
+Saved: pilot_environment.json
+Saved: pilot_summary.json
+PROTOCOL PILOT EXECUTION COMPLETED

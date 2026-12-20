@@ -1,0 +1,29 @@
+[
+  {
+    "id": "VA01-reference",
+    "split": "validation",
+    "goal_id": "VA01",
+    "start": "node_8259084760",
+    "goal": "node_5719106773",
+    "straight_distance_km": 4.240158054650315,
+    "selection_attempt": 2
+  },
+  {
+    "id": "VA02-reference",
+    "split": "validation",
+    "goal_id": "VA02",
+    "start": "node_10131967124",
+    "goal": "node_10139319551",
+    "straight_distance_km": 3.328096259093706,
+    "selection_attempt": 1
+  },
+  {
+    "id": "VA03-reference",
+    "split": "validation",
+    "goal_id": "VA03",
+    "start": "node_14184463447",
+    "goal": "node_14318252829",
+    "straight_distance_km": 2.6927319215694125,
+    "selection_attempt": 1
+  }
+]

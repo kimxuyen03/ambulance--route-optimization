@@ -1,0 +1,1 @@
+7a160ba119536bc9095976a6ed552ffb5618f334f2ea13b207da593267bda1b0  hanoi-road-graph.json

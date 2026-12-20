@@ -1,0 +1,154 @@
+
+{
+    "manifest_id": "hanoi-hospital-manifest-v1",
+    "status": "candidate",
+    "verification_date": "2026-12-16",
+    "graph_snapshot_id": "hanoi-road-snapshot-candidate-v1",
+    "graph_file": "hanoi-road-graph.json",
+    "graph_sha256": "7a160ba119536bc9095976a6ed552ffb5618f334f2ea13b207da593267bda1b0",
+    "coordinate_system": "EPSG:4326",
+    "hospital_count": 3,
+
+    "snapping_method": {
+        "method": "Nearest road-connected node",
+        "distance_metric": "Haversine",
+        "earth_radius_m": 6371000,
+        "distance_unit": "meter"
+    },
+
+    "hospitals": [
+        {
+            "hospital_id": "H01",
+            "case_id": "TC01",
+            "name": "Bach Mai Hospital",
+            "name_vi": "Benh vien Bach Mai",
+            "entrance": "Gate 1, 78 Giai Phong",
+            "entrance_type": "Main vehicle access gate",
+
+            "original_coordinates": {
+                "lat": 21.0058,
+                "lng": 105.8501
+            },
+
+            "entrance_coordinates": {
+                "lat": 21.001949,
+                "lng": 105.841020
+            },
+
+            "snapped_node_id": "node_7707090492",
+
+            "snapped_node_coordinates": {
+                "lat": 21.0019182,
+                "lng": 105.8410223
+            },
+
+            "snap_distance_m": 3.43,
+            "connected_road_type": "service",
+            "incoming_connection_exists": true,
+            "outgoing_connection_exists": true,
+
+            "coordinate_method": "Manual satellite imagery interpretation",
+            "coordinate_accuracy": "Approximate",
+            "verification_status": "Gate identity supported by official source",
+            "vehicle_access_field_verified": false,
+
+            "source_ids": [
+                "BM01",
+                "BM02",
+                "BM03"
+            ]
+        },
+
+        {
+            "hospital_id": "H02",
+            "case_id": "TC02",
+            "name": "Vietnam-Germany Hospital",
+            "name_vi": "Benh vien Huu nghi Viet Duc",
+            "entrance": "Emergency access area, 12-14 Phu Doan",
+            "entrance_type": "Emergency access candidate",
+
+            "original_coordinates": {
+                "lat": 21.0175,
+                "lng": 105.8472
+            },
+
+            "entrance_coordinates": {
+                "lat": 21.027915,
+                "lng": 105.847721
+            },
+
+            "snapped_node_id": "node_8909952787",
+
+            "snapped_node_coordinates": {
+                "lat": 21.0278636,
+                "lng": 105.8478075
+            },
+
+            "snap_distance_m": 10.64,
+            "connected_road_name": "Pho Phu Doan",
+            "connected_road_type": "residential",
+            "incoming_edges": 1,
+            "outgoing_edges": 1,
+
+            "coordinate_method": "Manual satellite imagery interpretation",
+            "coordinate_accuracy": "Approximate",
+            "verification_status": "Emergency department address verified; exact gate unconfirmed",
+            "vehicle_access_field_verified": false,
+
+            "source_ids": [
+                "VD01",
+                "VD02"
+            ]
+        },
+
+        {
+            "hospital_id": "H03",
+            "case_id": "TC03",
+            "name": "Saint Paul General Hospital",
+            "name_vi": "Benh vien Da khoa Xanh Pon",
+            "entrance": "Emergency access area, 59 Tran Phu",
+            "entrance_type": "Representative emergency access point",
+
+            "original_coordinates": {
+                "lat": 21.0308,
+                "lng": 105.8445
+            },
+
+            "entrance_coordinates": {
+                "lat": 21.031647,
+                "lng": 105.835604
+            },
+
+            "snapped_node_id": "node_12058600565",
+
+            "snapped_node_coordinates": {
+                "lat": 21.0317741,
+                "lng": 105.8355434
+            },
+
+            "snap_distance_m": 15.47,
+            "connected_road_name": "Pho Tran Phu",
+            "connected_road_type": "primary",
+            "incoming_edges": 1,
+            "outgoing_edges": 1,
+
+            "coordinate_method": "Manual satellite imagery interpretation",
+            "coordinate_accuracy": "Approximate",
+            "verification_status": "Representative point; exact emergency gate unconfirmed",
+            "vehicle_access_field_verified": false,
+
+            "source_ids": [
+                "XP01",
+                "XP02"
+            ]
+        }
+    ],
+
+    "notes": [
+        "All hospitals were snapped to the same fixed road graph snapshot.",
+        "Snap distances represent geographic distances, not driving distances.",
+        "Entrance coordinates are approximate and were not surveyed in the field.",
+        "Local graph connectivity does not establish real-world ambulance access.",
+        "Hospital locations and graph snapshot are pending final team approval."
+    ]
+}

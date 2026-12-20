@@ -1,0 +1,583 @@
+{
+  "manifest_id": "hanoi-reverse-dijkstra-labels-v1",
+  "status": "generated_pending_validation",
+  "graph_sha256": "7a160ba119536bc9095976a6ed552ffb5618f334f2ea13b207da593267bda1b0",
+  "ml_split_sha256": "276260d76948a34ccd0834f3d75312e6e5e1ddf985e9fdefc4f0c00b190696da",
+  "ml_scenarios_sha256": "624efde3596be229d026d35c367f3829358305cdc6bef6c585882ec68cc8e0a5",
+  "test_freeze_sha256": "761a6fcdaee2bfb3300a92736b870f97a0dbf14a6ef9a57e331deecccf895025",
+  "method": "reverse_dijkstra",
+  "objective": "time",
+  "unit": "seconds",
+  "cost_formula": "3600 * distance_km / speed_kmh",
+  "unreachable_policy": "reachable=0 and empty label_eta_s",
+  "csv_format": "gzip-compressed UTF-8 CSV",
+  "columns": [
+    "split",
+    "goal_id",
+    "goal_node_id",
+    "case_id",
+    "scenario",
+    "event_signature",
+    "node_id",
+    "reachable",
+    "label_eta_s"
+  ],
+  "traffic_settings": {
+    "scenarios": [
+      "normal",
+      "congestion",
+      "closure"
+    ],
+    "normal_speed_kmh": 40,
+    "congestion_speed_kmh": 12,
+    "max_congestion_edges": 5,
+    "max_closure_edges": 2
+  },
+  "test_labels_generated": false,
+  "results": {
+    "train": {
+      "file": "train_labels.csv.gz",
+      "sha256": "5629e57db09f5bce8d214a8f6a4e290e5793c6cb51db8fb4096dc2597259f982",
+      "rows": 2276460,
+      "reachable_rows": 2138455,
+      "unreachable_rows": 138005,
+      "file_size_bytes": 31779474
+    },
+    "validation": {
+      "file": "val_labels.csv.gz",
+      "sha256": "cd9c3b63536bc7d2ccc558c18e41997f8861ecd7d2e26f602c841bc184b1e28d",
+      "rows": 569115,
+      "reachable_rows": 552995,
+      "unreachable_rows": 16120,
+      "file_size_bytes": 8186257
+    }
+  },
+  "scenario_statistics": [
+    {
+      "split": "train",
+      "goal_id": "TR01",
+      "scenario": "normal",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR01",
+      "scenario": "congestion",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR01",
+      "scenario": "closure",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR02",
+      "scenario": "normal",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR02",
+      "scenario": "congestion",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR02",
+      "scenario": "closure",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR03",
+      "scenario": "normal",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR03",
+      "scenario": "congestion",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR03",
+      "scenario": "closure",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR04",
+      "scenario": "normal",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR04",
+      "scenario": "congestion",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR04",
+      "scenario": "closure",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR05",
+      "scenario": "normal",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR05",
+      "scenario": "congestion",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR05",
+      "scenario": "closure",
+      "reachable": 36866,
+      "unreachable": 1075
+    },
+    {
+      "split": "train",
+      "goal_id": "TR06",
+      "scenario": "normal",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR06",
+      "scenario": "congestion",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR06",
+      "scenario": "closure",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR07",
+      "scenario": "normal",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR07",
+      "scenario": "congestion",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR07",
+      "scenario": "closure",
+      "reachable": 36866,
+      "unreachable": 1075
+    },
+    {
+      "split": "train",
+      "goal_id": "TR08",
+      "scenario": "normal",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR08",
+      "scenario": "congestion",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR08",
+      "scenario": "closure",
+      "reachable": 36864,
+      "unreachable": 1077
+    },
+    {
+      "split": "train",
+      "goal_id": "TR09",
+      "scenario": "normal",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR09",
+      "scenario": "congestion",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR09",
+      "scenario": "closure",
+      "reachable": 74,
+      "unreachable": 37867
+    },
+    {
+      "split": "train",
+      "goal_id": "TR10",
+      "scenario": "normal",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR10",
+      "scenario": "congestion",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR10",
+      "scenario": "closure",
+      "reachable": 36855,
+      "unreachable": 1086
+    },
+    {
+      "split": "train",
+      "goal_id": "TR11",
+      "scenario": "normal",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR11",
+      "scenario": "congestion",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR11",
+      "scenario": "closure",
+      "reachable": 36863,
+      "unreachable": 1078
+    },
+    {
+      "split": "train",
+      "goal_id": "TR12",
+      "scenario": "normal",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR12",
+      "scenario": "congestion",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR12",
+      "scenario": "closure",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR13",
+      "scenario": "normal",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR13",
+      "scenario": "congestion",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR13",
+      "scenario": "closure",
+      "reachable": 36865,
+      "unreachable": 1076
+    },
+    {
+      "split": "train",
+      "goal_id": "TR14",
+      "scenario": "normal",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR14",
+      "scenario": "congestion",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR14",
+      "scenario": "closure",
+      "reachable": 36818,
+      "unreachable": 1123
+    },
+    {
+      "split": "train",
+      "goal_id": "TR15",
+      "scenario": "normal",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR15",
+      "scenario": "congestion",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR15",
+      "scenario": "closure",
+      "reachable": 178,
+      "unreachable": 37763
+    },
+    {
+      "split": "train",
+      "goal_id": "TR16",
+      "scenario": "normal",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR16",
+      "scenario": "congestion",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR16",
+      "scenario": "closure",
+      "reachable": 36863,
+      "unreachable": 1078
+    },
+    {
+      "split": "train",
+      "goal_id": "TR17",
+      "scenario": "normal",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR17",
+      "scenario": "congestion",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR17",
+      "scenario": "closure",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR18",
+      "scenario": "normal",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR18",
+      "scenario": "congestion",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR18",
+      "scenario": "closure",
+      "reachable": 36861,
+      "unreachable": 1080
+    },
+    {
+      "split": "train",
+      "goal_id": "TR19",
+      "scenario": "normal",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR19",
+      "scenario": "congestion",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR19",
+      "scenario": "closure",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR20",
+      "scenario": "normal",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR20",
+      "scenario": "congestion",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "train",
+      "goal_id": "TR20",
+      "scenario": "closure",
+      "reachable": 36866,
+      "unreachable": 1075
+    },
+    {
+      "split": "validation",
+      "goal_id": "VA01",
+      "scenario": "normal",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "validation",
+      "goal_id": "VA01",
+      "scenario": "congestion",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "validation",
+      "goal_id": "VA01",
+      "scenario": "closure",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "validation",
+      "goal_id": "VA02",
+      "scenario": "normal",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "validation",
+      "goal_id": "VA02",
+      "scenario": "congestion",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "validation",
+      "goal_id": "VA02",
+      "scenario": "closure",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "validation",
+      "goal_id": "VA03",
+      "scenario": "normal",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "validation",
+      "goal_id": "VA03",
+      "scenario": "congestion",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "validation",
+      "goal_id": "VA03",
+      "scenario": "closure",
+      "reachable": 36857,
+      "unreachable": 1084
+    },
+    {
+      "split": "validation",
+      "goal_id": "VA04",
+      "scenario": "normal",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "validation",
+      "goal_id": "VA04",
+      "scenario": "congestion",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "validation",
+      "goal_id": "VA04",
+      "scenario": "closure",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "validation",
+      "goal_id": "VA05",
+      "scenario": "normal",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "validation",
+      "goal_id": "VA05",
+      "scenario": "congestion",
+      "reachable": 36867,
+      "unreachable": 1074
+    },
+    {
+      "split": "validation",
+      "goal_id": "VA05",
+      "scenario": "closure",
+      "reachable": 36867,
+      "unreachable": 1074
+    }
+  ],
+  "generation_seconds": 16.599413200005074
+}

@@ -1,0 +1,36 @@
+======================================================================
+D04 PROTOCOL PILOT ANALYSIS
+======================================================================
+Frozen inputs and output checksums: PASS
+Experiment coverage: PASS
+Unique runs: 45
+Stored route validity: PASS
+Oracle and gap consistency: PASS
+==========================================================================================
+Algorithm     Mean gap %   Max gap %   Expansions     Query ms     Optimal
+------------------------------------------------------------------------------------------
+Dijkstra          0.0000      0.0000     24807.89        99.93        9/9
+A*                0.0000      0.0000      4815.00       163.52        9/9
+WA*-1.5           0.9506      2.6019      1178.33       135.60        2/9
+WA*-2.0           3.8956      7.0866       733.00       144.21        0/9
+A*-ML             3.6006     10.4161      3132.78      2796.74        2/9
+==========================================================================================
+ML CACHE AND INFERENCE ANALYSIS
+------------------------------------------------------------------------------------------
+Model predictions: 20206
+Cache hits: 10889
+Cache hit rate (%): 35.0185
+Total inference (ms): 22999.1551
+Feature extraction (ms): 391.9132
+Inference share (%): 91.3729
+Feature extraction share (%): 1.557
+------------------------------------------------------------------------------------------
+ML fewer expansions than A*: 7 / 9
+ML slower than A*: 9 / 9
+==========================================================================================
+ML cache accounting: PASS
+Test data loaded: False
+Saved: pilot_algorithm_summary.csv
+Saved: pilot_ml_vs_astar.csv
+Saved: pilot_analysis.json
+ALL PROTOCOL PILOT ANALYSIS CHECKS PASSED
