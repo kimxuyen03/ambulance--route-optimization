@@ -1,0 +1,87 @@
+name: A04 independent route validation
+
+on:
+  push:
+    branches:
+      - feature/A04-route-validation
+    paths:
+      - "scripts/a04_validate_routes.py"
+      - "tests/test_a04_route_validation.py"
+      - "scripts/a04_reverse_cache_reference.py"
+      - "tests/test_a04_reverse_cache_reference.py"
+      - "docs/A04_VALIDATION_PROTOCOL.md"
+      - "docs/a04/A04_ROUTE_VALIDATION_REPORT.md"
+      - "docs/a04/a04_validation_summary.json"
+      - ".github/workflows/a04-independent-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-d05-routes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout A04 branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/A04-route-validation
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run A04 regression tests
+        run: python -B -m unittest discover -s tests -p "test_a04_route_validation.py" -v
+
+      - name: Download frozen D03 test inputs
+        env:
+          D03_FILE_ID: 14YprrUWKWp9WHf1HKk8BqVpRyiqYGhIG
+        run: |
+          python -m pip install --disable-pip-version-check gdown
+          mkdir -p /tmp/a04-inputs/d03
+          gdown "$D03_FILE_ID" -O /tmp/a04-inputs/d03.zip
+          unzip -q /tmp/a04-inputs/d03.zip -d /tmp/a04-inputs/d03
+          D03_DIR="$(find /tmp/a04-inputs/d03 -name test_freeze_manifest.json -print -quit | xargs dirname)"
+          test -n "$D03_DIR"
+          echo "D03_DIR=$D03_DIR" >> "$GITHUB_ENV"
+
+      - name: Fetch immutable D05 main evidence
+        run: |
+          git fetch --no-tags origin feature/D05-main-benchmark
+          mkdir -p /tmp/a04-inputs
+          git archive --format=tar FETCH_HEAD docs/d05 | tar -xf - -C /tmp/a04-inputs
+          test -s /tmp/a04-inputs/docs/d05/main_go/raw_results.csv
+          test -s /tmp/a04-inputs/docs/d05/main_go/routes.jsonl
+
+      - name: Independently validate all 1,350 main runs
+        run: |
+          python -B scripts/a04_validate_routes.py \
+            --graph data/hanoi-road-snapshot-candidate-v1/hanoi-road-graph.json \
+            --d03-dir "$D03_DIR" \
+            --d05-dir /tmp/a04-inputs/docs/d05 \
+            --output-dir results/a04
+
+      - name: Run reverse-Dijkstra cold/warm cache reference
+        run: |
+          python -B -m unittest discover -s tests -p "test_a04_reverse_cache_reference.py" -v
+          python -B scripts/a04_reverse_cache_reference.py \
+            --graph data/hanoi-road-snapshot-candidate-v1/hanoi-road-graph.json \
+            --d03-dir "$D03_DIR" \
+            --d05-dir /tmp/a04-inputs/docs/d05 \
+            --output-dir results/a04
+
+      - name: Upload A04 validation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: a04-independent-route-validation
+          path: |
+            results/a04/a04_validation_report.json
+            results/a04/A04_ROUTE_VALIDATION_REPORT.md
+            results/a04/a04_reverse_cache_reference.json
+            results/a04/A04_REVERSE_CACHE_REFERENCE.md
+          if-no-files-found: warn
