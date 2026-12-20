@@ -2,9 +2,9 @@
   "report_id": "ambulance-a04-independent-validation-v1",
   "task": "A04",
   "status": "PASS",
-  "validated_at_utc": "2026-12-20T13:50:43.684572Z",
-  "workflow_url": "https://github.com/kimxuyen03/ambulance--route-optimization/actions/runs/50633545935",
-  "artifact_url": "https://github.com/kimxuyen03/ambulance--route-optimization/actions/runs/50633545935/artifacts/17369121393",
+  "validated_at_utc": "2026-12-20T14:07:28Z",
+  "workflow_url": "https://github.com/kimxuyen03/ambulance--route-optimization/actions/runs/50635214335",
+  "artifact_url": "https://github.com/kimxuyen03/ambulance--route-optimization/actions/runs/50635214335/artifacts/17369447727",
   "provenance": {
     "a03_release_commit": "ccd23734237a325377b392d6faaa83b24751c070",
     "graph_sha256": "7a160ba119536bc9095976a6ed552ffb5618f334f2ea13b207da593267bda1b0",
@@ -127,6 +127,48 @@
     "Traffic conditions are simulated, not observed real-world ambulance travel time.",
     "No matched cache-disabled control exists; prediction cache counters do not establish causal runtime savings.",
     "D05 process peak RSS is not cache-only memory.",
-    "A reverse-Dijkstra cold/warm cache experiment is not included in this PASS report."
-  ]
+    "Reverse-Dijkstra cold/warm cache figures are a separate workload-specific reference, not part of the D05 timed algorithm matrix or a production cache-on/cache-off experiment."
+  ],
+  "validation_code_commit": "e7e9c379a20cbd04c00b782cae82715c837e68fe",
+  "report_commit": "714024e49672749e9c4b0cc88ca9cfcb4953b983",
+  "reverse_cache_reference": {
+    "status": "PASS",
+    "workload": {
+      "dijkstra_queries_validated": 270,
+      "distinct_od_scenario_pairs": 90,
+      "distinct_goal_event_cache_keys": 63,
+      "queries_reusing_existing_tree": 207,
+      "no_route_queries_retained": 9
+    },
+    "timing_ms": {
+      "static_reverse_index_build": 140.35,
+      "total_event_tree_build": 9160.7,
+      "mean_event_tree_build_per_key": 145.41,
+      "warm_lookup_and_full_route_reconstruction": {
+        "mean": 0.273,
+        "median": 0.266,
+        "p95": 0.5
+      },
+      "cold_total_workload": 9374.74,
+      "cold_amortized_mean_per_query": 34.72,
+      "d05_dijkstra_search_reference_mean": 56.57,
+      "warm_queries_faster_than_paired_dijkstra": 270,
+      "cold_amortized_queries_faster_than_paired_dijkstra": 174
+    },
+    "memory_mib": {
+      "static_reverse_index_retained": 8.09,
+      "largest_event_tree_incremental_peak": 4.78,
+      "total_tracemalloc_peak": 12.88
+    },
+    "largest_event_tree": {
+      "nodes": 36867,
+      "next_edges": 36866
+    },
+    "interpretation": "Warm timing includes cache lookup and complete route reconstruction. Cold amortized timing includes the static reverse index, event-tree builds and warm queries. This reference experiment is separate from the D05 algorithm timing matrix.",
+    "limitations": [
+      "Only three repeats per frozen OD/scenario are available; do not generalize reuse depth to production.",
+      "Memory uses tracemalloc for reverse-index/event-tree Python allocations and excludes the loaded graph/D03 objects and native allocations.",
+      "This is not a matched A*-ML cache-on/cache-off comparison and does not prove production speedup."
+    ]
+  }
 }
