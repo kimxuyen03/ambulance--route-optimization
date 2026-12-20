@@ -1,9 +1,9 @@
 # A04 — Independent Route Validation Report
 
 **Status: PASS**  
-**Validation workflow:** [Run #8 — SUCCESS](https://github.com/kimxuyen03/ambulance--route-optimization/actions/runs/50635214335)  
-**Evidence artifact:** [a04-independent-route-validation.zip](https://github.com/kimxuyen03/ambulance--route-optimization/actions/runs/50635214335/artifacts/17369447727)  
-**Validated at:** 2026-12-20 14:07:28 UTC  
+**Validation workflow:** [Run #9 — SUCCESS](https://github.com/kimxuyen03/ambulance--route-optimization/actions/runs/50635924790)  
+**Evidence artifact:** [a04-independent-route-validation.zip](https://github.com/kimxuyen03/ambulance--route-optimization/actions/runs/50635924790/artifacts/17370161458)  
+**Validated at:** 2026-12-20 14:14:09 UTC  
 **A04 test-fix commit:** [`e7e9c37`](https://github.com/kimxuyen03/ambulance--route-optimization/commit/e7e9c379a20cbd04c00b782cae82715c837e68fe)
 
 ## 1. Scope and provenance
@@ -96,17 +96,17 @@ The separate reference experiment reuses the 270 Dijkstra jobs from the frozen D
 | Distinct (goal, event) cache keys | 63 |
 | Queries reusing an existing tree | 207 |
 | No-route queries retained | 9 |
-| Static reverse-index build | 140.35 ms |
-| Total event-tree build time | 9,160.70 ms |
-| Mean event-tree build per key | 145.41 ms |
-| Warm lookup + full route reconstruction, mean | 0.273 ms |
-| Warm lookup + full route reconstruction, median | 0.266 ms |
-| Warm lookup + full route reconstruction, P95 | 0.500 ms |
-| Cold total workload | 9,374.74 ms |
-| Cold amortized per query, mean | 34.72 ms |
+| Static reverse-index build | 125.82 ms |
+| Total event-tree build time | 8,524.08 ms |
+| Mean event-tree build per key | 135.30 ms |
+| Warm lookup + full route reconstruction, mean | 0.223 ms |
+| Warm lookup + full route reconstruction, median | 0.221 ms |
+| Warm lookup + full route reconstruction, P95 | 0.402 ms |
+| Cold total workload | 8,710.22 ms |
+| Cold amortized per query, mean | 32.26 ms |
 | D05 Dijkstra search reference, mean | 56.57 ms |
 | Warm queries faster than paired Dijkstra search | 270/270 |
-| Cold-amortized queries faster than paired Dijkstra search | 174/270 |
+| Cold-amortized queries faster than paired Dijkstra search | 177/270 |
 
 ### Memory (Python allocations)
 
