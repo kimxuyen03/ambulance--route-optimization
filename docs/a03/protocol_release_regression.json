@@ -1,0 +1,116 @@
+{
+  "status": "PASS",
+  "scope": "selected_protocol_release_regression",
+  "suites_run": 13,
+  "suites_passed": 13,
+  "total_tests_run": 65,
+  "results": [
+    {
+      "test_file": "test_a02_baseline.py",
+      "status": "PASS",
+      "tests_run": 12,
+      "return_code": 0,
+      "seconds": 0.2602650999906473
+    },
+    {
+      "test_file": "test_a02_d02_snapshot.py",
+      "status": "PASS",
+      "tests_run": 5,
+      "return_code": 0,
+      "seconds": 2.014028600009624
+    },
+    {
+      "test_file": "test_a02_directed_costs.py",
+      "status": "PASS",
+      "tests_run": 6,
+      "return_code": 0,
+      "seconds": 0.18487080000340939
+    },
+    {
+      "test_file": "test_a02_directed_edges.py",
+      "status": "PASS",
+      "tests_run": 3,
+      "return_code": 0,
+      "seconds": 0.8112850000034086
+    },
+    {
+      "test_file": "test_a02_geo_heuristic.py",
+      "status": "PASS",
+      "tests_run": 4,
+      "return_code": 0,
+      "seconds": 0.18739300000015646
+    },
+    {
+      "test_file": "test_a02_ml_search.py",
+      "status": "PASS",
+      "tests_run": 8,
+      "return_code": 0,
+      "seconds": 0.19100540000363253
+    },
+    {
+      "test_file": "test_a02_ml_integration.py",
+      "status": "PASS",
+      "tests_run": 1,
+      "return_code": 0,
+      "seconds": 0.7692221000033896
+    },
+    {
+      "test_file": "test_a02_dijkstra_oracle.py",
+      "status": "PASS",
+      "tests_run": 1,
+      "return_code": 0,
+      "seconds": 0.18580000000656582
+    },
+    {
+      "test_file": "test_a03_data_adapter.py",
+      "status": "PASS",
+      "tests_run": 3,
+      "return_code": 0,
+      "seconds": 0.1924890999798663
+    },
+    {
+      "test_file": "test_a03_runner.py",
+      "status": "PASS",
+      "tests_run": 4,
+      "return_code": 0,
+      "seconds": 0.2329728999757208
+    },
+    {
+      "test_file": "test_a03_ml_timing.py",
+      "status": "PASS",
+      "tests_run": 1,
+      "return_code": 0,
+      "seconds": 0.8304298000002746
+    },
+    {
+      "test_file": "test_a03_protocol_schedule.py",
+      "status": "PASS",
+      "tests_run": 8,
+      "return_code": 0,
+      "seconds": 0.18652859999565408
+    },
+    {
+      "test_file": "test_a03_protocol_runner.py",
+      "status": "PASS",
+      "tests_run": 9,
+      "return_code": 0,
+      "seconds": 0.8440812999906484
+    }
+  ],
+  "source_checksums": {
+    "src/a02_baseline.py": "bdd5f11f331ec65ac5102f3a31c5eca4bc9cf5388c2baa222ab249d49dc0f886",
+    "src/data_adapter.py": "f5861a0d0e6dcec11dca436407a51ee7b497a78b0c3772817848f7b95fc73cec",
+    "src/ml_heuristic.py": "18325d3969fc33a6d1c4cb8fde1c9d6d50fad00539b5d654a7611818347966e6",
+    "src/ml_integration.py": "7f7a797c7a60e9a26a498e887a74482cdf37f952b18d2807ac82cba948dc1195",
+    "src/runner.py": "2aba8cdc6fcf7131e90c8ec3122bfbb5326a6bd5850ba3495307ccdb887cdfbb",
+    "src/protocol_schedule.py": "5259de19418e7cf4563477a03924ad238a919b1d3e3dbd0bf39d2389f7832159",
+    "src/protocol_runner.py": "39f641051ae14d896c6321399495cd36ac71169c38c9848cc87bf81ace17d095",
+    "scripts/a03_run_protocol_benchmark.py": "b0a5161593544198539d1cf0d7fcfd78929fb8dc436f1e65e0107216b3bc4ea5"
+  },
+  "source_unchanged_since_pilot": true,
+  "main_test_benchmark_executed": false,
+  "excluded_suites": {
+    "test_a03_data_adapter_load.py": "Real frozen test-dataset loading is deferred until official Gate review."
+  },
+  "total_seconds": 6.897295699978713
+}

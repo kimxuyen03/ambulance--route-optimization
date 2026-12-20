@@ -1,0 +1,32 @@
+============================================================
+A03 PROTOCOL ML INTEGRATION
+============================================================
+D04 protocol artifact checksums: PASS
+Validation data SHA256: PASS
+A03 graph and ML engine loaded: PASS
+Graph nodes: 37941
+Directed edges: 74866
+Model feature count: 13
+VA01-reference normal | Feature parity: PASS | Prediction parity: PASS | Cache: PASS
+VA01-reference congestion | Feature parity: PASS | Prediction parity: PASS | Cache: PASS
+VA01-reference closure | Feature parity: PASS | Prediction parity: PASS | Cache: PASS
+VA02-reference normal | Feature parity: PASS | Prediction parity: PASS | Cache: PASS
+VA02-reference congestion | Feature parity: PASS | Prediction parity: PASS | Cache: PASS
+VA02-reference closure | Feature parity: PASS | Prediction parity: PASS | Cache: PASS
+VA03-reference normal | Feature parity: PASS | Prediction parity: PASS | Cache: PASS
+VA03-reference congestion | Feature parity: PASS | Prediction parity: PASS | Cache: PASS
+VA03-reference closure | Feature parity: PASS | Prediction parity: PASS | Cache: PASS
+============================================================
+Scenarios checked: 9
+Sampled rows checked: 225
+Maximum feature difference: 0.0
+Maximum prediction difference (s): 0.0
+Scenario cost model: PASS
+Feature parity: PASS
+Prediction parity: PASS
+Per-query cache: PASS
+Cache isolation: PASS
+h_ML(goal) = 0: PASS
+Test data loaded: False
+Saved: C:\Users\admin\Documents\ambulance-a03-reference\docs\a03\protocol_ml_integration.json
+ALL A03 PROTOCOL ML INTEGRATION CHECKS PASSED

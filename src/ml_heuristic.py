@@ -21,6 +21,25 @@ FEATURE_ORDER = [
 ]
 
 
+# Protocol-aligned D04 features.
+# FEATURE_ORDER above is retained for legacy regression tests.
+PROTOCOL_FEATURE_ORDER = [
+    "h_geo_s",
+    "haversine_km",
+    "abs_delta_lat_deg",
+    "abs_delta_lng_deg",
+    "open_out_degree",
+    "open_in_degree",
+    "mean_out_cost_s",
+    "slow_edge_count",
+    "closed_edge_count",
+    "is_normal",
+    "is_congestion",
+    "is_closure",
+    "nearest_affected_endpoint_km",
+]
+
+
 def sha256_file(path):
     with path.open("rb") as file:
         return hashlib.file_digest(
@@ -30,10 +49,34 @@ def sha256_file(path):
 
 class MLHeuristic:
 
-    def __init__(self, model):
+    def __init__(self, model, feature_order=None):
+
+        if feature_order is None:
+
+            count = getattr(
+                model, "n_features_in_", len(FEATURE_ORDER)
+            )
+
+            if count == len(PROTOCOL_FEATURE_ORDER):
+                feature_order = PROTOCOL_FEATURE_ORDER
+            else:
+                feature_order = FEATURE_ORDER
+
+        self.feature_order = tuple(feature_order)
+        self.feature_count = len(self.feature_order)
+
+        if self.feature_order not in (
+            tuple(FEATURE_ORDER),
+            tuple(PROTOCOL_FEATURE_ORDER)
+        ):
+            raise ValueError("Unsupported feature order")
+
+        if getattr(
+            model, "n_features_in_", self.feature_count
+        ) != self.feature_count:
+            raise ValueError("Model feature count mismatch")
 
         self.model = model
-
         self.reset_counters()
 
     def reset_counters(self):
@@ -71,12 +114,51 @@ class MLHeuristic:
                 "Scikit-learn version mismatch"
             )
 
-        # Verify feature order
-        if (
-            schema["input"]["feature_order"]
-            != FEATURE_ORDER
-        ):
+        # Select the exact supported feature schema.
+        version = schema.get(
+            "schema_version", "d04-model-v1"
+        )
+
+        if version == "d04-model-protocol-v1":
+            expected_order = PROTOCOL_FEATURE_ORDER
+
+        elif version == "d04-model-v1":
+            expected_order = FEATURE_ORDER
+
+        else:
+            raise ValueError(
+                f"Unsupported model schema: {version}"
+            )
+
+        input_schema = schema["input"]
+
+        if input_schema["feature_order"] != expected_order:
             raise ValueError("Feature order mismatch")
+
+        if input_schema.get(
+            "feature_count", len(expected_order)
+        ) != len(expected_order):
+            raise ValueError("Feature count mismatch")
+
+        if input_schema["feature_extractor_file"] != (
+            "feature_extractor.py"
+        ):
+            raise ValueError("Unexpected feature extractor file")
+
+        if input_schema["feature_manifest_file"] != (
+            "feature_manifest.json"
+        ):
+            raise ValueError("Unexpected feature manifest file")
+
+        if version == "d04-model-protocol-v1":
+
+            if input_schema.get(
+                "scenario_key_required"
+            ) != "scenario":
+
+                raise ValueError(
+                    "Protocol schema requires explicit scenario"
+                )
 
         # Verify the exact D03 feature interface
         for file_key, hash_key in [
@@ -103,12 +185,12 @@ class MLHeuristic:
         # Load the trusted local model
         model = joblib.load(model_path)
 
-        if model.n_features_in_ != len(FEATURE_ORDER):
+        if model.n_features_in_ != len(expected_order):
             raise ValueError(
                 "Model feature count mismatch"
             )
 
-        return cls(model)
+        return cls(model, expected_order)
 
     def estimate(self, node_id, goal_node_id, features=None):
 
@@ -127,10 +209,17 @@ class MLHeuristic:
             dtype=np.float64,
         )
 
-        if X.shape != (len(FEATURE_ORDER),):
-            raise ValueError(
-                "Expected exactly nine input features"
-            )
+        if X.shape != (self.feature_count,):
+
+            if self.feature_count == 9:
+                message = "Expected exactly nine input features"
+            else:
+                message = (
+                    f"Expected exactly "
+                    f"{self.feature_count} input features"
+                )
+
+            raise ValueError(message)
 
         if not np.isfinite(X).all():
             raise ValueError(

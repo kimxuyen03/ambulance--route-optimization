@@ -36,13 +36,49 @@ class MLQueryHeuristic:
         self.feature_extraction_time_ns = 0
         self.feature_extraction_calls = 0
 
-        # Prepare traffic information once per query
+        # Enable prediction caching for the new protocol.
+        # Preserve legacy test behavior for the old schema.
+        self.use_cache = (
+            getattr(predictor, "feature_count", 9) == 13
+        )
+
+        self.cache = {}
+        self.cache_hits = 0
+        self.requests = 0
+
+        if self.use_cache:
+
+            if event.get("scenario") not in {
+                "normal", "congestion", "closure"
+            }:
+                raise ValueError(
+                    "Explicit scenario is required"
+                )
+
+            for field in [
+                "slow_directed_edges",
+                "closed_directed_edges"
+            ]:
+                if field not in event:
+                    raise ValueError(
+                        f"Missing event field: {field}"
+                    )
+
+        # Prepare traffic information once per query.
+        event_started = time.perf_counter_ns()
+
         self.context = extractor.prepare_event(event)
+
+        self.event_prepare_ms = (
+            time.perf_counter_ns() - event_started
+        ) / 1_000_000.0
 
     def __call__(self, node_id, goal_id):
 
         if goal_id != self.goal_id:
             raise ValueError("Unexpected goal ID")
+
+        self.requests += 1
 
         # Heuristic at the goal must be zero
         if node_id == goal_id:
@@ -50,7 +86,14 @@ class MLQueryHeuristic:
                 node_id, goal_id
             )
 
-        # Calculate the original nine D03 features
+        # Reuse predictions only within this query.
+        if self.use_cache and node_id in self.cache:
+
+            self.cache_hits += 1
+
+            return self.cache[node_id]
+
+        # Calculate the features for the selected schema.
         feature_started = time.perf_counter_ns()
         self.feature_extraction_calls += 1
         try:
@@ -65,15 +108,31 @@ class MLQueryHeuristic:
             )
 
         # Predict the remaining travel time
-        return self.predictor.estimate(
+        prediction = self.predictor.estimate(
             node_id,
             goal_id,
             features
         )
 
+        if self.use_cache:
+            self.cache[node_id] = prediction
+
+        return prediction
+
     def get_counters(self):
         counters = self.predictor.get_counters()
+
+        predictor_requests = counters.get(
+            "requests",
+            self.requests - self.cache_hits
+        )
+
         counters.update({
+            "requests": self.requests,
+            "predictor_requests": predictor_requests,
+            "cache_hits": self.cache_hits,
+            "cache_entries": len(self.cache),
+            "event_prepare_ms": self.event_prepare_ms,
             "feature_extraction_calls": self.feature_extraction_calls,
             "feature_extraction_ms": (
                 self.feature_extraction_time_ns / 1_000_000.0
@@ -105,6 +164,8 @@ class MLRoutingEngine:
             (artifact_dir / "model_schema.json")
             .read_text(encoding="utf-8-sig")
         )
+
+        self.schema = schema
 
         graph_info = schema["graph"]
 
@@ -179,6 +240,13 @@ class MLRoutingEngine:
         finally:
             sys.path.remove(str(artifact_dir))
 
+        if list(module.FEATURE_NAMES) != list(
+            self.predictor.feature_order
+        ):
+            raise ValueError(
+                "Runtime feature extractor order mismatch"
+            )
+
         # Load the same graph for both components
         raw_graph = json.loads(
             graph_path.read_text(encoding="utf-8")
@@ -205,7 +273,8 @@ class MLRoutingEngine:
 
         # Independent prediction counters for each query
         predictor = MLHeuristic(
-            self.predictor.model
+            self.predictor.model,
+            self.predictor.feature_order
         )
 
         heuristic = MLQueryHeuristic(

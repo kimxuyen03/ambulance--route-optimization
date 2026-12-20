@@ -1,0 +1,21 @@
+============================================================
+A03 COMMON RUNNER PILOT COMPARISON
+============================================================
+Shared graph and model identity: PASS
+Output and source checksums: PASS
+Exact execution schedule: PASS
+Exact route and directed edge match: PASS
+ETA, distance and gap consistency: PASS
+Node expansion and reopen counters: PASS
+ML prediction and cache counters: PASS
+============================================================
+Runs compared: 45
+ML runs compared: 9
+Exact route match: True
+Exact expansion match: True
+Exact ML counter match: True
+Maximum ETA difference (s): 0.0
+Maximum gap difference (%): 1.176836406102666e-13
+Test data loaded: False
+Saved: C:\Users\admin\Documents\ambulance-a03-reference\docs\a03\common_runner_pilot_comparison.json
+A03 AND D04 PILOT PARITY PASSED

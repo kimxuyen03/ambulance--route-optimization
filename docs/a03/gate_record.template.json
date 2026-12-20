@@ -1,0 +1,12 @@
+{
+  "status": "pending",
+  "decision": "PENDING",
+  "approved_by": "",
+  "approved_at_utc": "",
+  "held_out_exposure_review": "",
+  "graph_sha256": "7a160ba119536bc9095976a6ed552ffb5618f334f2ea13b207da593267bda1b0",
+  "d04_model_sha256": "ce8e59b8e19fe5ec309006a05da8778ebc975073a8c896c031244084c60b5db2",
+  "test_freeze_manifest_sha256": "761a6fcdaee2bfb3300a92736b870f97a0dbf14a6ef9a57e331deecccf895025",
+  "common_runner_pilot_summary_sha256": "9f69cde3bcec186eba1d6deeff519da971730180d8026f4c92e9890e90bb7691",
+  "a03_release_commit": "PENDING_RELEASE_COMMIT"
+}

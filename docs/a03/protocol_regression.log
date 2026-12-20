@@ -1,0 +1,22 @@
+test_astar_optimum_required (test_a03_protocol_runner.ProtocolRunnerTests.test_astar_optimum_required) ... ok
+test_below_oracle_rejected (test_a03_protocol_runner.ProtocolRunnerTests.test_below_oracle_rejected) ... ok
+test_external_oracle_mismatch (test_a03_protocol_runner.ProtocolRunnerTests.test_external_oracle_mismatch) ... ok
+test_false_no_route_rejected (test_a03_protocol_runner.ProtocolRunnerTests.test_false_no_route_rejected) ... ok
+test_false_reachable_rejected (test_a03_protocol_runner.ProtocolRunnerTests.test_false_reachable_rejected) ... ok
+test_oracle_after_other_algorithms (test_a03_protocol_runner.ProtocolRunnerTests.test_oracle_after_other_algorithms) ... ok
+test_repeat_isolation (test_a03_protocol_runner.ProtocolRunnerTests.test_repeat_isolation) ... ok
+test_synthetic_classical_fallback_pipeline (test_a03_protocol_runner.ProtocolRunnerTests.test_synthetic_classical_fallback_pipeline) ... ok
+test_valid_no_route (test_a03_protocol_runner.ProtocolRunnerTests.test_valid_no_route) ... ok
+test_duplicate_input_rejected (test_a03_protocol_schedule.ProtocolScheduleTests.test_duplicate_input_rejected) ... ok
+test_exact_only_fallback (test_a03_protocol_schedule.ProtocolScheduleTests.test_exact_only_fallback) ... ok
+test_invalid_decision_rejected (test_a03_protocol_schedule.ProtocolScheduleTests.test_invalid_decision_rejected) ... ok
+test_main_go (test_a03_protocol_schedule.ProtocolScheduleTests.test_main_go) ... ok
+test_main_no_go (test_a03_protocol_schedule.ProtocolScheduleTests.test_main_no_go) ... ok
+test_missing_scenario_rejected (test_a03_protocol_schedule.ProtocolScheduleTests.test_missing_scenario_rejected) ... ok
+test_reproducible_order (test_a03_protocol_schedule.ProtocolScheduleTests.test_reproducible_order) ... ok
+test_validation_pilot (test_a03_protocol_schedule.ProtocolScheduleTests.test_validation_pilot) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.055s
+
+OK
