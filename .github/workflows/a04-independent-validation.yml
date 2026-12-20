@@ -9,6 +9,9 @@ on:
       - "tests/test_a04_route_validation.py"
       - "scripts/a04_reverse_cache_reference.py"
       - "tests/test_a04_reverse_cache_reference.py"
+      - "docs/A04_VALIDATION_PROTOCOL.md"
+      - "docs/a04/A04_ROUTE_VALIDATION_REPORT.md"
+      - "docs/a04/a04_validation_summary.json"
       - ".github/workflows/a04-independent-validation.yml"
   workflow_dispatch:
 
