@@ -1,9 +1,10 @@
 # A04 — Independent Route Validation Report
 
 **Status: PASS**  
-**Validation workflow:** [Run #3](https://github.com/kimxuyen03/ambulance--route-optimization/actions/runs/50633545935)  
-**Evidence artifact:** [a04-independent-route-validation.zip](https://github.com/kimxuyen03/ambulance--route-optimization/actions/runs/50633545935/artifacts/17369121393)  
-**Validated at:** 2026-12-20 13:50:43 UTC
+**Validation workflow:** [Run #8 — SUCCESS](https://github.com/kimxuyen03/ambulance--route-optimization/actions/runs/50635214335)  
+**Evidence artifact:** [a04-independent-route-validation.zip](https://github.com/kimxuyen03/ambulance--route-optimization/actions/runs/50635214335/artifacts/17369447727)  
+**Validated at:** 2026-12-20 14:07:28 UTC  
+**A04 test-fix commit:** [`e7e9c37`](https://github.com/kimxuyen03/ambulance--route-optimization/commit/e7e9c379a20cbd04c00b782cae82715c837e68fe)
 
 ## 1. Scope and provenance
 
@@ -82,9 +83,45 @@ A* substantially reduced expansions relative to Dijkstra but was slower in this 
 | Negative clamps | 0 |
 | D05 sampled process peak RSS | 307.76 MiB |
 
-**Cache limitation:** D05 records prediction-cache hits but does not include a matched cache-disabled run. The counters therefore describe cache activity; they do not prove a causal reduction in runtime. The sampled peak RSS is process-level memory and is not a cache-only memory measurement. A separate reverse-Dijkstra cold/warm cache reference is not included in this PASS result.
+**Interpretation:** D05's prediction-cache counters describe cache activity; D05 has no matched cache-disabled A*-ML run, so they do not establish a causal ML-cache speedup. The sampled peak RSS is process-level memory, not cache-only memory. A separate reverse-Dijkstra cold/warm reference is now included in Section 6; it is a reference experiment, not part of D05's timed algorithm matrix.
 
-## 6. Prediction quality and research limitations
+## 6. Reverse-Dijkstra cache reference
+
+The separate reference experiment reuses the 270 Dijkstra jobs from the frozen D05 workload. It builds one static reverse adjacency index, then one exact reverse-Dijkstra tree for each unique destination + directed slow/closed-edge signature. Warm timing includes both tree lookup and complete route reconstruction.
+
+| Metric | Result |
+|---|---:|
+| Dijkstra queries validated | 270/270 |
+| Distinct OD/scenario pairs | 90 |
+| Distinct (goal, event) cache keys | 63 |
+| Queries reusing an existing tree | 207 |
+| No-route queries retained | 9 |
+| Static reverse-index build | 140.35 ms |
+| Total event-tree build time | 9,160.70 ms |
+| Mean event-tree build per key | 145.41 ms |
+| Warm lookup + full route reconstruction, mean | 0.273 ms |
+| Warm lookup + full route reconstruction, median | 0.266 ms |
+| Warm lookup + full route reconstruction, P95 | 0.500 ms |
+| Cold total workload | 9,374.74 ms |
+| Cold amortized per query, mean | 34.72 ms |
+| D05 Dijkstra search reference, mean | 56.57 ms |
+| Warm queries faster than paired Dijkstra search | 270/270 |
+| Cold-amortized queries faster than paired Dijkstra search | 174/270 |
+
+### Memory (Python allocations)
+
+| Metric | Result |
+|---|---:|
+| Static reverse index retained | 8.09 MiB |
+| Largest event-tree incremental peak | 4.78 MiB |
+| Total tracemalloc peak | 12.88 MiB |
+| Largest event tree | 36,867 nodes / 36,866 next edges |
+
+**How to read this:** warm lookup + reconstruction is very fast after the correct tree exists. Cold amortized time includes the static index and event-tree construction spread across the reused queries; it was faster than the D05 Dijkstra search reference in 174 of 270 comparisons, not all of them. This is a workload-specific reference, not proof of production speedup. It uses only three repeats per OD/scenario, and timings depend on the CI environment.
+
+Memory figures are Python tracemalloc allocations for the reverse index/event trees. They exclude the already-loaded graph/D03 objects and native allocations; they are not whole-process RSS or an isolated cache-only memory budget. Cache reuse is valid only when both destination and directed slow/closed event sets match exactly.
+
+## 7. Prediction quality and research limitations
 
 D05's prediction-metrics artifact reports, on 87 reachable origin/scenario samples:
 - ML heuristic MAE: 46.28 seconds.
@@ -94,20 +131,26 @@ D05's prediction-metrics artifact reports, on 87 reachable origin/scenario sampl
 
 The learned heuristic is approximate. The D04 model contract does not guarantee admissibility, route optimality or a formal suboptimality bound. The D05 Gate record also discloses that the same hospital holdout had been exposed in earlier A03 evaluations. It is therefore not a pristine unseen test set. Traffic is simulated, so the measured ETA is not observed real-world ambulance travel time.
 
-## 7. Handoff
+## 8. Handoff
 
 - **D06:** may use the validated D05 raw outputs and this report for summary/plots; preserve per-algorithm denominators and the 45 no-route outcomes.
 - **L05:** must disclose the holdout exposure, simulated traffic, A*-ML approximation and inference overhead; do not claim A*-ML is faster or optimal.
 - **D08:** review this report, the workflow artifact and the source SHA identities.
-- **D05 cache work:** if a reverse-Dijkstra cache comparison is later added, report cold build + queries, warm lookup + full route reconstruction, reuse key, event invalidation and memory separately. Do not compare lookup-only against full search.
+- **Cache reference:** use the cold/warm and memory tables above as an independent reference only; do not fold them into D05's algorithm timing matrix or present them as a controlled production cache-on/off speedup.
 
-## 8. Reproduction
+## 9. Reproduction
 
 From the repository root on branch `feature/A04-route-validation`:
 
 ```bash
 python -B -m unittest discover -s tests -p "test_a04_route_validation.py" -v
 python -B scripts/a04_validate_routes.py \
+  --graph data/hanoi-road-snapshot-candidate-v1/hanoi-road-graph.json \
+  --d03-dir "$D03_DIR" \
+  --d05-dir /tmp/a04-inputs/docs/d05 \
+  --output-dir results/a04
+python -B -m unittest discover -s tests -p "test_a04_reverse_cache_reference.py" -v
+python -B scripts/a04_reverse_cache_reference.py \
   --graph data/hanoi-road-snapshot-candidate-v1/hanoi-road-graph.json \
   --d03-dir "$D03_DIR" \
   --d05-dir /tmp/a04-inputs/docs/d05 \
