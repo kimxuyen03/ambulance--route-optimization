@@ -454,8 +454,9 @@ def run_validation(graph_path: Path, d03_dir: Path, d05_dir: Path, output_dir: P
                 gaps[name].append(gap)
                 if optimal:
                     optimal_counts[name] += 1
-                route_checks_passed += 1
 
+            # Count every successfully validated record, including valid no-route cases.
+            route_checks_passed += 1
             block_configs[(case_id, scenario_name, repeat)].add(name)
             for field in ["query_prepare_ms", "search_wall_ms", "query_ms", "runtime_ms", "expansions", "reopen_count", "stale_pops"]:
                 value = number(row.get(field), field)
