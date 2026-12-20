@@ -1,0 +1,132 @@
+{
+  "report_id": "ambulance-a04-independent-validation-v1",
+  "task": "A04",
+  "status": "PASS",
+  "validated_at_utc": "2026-12-20T13:50:43.684572Z",
+  "workflow_url": "https://github.com/kimxuyen03/ambulance--route-optimization/actions/runs/50633545935",
+  "artifact_url": "https://github.com/kimxuyen03/ambulance--route-optimization/actions/runs/50633545935/artifacts/17369121393",
+  "provenance": {
+    "a03_release_commit": "ccd23734237a325377b392d6faaa83b24751c070",
+    "graph_sha256": "7a160ba119536bc9095976a6ed552ffb5618f334f2ea13b207da593267bda1b0",
+    "model_sha256": "ce8e59b8e19fe5ec309006a05da8778ebc975073a8c896c031244084c60b5db2",
+    "d03_test_freeze_manifest_sha256": "761a6fcdaee2bfb3300a92736b870f97a0dbf14a6ef9a57e331deecccf895025",
+    "gate_record_sha256": "8180c09f12f0b4cad24f842a23270ccb7d07c46d7e3e185cf08370f89ef3ffc4",
+    "d05_raw_sha256": "92dfa1a157ec0b4c40efafc0592621330168d66364404d69dc0537d7923af4dc",
+    "d05_routes_sha256": "af8dbb39274cc7a43c62655117b06457b1b3550bfff9ff89e42dd953aab1c6e2",
+    "d05_schedule_sha256": "cc381ab1e613d1dcb27c2a0fb46968a8537f9addb315f6bacc0ebb05c8438ec1"
+  },
+  "coverage": {
+    "raw_rows": 1350,
+    "route_records": 1350,
+    "schedule_rows": 1350,
+    "od_scenario_pairs": 90,
+    "repeat_blocks": 270,
+    "reachable_records": 1305,
+    "no_route_records": 45,
+    "failed_records": 0,
+    "output_checksums_verified": 7,
+    "route_records_validated": 1350,
+    "validation_issues": 0
+  },
+  "by_algorithm": {
+    "Dijkstra": {
+      "rows": 270,
+      "reachable": 261,
+      "no_route": 9,
+      "optimal_matches": 261,
+      "mean_gap_pct": 0,
+      "median_gap_pct": 0,
+      "p95_gap_pct": 0,
+      "max_gap_pct": 0,
+      "query_median_ms": 59.31265,
+      "query_p95_ms": 145.6138,
+      "search_median_ms": 48.0508,
+      "mean_expansions": 16782.3222
+    },
+    "A*": {
+      "rows": 270,
+      "reachable": 261,
+      "no_route": 9,
+      "optimal_matches": 261,
+      "mean_gap_pct": 0,
+      "median_gap_pct": 0,
+      "p95_gap_pct": 0,
+      "max_gap_pct": 0,
+      "query_median_ms": 140.69285,
+      "query_p95_ms": 249.6544,
+      "search_median_ms": 126.98505,
+      "mean_expansions": 4396.5222
+    },
+    "WA*-1.5": {
+      "rows": 270,
+      "reachable": 261,
+      "no_route": 9,
+      "optimal_matches": 45,
+      "mean_gap_pct": 2.03232,
+      "median_gap_pct": 1.16829,
+      "p95_gap_pct": 9.53606,
+      "max_gap_pct": 15.4851,
+      "query_median_ms": 129.4838,
+      "query_p95_ms": 215.6355,
+      "search_median_ms": 116.8828,
+      "mean_expansions": 1387.4556
+    },
+    "WA*-2.0": {
+      "rows": 270,
+      "reachable": 261,
+      "no_route": 9,
+      "optimal_matches": 36,
+      "mean_gap_pct": 6.54953,
+      "median_gap_pct": 4.96909,
+      "p95_gap_pct": 20.88551,
+      "max_gap_pct": 26.26026,
+      "query_median_ms": 126.2098,
+      "query_p95_ms": 201.43,
+      "search_median_ms": 113.53295,
+      "mean_expansions": 740.5
+    },
+    "A*-ML": {
+      "rows": 270,
+      "reachable": 261,
+      "no_route": 9,
+      "optimal_matches": 57,
+      "mean_gap_pct": 4.96341,
+      "median_gap_pct": 2.79779,
+      "p95_gap_pct": 15.98322,
+      "max_gap_pct": 18.61392,
+      "query_median_ms": 2227.6961,
+      "query_p95_ms": 7643.3569,
+      "search_median_ms": 2211.3817,
+      "mean_expansions": 2887.9889
+    }
+  },
+  "ml_diagnostics": {
+    "heuristic_requests": 859392,
+    "model_predictions": 609471,
+    "feature_extraction_calls": 609471,
+    "cache_hits": 249921,
+    "cache_hit_ratio_pct": 29.081141,
+    "inference_time_ms": 726112.4199,
+    "inference_mean_per_prediction_ms": 1.191381,
+    "feature_extraction_ms": 12092.2102,
+    "feature_extraction_mean_per_call_ms": 0.019841,
+    "nonfinite_fallbacks": 0,
+    "negative_clamps": 0,
+    "d05_sampled_peak_rss_mib": 307.7578125
+  },
+  "prediction_metrics": {
+    "reachable_origin_scenarios": 87,
+    "mae_s": 46.27500553,
+    "rmse_s": 60.46437419,
+    "overestimation_rate_pct": 80.45977011,
+    "max_overestimation_s": 127.66831381
+  },
+  "limitations": [
+    "The D04 learned heuristic is approximate; admissibility, optimality and formal suboptimality bound are not guaranteed.",
+    "D05 Gate records historical exposure of the same hospital holdout in prior A03 evaluation; test set is not a pristine unseen holdout.",
+    "Traffic conditions are simulated, not observed real-world ambulance travel time.",
+    "No matched cache-disabled control exists; prediction cache counters do not establish causal runtime savings.",
+    "D05 process peak RSS is not cache-only memory.",
+    "A reverse-Dijkstra cold/warm cache experiment is not included in this PASS report."
+  ]
+}
