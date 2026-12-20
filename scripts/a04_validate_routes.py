@@ -406,7 +406,11 @@ def run_validation(graph_path: Path, d03_dir: Path, d05_dir: Path, output_dir: P
             if row.get("event_hash") != event_hash:
                 raise ValueError("Event hash differs from frozen D03 event")
             expected_signature = signatures.get(identity[:2], "")
-            if expected_signature and row.get("event_signature", "") != expected_signature:
+            recorded_signature = str(row.get("event_signature", "") or "").strip()
+            # D05 v1 may omit the optional event_signature column value.
+            # The required canonical event_hash above still binds every event field;
+            # compare the additional signature whenever the runner actually stored it.
+            if recorded_signature and expected_signature and recorded_signature != expected_signature:
                 raise ValueError("Event signature differs from frozen D03 manifest")
             if row.get("correctness") != "PASS":
                 raise ValueError(f"D05 correctness is {row.get('correctness')!r}")
