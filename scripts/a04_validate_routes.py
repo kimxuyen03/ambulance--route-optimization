@@ -9,8 +9,13 @@ import heapq
 import json
 import math
 import statistics
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from src.a02_baseline import RoadGraph
 from src.data_adapter import D03Dataset
