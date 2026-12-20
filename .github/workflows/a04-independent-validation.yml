@@ -60,6 +60,15 @@ jobs:
             --d05-dir /tmp/a04-inputs/docs/d05 \
             --output-dir results/a04
 
+      - name: Run reverse-Dijkstra cold/warm cache reference
+        run: |
+          python -B -m unittest discover -s tests -p "test_a04_reverse_cache_reference.py" -v
+          python -B scripts/a04_reverse_cache_reference.py \
+            --graph data/hanoi-road-snapshot-candidate-v1/hanoi-road-graph.json \
+            --d03-dir "$D03_DIR" \
+            --d05-dir /tmp/a04-inputs/docs/d05 \
+            --output-dir results/a04
+
       - name: Upload A04 validation report
         if: always()
         uses: actions/upload-artifact@v4
@@ -68,4 +77,6 @@ jobs:
           path: |
             results/a04/a04_validation_report.json
             results/a04/A04_ROUTE_VALIDATION_REPORT.md
+            results/a04/a04_reverse_cache_reference.json
+            results/a04/A04_REVERSE_CACHE_REFERENCE.md
           if-no-files-found: warn
