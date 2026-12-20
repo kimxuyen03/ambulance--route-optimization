@@ -2,9 +2,9 @@
   "report_id": "ambulance-a04-independent-validation-v1",
   "task": "A04",
   "status": "PASS",
-  "validated_at_utc": "2026-12-20T14:07:28Z",
-  "workflow_url": "https://github.com/kimxuyen03/ambulance--route-optimization/actions/runs/50635214335",
-  "artifact_url": "https://github.com/kimxuyen03/ambulance--route-optimization/actions/runs/50635214335/artifacts/17369447727",
+  "validated_at_utc": "2026-12-20T14:14:09Z",
+  "workflow_url": "https://github.com/kimxuyen03/ambulance--route-optimization/actions/runs/50635924790",
+  "artifact_url": "https://github.com/kimxuyen03/ambulance--route-optimization/actions/runs/50635924790/artifacts/17370161458",
   "provenance": {
     "a03_release_commit": "ccd23734237a325377b392d6faaa83b24751c070",
     "graph_sha256": "7a160ba119536bc9095976a6ed552ffb5618f334f2ea13b207da593267bda1b0",
@@ -13,7 +13,8 @@
     "gate_record_sha256": "8180c09f12f0b4cad24f842a23270ccb7d07c46d7e3e185cf08370f89ef3ffc4",
     "d05_raw_sha256": "92dfa1a157ec0b4c40efafc0592621330168d66364404d69dc0537d7923af4dc",
     "d05_routes_sha256": "af8dbb39274cc7a43c62655117b06457b1b3550bfff9ff89e42dd953aab1c6e2",
-    "d05_schedule_sha256": "cc381ab1e613d1dcb27c2a0fb46968a8537f9addb315f6bacc0ebb05c8438ec1"
+    "d05_schedule_sha256": "cc381ab1e613d1dcb27c2a0fb46968a8537f9addb315f6bacc0ebb05c8438ec1",
+    "graph_snapshot_status": "candidate"
   },
   "coverage": {
     "raw_rows": 1350,
@@ -138,33 +139,40 @@
       "distinct_od_scenario_pairs": 90,
       "distinct_goal_event_cache_keys": 63,
       "queries_reusing_existing_tree": 207,
+      "mean_queries_per_cache_key": 4.285714285714286,
       "no_route_queries_retained": 9
     },
     "timing_ms": {
-      "static_reverse_index_build": 140.35,
-      "total_event_tree_build": 9160.7,
-      "mean_event_tree_build_per_key": 145.41,
+      "static_reverse_index_build": 125.818964,
+      "total_event_tree_build": 8524.082553,
+      "mean_event_tree_build_per_key": 135.30289766666667,
       "warm_lookup_and_full_route_reconstruction": {
-        "mean": 0.273,
-        "median": 0.266,
-        "p95": 0.5
+        "mean": 0.22339588148148148,
+        "median": 0.2208345,
+        "p95": 0.40228
       },
-      "cold_total_workload": 9374.74,
-      "cold_amortized_mean_per_query": 34.72,
-      "d05_dijkstra_search_reference_mean": 56.57,
+      "cold_total_workload": 8710.218405,
+      "cold_amortized_per_query": {
+        "mean": 32.26006816666666,
+        "median": 44.29103182962963,
+        "p95": 49.88991382962997
+      },
+      "d05_dijkstra_search_reference": {
+        "mean": 56.571808889943725,
+        "median": 48.05080000369344,
+        "p95": 133.7927000131458
+      },
       "warm_queries_faster_than_paired_dijkstra": 270,
-      "cold_amortized_queries_faster_than_paired_dijkstra": 174
+      "cold_amortized_queries_faster_than_paired_dijkstra": 177
     },
-    "memory_mib": {
-      "static_reverse_index_retained": 8.09,
-      "largest_event_tree_incremental_peak": 4.78,
-      "total_tracemalloc_peak": 12.88
+    "memory": {
+      "static_reverse_index_retained_python_bytes": 8486624,
+      "largest_event_tree_incremental_peak_python_bytes": 5016512,
+      "tracemalloc_peak_bytes": 13503136,
+      "largest_cached_tree_nodes": 36867,
+      "largest_cached_tree_next_edges": 36866
     },
-    "largest_event_tree": {
-      "nodes": 36867,
-      "next_edges": 36866
-    },
-    "interpretation": "Warm timing includes cache lookup and complete route reconstruction. Cold amortized timing includes the static reverse index, event-tree builds and warm queries. This reference experiment is separate from the D05 algorithm timing matrix.",
+    "interpretation": "Warm timing includes cache lookup and complete route reconstruction. Cold timing includes static reverse-index build, event-tree builds and all warm queries. This is a separate workload-specific reference, not part of D05's algorithm timing matrix.",
     "limitations": [
       "Only three repeats per frozen OD/scenario are available; do not generalize reuse depth to production.",
       "Memory uses tracemalloc for reverse-index/event-tree Python allocations and excludes the loaded graph/D03 objects and native allocations.",
