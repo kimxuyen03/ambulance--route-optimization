@@ -30,12 +30,9 @@ class ReverseCacheReferenceTests(unittest.TestCase):
     def edge_id(self, source, target):
         matches = [
             edge.directed_edge_id
-            for source_id, target_id, _ in [
-                (edge.source, edge.target, edge.directed_edge_id)
-                for outgoing in self.graph.adjacency.values()
-                for edge in outgoing
-            ]
-            if source_id == source and target_id == target
+            for outgoing in self.graph.adjacency.values()
+            for edge in outgoing
+            if edge.source == source and edge.target == target
         ]
         self.assertEqual(len(matches), 1)
         return matches[0]
@@ -59,9 +56,10 @@ class ReverseCacheReferenceTests(unittest.TestCase):
         self.assertEqual(route["path"], ["s", "x", "g"])
 
     def test_no_route_and_goal_shortcut(self):
-        tree = build_reverse_tree(self.reverse, "g", set(), set())
-        self.assertIsNone(reconstruct_route(tree, "g", "s"))
-        self.assertEqual(reconstruct_route(tree, "g", "g")["path"], ["g"])
+        tree_to_s = build_reverse_tree(self.reverse, "s", set(), set())
+        self.assertIsNone(reconstruct_route(tree_to_s, "g", "s"))
+        tree_to_g = build_reverse_tree(self.reverse, "g", set(), set())
+        self.assertEqual(reconstruct_route(tree_to_g, "g", "g")["path"], ["g"])
 
     def test_event_key_is_order_independent(self):
         self.assertEqual(event_key(["b", "a"], ["c"]), event_key(["a", "b"], ["c"]))
