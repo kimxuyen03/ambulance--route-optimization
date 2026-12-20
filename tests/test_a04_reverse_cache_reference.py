@@ -45,8 +45,11 @@ class ReverseCacheReferenceTests(unittest.TestCase):
 
     def test_slow_directed_edge_changes_eta(self):
         slow = {self.edge_id("s", "m")}
-        tree = build_reverse_tree(self.reverse, "g", slow, set())
+        # Close the equal-cost alternative so this test isolates the slow-edge cost.
+        closed = {self.edge_id("s", "x")}
+        tree = build_reverse_tree(self.reverse, "g", slow, closed)
         route = reconstruct_route(tree, "s", "g")
+        self.assertEqual(route["path"], ["s", "m", "g"])
         self.assertAlmostEqual(route["eta_s"], 390.0)
 
     def test_closed_edge_uses_alternate_route(self):
