@@ -282,7 +282,9 @@ def run_reference(graph_path: Path, d03_dir: Path, d05_dir: Path, output_dir: Pa
 
             validated_count += 1
             dijkstra_search_times.append(float(raw["search_wall_ms"]))
-            cold_amortized_times.append(build_ms / len(jobs) + warm_ms)
+            cold_amortized_times.append(
+                index_build_ms / len(dijkstra_jobs) + build_ms / len(jobs) + warm_ms
+            )
 
         cache_groups.append({
             "goal": goal,
