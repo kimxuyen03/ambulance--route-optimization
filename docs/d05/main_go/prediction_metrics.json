@@ -1,0 +1,18 @@
+{
+  "status": "completed",
+  "reachable_origin_scenarios": 87,
+  "repeat_policy": "first repeat per reachable OD/scenario",
+  "overestimation_tolerance_s": 1e-06,
+  "ml": {
+    "mae_s": 46.27500553003132,
+    "rmse_s": 60.464374194392455,
+    "overestimation_rate_pct": 80.45977011494253,
+    "max_overestimation_s": 127.66831381363619
+  },
+  "geographic": {
+    "mae_s": 109.65650996303997,
+    "rmse_s": 132.9232821809896,
+    "overestimation_rate_pct": 0.0,
+    "max_overestimation_s": 0.0
+  }
+}

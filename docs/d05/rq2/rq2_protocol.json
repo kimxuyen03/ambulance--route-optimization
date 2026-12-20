@@ -1,0 +1,34 @@
+{
+  "experiment": "RQ2_distance_vs_eta",
+  "created_at_utc": "2026-12-20T09:43:38.782696+00:00",
+  "algorithm": "Dijkstra",
+  "objectives": [
+    "distance",
+    "time"
+  ],
+  "repeats_per_objective": 1,
+  "planned_pairs": 90,
+  "planned_searches": 180,
+  "normal_speed_kmh": 40.0,
+  "congested_speed_kmh": 12.0,
+  "graph_sha256": "7a160ba119536bc9095976a6ed552ffb5618f334f2ea13b207da593267bda1b0",
+  "test_freeze_sha256": "761a6fcdaee2bfb3300a92736b870f97a0dbf14a6ef9a57e331deecccf895025",
+  "a03_release_commit": "ccd23734237a325377b392d6faaa83b24751c070",
+  "gate_record_sha256": "8180c09f12f0b4cad24f842a23270ccb7d07c46d7e3e185cf08370f89ef3ffc4",
+  "main_raw_sha256": "92dfa1a157ec0b4c40efafc0592621330168d66364404d69dc0537d7923af4dc",
+  "script_sha256": "05f3e1f1a410824d6599f4fca9afa83fcb53d9cb95d3de340a9728b209f373a1",
+  "source_checksums": {
+    "src/a02_baseline.py": "bdd5f11f331ec65ac5102f3a31c5eca4bc9cf5388c2baa222ab249d49dc0f886",
+    "src/data_adapter.py": "f5861a0d0e6dcec11dca436407a51ee7b497a78b0c3772817848f7b95fc73cec",
+    "src/ml_heuristic.py": "18325d3969fc33a6d1c4cb8fde1c9d6d50fad00539b5d654a7611818347966e6",
+    "src/ml_integration.py": "7f7a797c7a60e9a26a498e887a74482cdf37f952b18d2807ac82cba948dc1195",
+    "src/runner.py": "2aba8cdc6fcf7131e90c8ec3122bfbb5326a6bd5850ba3495307ccdb887cdfbb",
+    "src/protocol_schedule.py": "5259de19418e7cf4563477a03924ad238a919b1d3e3dbd0bf39d2389f7832159",
+    "src/protocol_runner.py": "39f641051ae14d896c6321399495cd36ac71169c38c9848cc87bf81ace17d095",
+    "scripts/a03_run_protocol_benchmark.py": "b0a5161593544198539d1cf0d7fcfd78929fb8dc436f1e65e0107216b3bc4ea5"
+  },
+  "ml_used": false,
+  "main_results_modified": false,
+  "timing_policy": "RQ2 quality comparison; separate from main timing benchmark",
+  "repeat_policy": "One deterministic search per objective per OD/scenario"
+}

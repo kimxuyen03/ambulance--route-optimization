@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "mode": "main",
+  "decision": "GO",
+  "graph_sha256": "7a160ba119536bc9095976a6ed552ffb5618f334f2ea13b207da593267bda1b0",
+  "model_sha256": "ce8e59b8e19fe5ec309006a05da8778ebc975073a8c896c031244084c60b5db2",
+  "planned_runs": 1350,
+  "total_runs": 1350,
+  "correctness_passed": 1350,
+  "failed_runs": 0,
+  "reachable_runs": 1305,
+  "no_route_runs": 45,
+  "execution_seconds": 925.7950775999925,
+  "source_checksums": {
+    "src/a02_baseline.py": "bdd5f11f331ec65ac5102f3a31c5eca4bc9cf5388c2baa222ab249d49dc0f886",
+    "src/data_adapter.py": "f5861a0d0e6dcec11dca436407a51ee7b497a78b0c3772817848f7b95fc73cec",
+    "src/ml_heuristic.py": "18325d3969fc33a6d1c4cb8fde1c9d6d50fad00539b5d654a7611818347966e6",
+    "src/ml_integration.py": "7f7a797c7a60e9a26a498e887a74482cdf37f952b18d2807ac82cba948dc1195",
+    "src/runner.py": "2aba8cdc6fcf7131e90c8ec3122bfbb5326a6bd5850ba3495307ccdb887cdfbb",
+    "src/protocol_schedule.py": "5259de19418e7cf4563477a03924ad238a919b1d3e3dbd0bf39d2389f7832159",
+    "src/protocol_runner.py": "39f641051ae14d896c6321399495cd36ac71169c38c9848cc87bf81ace17d095",
+    "scripts/a03_run_protocol_benchmark.py": "b0a5161593544198539d1cf0d7fcfd78929fb8dc436f1e65e0107216b3bc4ea5"
+  },
+  "git_head_at_execution": "ccd23734237a325377b392d6faaa83b24751c070",
+  "setup_ms": 2770.432499994058,
+  "total_execution_seconds": 928.6317808000022,
+  "sampled_peak_rss_mib": 307.7578125,
+  "cpu_thread_limit": 6,
+  "configuration_checks": {
+    "WA*-2.0": {
+      "runs": 270,
+      "passed": 270
+    },
+    "A*-ML": {
+      "runs": 270,
+      "passed": 270
+    },
+    "A*": {
+      "runs": 270,
+      "passed": 270
+    },
+    "Dijkstra": {
+      "runs": 270,
+      "passed": 270
+    },
+    "WA*-1.5": {
+      "runs": 270,
+      "passed": 270
+    }
+  },
+  "test_data_loaded": true,
+  "gate_record_sha256": "8180c09f12f0b4cad24f842a23270ccb7d07c46d7e3e185cf08370f89ef3ffc4"
+}

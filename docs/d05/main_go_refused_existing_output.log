@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "C:\Users\admin\Documents\ambulance-a03-reference\scripts\a03_run_protocol_benchmark.py", line 988, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\admin\Documents\ambulance-a03-reference\scripts\a03_run_protocol_benchmark.py", line 780, in main
+    raise FileExistsError(
+        "Output directory must be absent or empty"
+    )
+FileExistsError: Output directory must be absent or empty

@@ -1,0 +1,12 @@
+{
+  "experiment": "RQ2_distance_vs_eta",
+  "status": "PASS",
+  "file_checksums": {
+    "rq2_failures.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rq2_pairs.csv": "5c61b4d4d9790e473e099bea0e735ab5cd5faaffa27abce856519af92e311af7",
+    "rq2_protocol.json": "92fbb8b0faad4a136439c6ba3ac22c3c5e3077ac05c22537f02d6712e0c6b7b0",
+    "rq2_raw.csv": "b3188ccf6c1efd93a5d7d2cbd1a338152589cdefb74035d079c0e9b502a1a284",
+    "rq2_routes.jsonl": "26ffef555a2c15de79e9ee9a4450502ffcc0d5efe0c025214571b8d0034babea",
+    "rq2_summary.json": "0545186f39467235bfebcca313747b3d3105255c9ff4b774133102711a843d08"
+  }
+}

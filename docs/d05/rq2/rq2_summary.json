@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "planned_searches": 180,
+  "total_searches": 180,
+  "total_pairs": 90,
+  "search_status_counts": {
+    "ok": 174,
+    "no_route": 6
+  },
+  "pair_status_counts": {
+    "ok": 87,
+    "no_route": 3
+  },
+  "failure_records": 0,
+  "oracle_matches": 90,
+  "execution_seconds": 9.934946800000034
+}

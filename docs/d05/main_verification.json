@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "verified_at_utc": "2026-12-20T09:39:56.399522+00:00",
+  "scope": "D05 preliminary main results verification",
+  "decision": "GO",
+  "total_runs": 1350,
+  "correctness_passed": 1350,
+  "reachable_runs": 1305,
+  "no_route_runs": 45,
+  "failed_runs": 0,
+  "optimal_counts": {
+    "A*": 261,
+    "Dijkstra": 261,
+    "WA*-1.5": 45,
+    "A*-ML": 57,
+    "WA*-2.0": 36
+  },
+  "prediction_samples": 87,
+  "prediction_metrics_check": "PASS",
+  "verified_output_sha256": {
+    "raw_results.csv": "92dfa1a157ec0b4c40efafc0592621330168d66364404d69dc0537d7923af4dc",
+    "routes.jsonl": "af8dbb39274cc7a43c62655117b06457b1b3550bfff9ff89e42dd953aab1c6e2",
+    "failures.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "execution_schedule.json": "cc381ab1e613d1dcb27c2a0fb46968a8537f9addb315f6bacc0ebb05c8438ec1",
+    "execution_summary.json": "eb84d4bcb39132b9c2b008f835116c62e1a92ecee2d9f4ec2ebaef4a506d3d4b",
+    "execution_environment.json": "569c9b5d99317a2d3b99a65ac82140c2626c8a602338b9b83143335ebfbaee07",
+    "prediction_metrics.json": "3f7fb3275ff52c3351c00e3ec8146f5cda986a8aafc5579a91e9fc18bb5a7176"
+  },
+  "gate_record_sha256": "8180c09f12f0b4cad24f842a23270ccb7d07c46d7e3e185cf08370f89ef3ffc4",
+  "a03_release_commit": "ccd23734237a325377b392d6faaa83b24751c070",
+  "independent_a04_review": "pending"
+}

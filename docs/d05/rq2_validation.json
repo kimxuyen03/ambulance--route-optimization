@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "graph_sha256": "7a160ba119536bc9095976a6ed552ffb5618f334f2ea13b207da593267bda1b0",
+  "rq2_manifest_sha256": "192bc9809fa64ab4ae7288475829c9ca2731ec67760bdb0686e7b7737f32514e",
+  "main_raw_sha256": "92dfa1a157ec0b4c40efafc0592621330168d66364404d69dc0537d7923af4dc",
+  "a03_release_commit": "ccd23734237a325377b392d6faaa83b24751c070",
+  "verified_output_sha256": {
+    "rq2_failures.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rq2_pairs.csv": "5c61b4d4d9790e473e099bea0e735ab5cd5faaffa27abce856519af92e311af7",
+    "rq2_protocol.json": "92fbb8b0faad4a136439c6ba3ac22c3c5e3077ac05c22537f02d6712e0c6b7b0",
+    "rq2_raw.csv": "b3188ccf6c1efd93a5d7d2cbd1a338152589cdefb74035d079c0e9b502a1a284",
+    "rq2_routes.jsonl": "26ffef555a2c15de79e9ee9a4450502ffcc0d5efe0c025214571b8d0034babea",
+    "rq2_summary.json": "0545186f39467235bfebcca313747b3d3105255c9ff4b774133102711a843d08"
+  },
+  "total_searches": 180,
+  "total_pairs": 90,
+  "reachable_routes_checked": 174,
+  "no_route_searches": 6,
+  "reachable_pairs_checked": 87,
+  "no_route_pairs": 3,
+  "main_oracle_comparisons": 270,
+  "failure_records": 0,
+  "main_results_modified": false,
+  "ml_used_in_rq2": false,
+  "independent_a04_review": "pending"
+}

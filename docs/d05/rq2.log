@@ -1,0 +1,107 @@
+=================================================================
+D05 RQ2 - DISTANCE VS ETA
+=================================================================
+Frozen inputs and A03 source: PASS
+Main benchmark integrity: PASS
+RQ2 pairs: 90
+Planned searches: 180
+-----------------------------------------------------------------
+[1/90] H01-near-01 | normal | ok
+[2/90] H01-near-01 | congestion | ok
+[3/90] H01-near-01 | closure | ok
+[4/90] H01-near-02 | normal | ok
+[5/90] H01-near-02 | congestion | ok
+[6/90] H01-near-02 | closure | ok
+[7/90] H01-near-03 | normal | ok
+[8/90] H01-near-03 | congestion | ok
+[9/90] H01-near-03 | closure | ok
+[10/90] H01-mid-01 | normal | ok
+[11/90] H01-mid-01 | congestion | ok
+[12/90] H01-mid-01 | closure | ok
+[13/90] H01-mid-02 | normal | ok
+[14/90] H01-mid-02 | congestion | ok
+[15/90] H01-mid-02 | closure | ok
+[16/90] H01-mid-03 | normal | ok
+[17/90] H01-mid-03 | congestion | ok
+[18/90] H01-mid-03 | closure | ok
+[19/90] H01-far-01 | normal | ok
+[20/90] H01-far-01 | congestion | ok
+[21/90] H01-far-01 | closure | ok
+[22/90] H01-far-02 | normal | ok
+[23/90] H01-far-02 | congestion | ok
+[24/90] H01-far-02 | closure | ok
+[25/90] H01-far-03 | normal | ok
+[26/90] H01-far-03 | congestion | ok
+[27/90] H01-far-03 | closure | ok
+[28/90] H01-far-04 | normal | ok
+[29/90] H01-far-04 | congestion | ok
+[30/90] H01-far-04 | closure | ok
+[31/90] H02-near-01 | normal | ok
+[32/90] H02-near-01 | congestion | ok
+[33/90] H02-near-01 | closure | ok
+[34/90] H02-near-02 | normal | ok
+[35/90] H02-near-02 | congestion | ok
+[36/90] H02-near-02 | closure | ok
+[37/90] H02-near-03 | normal | ok
+[38/90] H02-near-03 | congestion | ok
+[39/90] H02-near-03 | closure | ok
+[40/90] H02-mid-01 | normal | ok
+[41/90] H02-mid-01 | congestion | ok
+[42/90] H02-mid-01 | closure | ok
+[43/90] H02-mid-02 | normal | ok
+[44/90] H02-mid-02 | congestion | ok
+[45/90] H02-mid-02 | closure | ok
+[46/90] H02-mid-03 | normal | ok
+[47/90] H02-mid-03 | congestion | ok
+[48/90] H02-mid-03 | closure | ok
+[49/90] H02-far-01 | normal | ok
+[50/90] H02-far-01 | congestion | ok
+[51/90] H02-far-01 | closure | ok
+[52/90] H02-far-02 | normal | ok
+[53/90] H02-far-02 | congestion | ok
+[54/90] H02-far-02 | closure | ok
+[55/90] H02-far-03 | normal | ok
+[56/90] H02-far-03 | congestion | ok
+[57/90] H02-far-03 | closure | ok
+[58/90] H02-far-04 | normal | ok
+[59/90] H02-far-04 | congestion | ok
+[60/90] H02-far-04 | closure | ok
+[61/90] H03-near-01 | normal | ok
+[62/90] H03-near-01 | congestion | ok
+[63/90] H03-near-01 | closure | ok
+[64/90] H03-near-02 | normal | ok
+[65/90] H03-near-02 | congestion | ok
+[66/90] H03-near-02 | closure | no_route
+[67/90] H03-near-03 | normal | ok
+[68/90] H03-near-03 | congestion | ok
+[69/90] H03-near-03 | closure | no_route
+[70/90] H03-mid-01 | normal | ok
+[71/90] H03-mid-01 | congestion | ok
+[72/90] H03-mid-01 | closure | ok
+[73/90] H03-mid-02 | normal | ok
+[74/90] H03-mid-02 | congestion | ok
+[75/90] H03-mid-02 | closure | ok
+[76/90] H03-mid-03 | normal | ok
+[77/90] H03-mid-03 | congestion | ok
+[78/90] H03-mid-03 | closure | ok
+[79/90] H03-far-01 | normal | ok
+[80/90] H03-far-01 | congestion | ok
+[81/90] H03-far-01 | closure | no_route
+[82/90] H03-far-02 | normal | ok
+[83/90] H03-far-02 | congestion | ok
+[84/90] H03-far-02 | closure | ok
+[85/90] H03-far-03 | normal | ok
+[86/90] H03-far-03 | congestion | ok
+[87/90] H03-far-03 | closure | ok
+[88/90] H03-far-04 | normal | ok
+[89/90] H03-far-04 | congestion | ok
+[90/90] H03-far-04 | closure | ok
+=================================================================
+Total searches: 180
+Total OD/scenario pairs: 90
+Reachable pairs: 87
+No-route pairs: 3
+Failure records: 0
+Oracle matches: 90
+Output directory: C:\Users\admin\Documents\ambulance-d05\rq2
+RQ2 EXPERIMENT COMPLETED

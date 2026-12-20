@@ -1,0 +1,203 @@
+{
+  "delivery_id": "ambulance-d05-v1",
+  "task": "D05",
+  "protocol_version": "L03 v1.0",
+  "status": "completed",
+  "verification_status": "PASS",
+  "independent_a04_review": "pending",
+  "d06_final_aggregation": "pending",
+  "created_at_utc": "2026-12-20T09:55:25.149834+00:00",
+  "gate_decision": "GO",
+  "graph_sha256": "7a160ba119536bc9095976a6ed552ffb5618f334f2ea13b207da593267bda1b0",
+  "model_sha256": "ce8e59b8e19fe5ec309006a05da8778ebc975073a8c896c031244084c60b5db2",
+  "a03_release_commit": "ccd23734237a325377b392d6faaa83b24751c070",
+  "test_freeze_manifest_sha256": "761a6fcdaee2bfb3300a92736b870f97a0dbf14a6ef9a57e331deecccf895025",
+  "gate_record_sha256": "8180c09f12f0b4cad24f842a23270ccb7d07c46d7e3e185cf08370f89ef3ffc4",
+  "main_benchmark": {
+    "total_runs": 1350,
+    "correctness_passed": 1350,
+    "reachable_runs": 1305,
+    "no_route_runs": 45,
+    "failed_runs": 0,
+    "total_execution_seconds": 928.6317808000022,
+    "sampled_peak_rss_mib": 307.7578125
+  },
+  "rq2": {
+    "separate_experiment": true,
+    "total_searches": 180,
+    "total_pairs": 90,
+    "reachable_pairs": 87,
+    "no_route_pairs": 3,
+    "failure_records": 0,
+    "main_oracle_comparisons": 270,
+    "ml_used": false
+  },
+  "log_policy": {
+    "successful_main_execution": "Verified main_go output artifacts",
+    "refused_invocation_log": "main_go_refused_existing_output.log",
+    "refused_invocation_is_experiment_failure": false
+  },
+  "reproduction_requires_upstream_artifacts": true,
+  "excluded_artifacts": [
+    "Python virtual environment",
+    "Temporary files and caches",
+    "Full A03 repository",
+    "D01/D02 graph payload",
+    "D03 training and validation data",
+    "D04 model weights",
+    "README backups"
+  ],
+  "payload_file_count": 30,
+  "files": [
+    {
+      "file": "README.md",
+      "size_bytes": 15176,
+      "sha256": "0c1246b379b53014a8473eff22ec1f5ce94c651a53c263ee2cdc3980308caefe"
+    },
+    {
+      "file": "gate_record.approved.json",
+      "size_bytes": 1385,
+      "sha256": "8180c09f12f0b4cad24f842a23270ccb7d07c46d7e3e185cf08370f89ef3ffc4"
+    },
+    {
+      "file": "gate_record.pending.json",
+      "size_bytes": 1250,
+      "sha256": "2547d0ac48f9c3406406d9d3885d94a74b936e7625d69a88846cb2c96ee66a0c"
+    },
+    {
+      "file": "main_go/execution_environment.json",
+      "size_bytes": 408,
+      "sha256": "569c9b5d99317a2d3b99a65ac82140c2626c8a602338b9b83143335ebfbaee07"
+    },
+    {
+      "file": "main_go/execution_manifest.json",
+      "size_bytes": 1558,
+      "sha256": "06796de35d2a274a61213d91b8a522d1c3ccc604891987f560cceee7b841921f"
+    },
+    {
+      "file": "main_go/execution_schedule.json",
+      "size_bytes": 254813,
+      "sha256": "cc381ab1e613d1dcb27c2a0fb46968a8537f9addb315f6bacc0ebb05c8438ec1"
+    },
+    {
+      "file": "main_go/execution_summary.json",
+      "size_bytes": 1960,
+      "sha256": "eb84d4bcb39132b9c2b008f835116c62e1a92ecee2d9f4ec2ebaef4a506d3d4b"
+    },
+    {
+      "file": "main_go/failures.jsonl",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "main_go/prediction_metrics.json",
+      "size_bytes": 517,
+      "sha256": "3f7fb3275ff52c3351c00e3ec8146f5cda986a8aafc5579a91e9fc18bb5a7176"
+    },
+    {
+      "file": "main_go/raw_results.csv",
+      "size_bytes": 751925,
+      "sha256": "92dfa1a157ec0b4c40efafc0592621330168d66364404d69dc0537d7923af4dc"
+    },
+    {
+      "file": "main_go/routes.jsonl",
+      "size_bytes": 15365085,
+      "sha256": "af8dbb39274cc7a43c62655117b06457b1b3550bfff9ff89e42dd953aab1c6e2"
+    },
+    {
+      "file": "main_go_refused_existing_output.log",
+      "size_bytes": 442,
+      "sha256": "913701efe4560d906e2a76230aec51e701c91a1f3b0105b9e413f32a3b85818f"
+    },
+    {
+      "file": "main_verification.json",
+      "size_bytes": 1390,
+      "sha256": "1491a12b5343b4a7e5a7a2410a2e91a47f089afa166d8767d8ffd3ff5bcb2dca"
+    },
+    {
+      "file": "metadata.approved.json",
+      "size_bytes": 2867,
+      "sha256": "3f18f8253936d33b35b1a37817eea8ebb9270b9e9f4503e8f814a7d546fd4c8f"
+    },
+    {
+      "file": "package_d05.py",
+      "size_bytes": 14271,
+      "sha256": "69ca955b73afbcce09d7fb948df82829e3c0dd50c8886730af5bf19612509d44"
+    },
+    {
+      "file": "rq2.log",
+      "size_bytes": 3865,
+      "sha256": "20cd52ac57d09d5307df63837a49241ddb76b617467e9faa40ab505719f2f0b2"
+    },
+    {
+      "file": "rq2/rq2_failures.jsonl",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "rq2/rq2_manifest.json",
+      "size_bytes": 647,
+      "sha256": "192bc9809fa64ab4ae7288475829c9ca2731ec67760bdb0686e7b7737f32514e"
+    },
+    {
+      "file": "rq2/rq2_pairs.csv",
+      "size_bytes": 14614,
+      "sha256": "5c61b4d4d9790e473e099bea0e735ab5cd5faaffa27abce856519af92e311af7"
+    },
+    {
+      "file": "rq2/rq2_protocol.json",
+      "size_bytes": 1885,
+      "sha256": "92fbb8b0faad4a136439c6ba3ac22c3c5e3077ac05c22537f02d6712e0c6b7b0"
+    },
+    {
+      "file": "rq2/rq2_raw.csv",
+      "size_bytes": 56733,
+      "sha256": "b3188ccf6c1efd93a5d7d2cbd1a338152589cdefb74035d079c0e9b502a1a284"
+    },
+    {
+      "file": "rq2/rq2_routes.jsonl",
+      "size_bytes": 3089868,
+      "sha256": "26ffef555a2c15de79e9ee9a4450502ffcc0d5efe0c025214571b8d0034babea"
+    },
+    {
+      "file": "rq2/rq2_summary.json",
+      "size_bytes": 332,
+      "sha256": "0545186f39467235bfebcca313747b3d3105255c9ff4b774133102711a843d08"
+    },
+    {
+      "file": "rq2_comparison_summary.csv",
+      "size_bytes": 1435,
+      "sha256": "5fdf5d7035468542120f25e516b7a09f3058e9898dbf82f4f2823f1bf7e9c439"
+    },
+    {
+      "file": "rq2_comparison_summary.json",
+      "size_bytes": 4907,
+      "sha256": "a30896ce35132a68c2258b9cd9b635941a8ab738f27f1ffe37e82c7b7d68c9ed"
+    },
+    {
+      "file": "rq2_validation.json",
+      "size_bytes": 1287,
+      "sha256": "2b8d6287c9eb662643fdcb037ac682da64aefa74f47cee338bbd51cd76f01134"
+    },
+    {
+      "file": "run_rq2.py",
+      "size_bytes": 13771,
+      "sha256": "05f3e1f1a410824d6599f4fca9afa83fcb53d9cb95d3de340a9728b209f373a1"
+    },
+    {
+      "file": "summarize_rq2.py",
+      "size_bytes": 8715,
+      "sha256": "3085c326e93decb684222dab075016b9177d6889251771ddd6a632d6e177ce53"
+    },
+    {
+      "file": "verify_main_final.py",
+      "size_bytes": 6627,
+      "sha256": "9fa425355718a04b50ed2d1eadd0738b61438298f46d7620a15b95ec414ae7aa"
+    },
+    {
+      "file": "verify_rq2.py",
+      "size_bytes": 14016,
+      "sha256": "3ed3562d3d2d6245769ee491e76c68b5c76a474a4b2acd80d7b4b86c5472e71f"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "output_checksums": {
+    "execution_environment.json": "569c9b5d99317a2d3b99a65ac82140c2626c8a602338b9b83143335ebfbaee07",
+    "execution_schedule.json": "cc381ab1e613d1dcb27c2a0fb46968a8537f9addb315f6bacc0ebb05c8438ec1",
+    "execution_summary.json": "eb84d4bcb39132b9c2b008f835116c62e1a92ecee2d9f4ec2ebaef4a506d3d4b",
+    "failures.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "prediction_metrics.json": "3f7fb3275ff52c3351c00e3ec8146f5cda986a8aafc5579a91e9fc18bb5a7176",
+    "raw_results.csv": "92dfa1a157ec0b4c40efafc0592621330168d66364404d69dc0537d7923af4dc",
+    "routes.jsonl": "af8dbb39274cc7a43c62655117b06457b1b3550bfff9ff89e42dd953aab1c6e2"
+  },
+  "source_checksums": {
+    "src/a02_baseline.py": "bdd5f11f331ec65ac5102f3a31c5eca4bc9cf5388c2baa222ab249d49dc0f886",
+    "src/data_adapter.py": "f5861a0d0e6dcec11dca436407a51ee7b497a78b0c3772817848f7b95fc73cec",
+    "src/ml_heuristic.py": "18325d3969fc33a6d1c4cb8fde1c9d6d50fad00539b5d654a7611818347966e6",
+    "src/ml_integration.py": "7f7a797c7a60e9a26a498e887a74482cdf37f952b18d2807ac82cba948dc1195",
+    "src/runner.py": "2aba8cdc6fcf7131e90c8ec3122bfbb5326a6bd5850ba3495307ccdb887cdfbb",
+    "src/protocol_schedule.py": "5259de19418e7cf4563477a03924ad238a919b1d3e3dbd0bf39d2389f7832159",
+    "src/protocol_runner.py": "39f641051ae14d896c6321399495cd36ac71169c38c9848cc87bf81ace17d095",
+    "scripts/a03_run_protocol_benchmark.py": "b0a5161593544198539d1cf0d7fcfd78929fb8dc436f1e65e0107216b3bc4ea5"
+  },
+  "test_data_loaded": true
+}

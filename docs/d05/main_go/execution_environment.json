@@ -1,0 +1,13 @@
+{
+  "python": "3.13.14",
+  "operating_system": "Windows-11-10.0.26300-SP0",
+  "processor": "AMD64 Family 25 Model 116 Stepping 1, AuthenticAMD",
+  "numpy": "2.5.5",
+  "scikit_learn": "1.10.0",
+  "physical_cpu_cores": 6,
+  "logical_cpu_threads": 12,
+  "cpu_thread_limit": 6,
+  "system_ram_gib": 31.287960052490234,
+  "sampled_peak_rss_mib": 307.7578125,
+  "ram_sampling_interval_seconds": 0.05
+}
