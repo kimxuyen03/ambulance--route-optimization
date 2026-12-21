@@ -1,0 +1,444 @@
+{
+  "report_id": "ambulance-a04-independent-validation-v1",
+  "task": "A04",
+  "status": "PASS",
+  "generated_at_utc": "2026-12-20T14:18:55.313465+00:00",
+  "provenance": {
+    "a03_release_commit": "ccd23734237a325377b392d6faaa83b24751c070",
+    "graph_sha256": "7a160ba119536bc9095976a6ed552ffb5618f334f2ea13b207da593267bda1b0",
+    "model_sha256": "ce8e59b8e19fe5ec309006a05da8778ebc975073a8c896c031244084c60b5db2",
+    "d03_test_freeze_manifest_sha256": "761a6fcdaee2bfb3300a92736b870f97a0dbf14a6ef9a57e331deecccf895025",
+    "gate_record_sha256": "8180c09f12f0b4cad24f842a23270ccb7d07c46d7e3e185cf08370f89ef3ffc4",
+    "raw_results_sha256": "92dfa1a157ec0b4c40efafc0592621330168d66364404d69dc0537d7923af4dc",
+    "routes_sha256": "af8dbb39274cc7a43c62655117b06457b1b3550bfff9ff89e42dd953aab1c6e2",
+    "schedule_sha256": "cc381ab1e613d1dcb27c2a0fb46968a8537f9addb315f6bacc0ebb05c8438ec1",
+    "execution_manifest_sha256": "06796de35d2a274a61213d91b8a522d1c3ccc604891987f560cceee7b841921f"
+  },
+  "coverage": {
+    "raw_rows": 1350,
+    "route_records": 1350,
+    "schedule_rows": 1350,
+    "od_scenario_pairs": 90,
+    "reachable_records": 1305,
+    "no_route_records": 45,
+    "failed_records": 0,
+    "distinct_od_scenario_repeat_blocks": 270
+  },
+  "checks": {
+    "d05_output_checksums_verified": 7,
+    "route_records_passed": 1350,
+    "independent_dijkstra_pairs_checked": 90,
+    "directed_edge_direction_and_closure": "PASS"
+  },
+  "by_algorithm": {
+    "Dijkstra": {
+      "rows": 270,
+      "reachable": 261,
+      "no_route": 9,
+      "error": 0,
+      "route_checks_passed": 261,
+      "optimal_matches": 261,
+      "gap_pct": {
+        "count": 261,
+        "mean": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "query_prepare_ms": {
+        "count": 270,
+        "mean": 13.290800369146314,
+        "median": 12.418199999956414,
+        "p95": 19.29619998554699,
+        "min": 9.87780001014471,
+        "max": 40.935999975772575
+      },
+      "search_wall_ms": {
+        "count": 270,
+        "mean": 56.571808889943725,
+        "median": 48.05080000369344,
+        "p95": 133.7927000131458,
+        "min": 0.043100008042529225,
+        "max": 232.84020001301542
+      },
+      "query_ms": {
+        "count": 270,
+        "mean": 69.87244740680411,
+        "median": 59.31265001709107,
+        "p95": 145.61379997758195,
+        "min": 10.234199988190085,
+        "max": 267.70999998552725
+      },
+      "runtime_ms": {
+        "count": 270,
+        "mean": 54.83625999908394,
+        "median": 46.2000999978045,
+        "p95": 129.42139999358915,
+        "min": 0.03129997639916837,
+        "max": 230.95970001304522
+      },
+      "expansions": {
+        "count": 270,
+        "mean": 16782.32222222222,
+        "median": 14904.5,
+        "p95": 27534.0,
+        "min": 7.0,
+        "max": 27547.0
+      },
+      "reopen_count": {
+        "count": 270,
+        "mean": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "stale_pops": {
+        "count": 270,
+        "mean": 454.0,
+        "median": 397.0,
+        "p95": 776.0,
+        "min": 0.0,
+        "max": 781.0
+      }
+    },
+    "A*": {
+      "rows": 270,
+      "reachable": 261,
+      "no_route": 9,
+      "error": 0,
+      "route_checks_passed": 261,
+      "optimal_matches": 261,
+      "gap_pct": {
+        "count": 261,
+        "mean": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "query_prepare_ms": {
+        "count": 270,
+        "mean": 13.334297034911017,
+        "median": 12.671049989876337,
+        "p95": 20.23999998345971,
+        "min": 8.503199991537258,
+        "max": 42.07619998487644
+      },
+      "search_wall_ms": {
+        "count": 270,
+        "mean": 142.66878296362444,
+        "median": 126.98504999571014,
+        "p95": 230.95359999570064,
+        "min": 92.886800004635,
+        "max": 350.76430000481196
+      },
+      "query_ms": {
+        "count": 270,
+        "mean": 156.00780555461017,
+        "median": 140.69284999277443,
+        "p95": 249.65439998777583,
+        "min": 102.19669999787584,
+        "max": 392.84859999315813
+      },
+      "runtime_ms": {
+        "count": 270,
+        "mean": 142.3413255560229,
+        "median": 126.81090000842232,
+        "p95": 230.37780000595376,
+        "min": 92.87230001064017,
+        "max": 348.95200000028126
+      },
+      "expansions": {
+        "count": 270,
+        "mean": 4396.522222222222,
+        "median": 3862.5,
+        "p95": 9657.0,
+        "min": 7.0,
+        "max": 11451.0
+      },
+      "reopen_count": {
+        "count": 270,
+        "mean": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "stale_pops": {
+        "count": 270,
+        "mean": 158.32222222222222,
+        "median": 146.5,
+        "p95": 370.0,
+        "min": 0.0,
+        "max": 401.0
+      }
+    },
+    "WA*-1.5": {
+      "rows": 270,
+      "reachable": 261,
+      "no_route": 9,
+      "error": 0,
+      "route_checks_passed": 261,
+      "optimal_matches": 45,
+      "gap_pct": {
+        "count": 261,
+        "mean": 2.0323198011419623,
+        "median": 1.168292803298282,
+        "p95": 9.536059497162986,
+        "min": 0.0,
+        "max": 15.485097672760883
+      },
+      "query_prepare_ms": {
+        "count": 270,
+        "mean": 13.335913703539754,
+        "median": 12.442349994671531,
+        "p95": 18.914700020104647,
+        "min": 8.442699996521696,
+        "max": 40.58569998596795
+      },
+      "search_wall_ms": {
+        "count": 270,
+        "mean": 126.70343888932149,
+        "median": 116.8828000081703,
+        "p95": 198.37250001728535,
+        "min": 92.71890000673011,
+        "max": 255.38680001045577
+      },
+      "query_ms": {
+        "count": 270,
+        "mean": 140.04250148104296,
+        "median": 129.48380000307225,
+        "p95": 215.63550000428222,
+        "min": 102.1552000020165,
+        "max": 295.9790999884717
+      },
+      "runtime_ms": {
+        "count": 270,
+        "mean": 126.63432036933955,
+        "median": 116.80585000431165,
+        "p95": 198.27960000839084,
+        "min": 92.70479998667724,
+        "max": 255.298700009007
+      },
+      "expansions": {
+        "count": 270,
+        "mean": 1387.4555555555555,
+        "median": 778.0,
+        "p95": 4743.0,
+        "min": 8.0,
+        "max": 7761.0
+      },
+      "reopen_count": {
+        "count": 270,
+        "mean": 554.6111111111111,
+        "median": 162.5,
+        "p95": 3877.0,
+        "min": 0.0,
+        "max": 5784.0
+      },
+      "stale_pops": {
+        "count": 270,
+        "mean": 64.2,
+        "median": 34.0,
+        "p95": 192.0,
+        "min": 0.0,
+        "max": 540.0
+      }
+    },
+    "WA*-2.0": {
+      "rows": 270,
+      "reachable": 261,
+      "no_route": 9,
+      "error": 0,
+      "route_checks_passed": 261,
+      "optimal_matches": 36,
+      "gap_pct": {
+        "count": 261,
+        "mean": 6.549531647290214,
+        "median": 4.969093003673333,
+        "p95": 20.8855066674418,
+        "min": 0.0,
+        "max": 26.260260644278652
+      },
+      "query_prepare_ms": {
+        "count": 270,
+        "mean": 13.243699260594978,
+        "median": 12.344250004389323,
+        "p95": 19.369899993762374,
+        "min": 9.752999991178513,
+        "max": 34.57750001689419
+      },
+      "search_wall_ms": {
+        "count": 270,
+        "mean": 123.8776614815126,
+        "median": 113.53294999571517,
+        "p95": 186.62999998196028,
+        "min": 92.51809999113902,
+        "max": 252.92899998021312
+      },
+      "query_ms": {
+        "count": 270,
+        "mean": 137.12598259379672,
+        "median": 126.20980001520365,
+        "p95": 201.42999998643063,
+        "min": 102.93360002106056,
+        "max": 273.5971999936737
+      },
+      "runtime_ms": {
+        "count": 270,
+        "mean": 123.82823148142995,
+        "median": 113.39240000233985,
+        "p95": 186.46759999683127,
+        "min": 92.5000999995973,
+        "max": 252.82749999314547
+      },
+      "expansions": {
+        "count": 270,
+        "mean": 740.5,
+        "median": 421.0,
+        "p95": 3200.0,
+        "min": 8.0,
+        "max": 3360.0
+      },
+      "reopen_count": {
+        "count": 270,
+        "mean": 177.87777777777777,
+        "median": 6.5,
+        "p95": 1122.0,
+        "min": 0.0,
+        "max": 1617.0
+      },
+      "stale_pops": {
+        "count": 270,
+        "mean": 29.4,
+        "median": 4.5,
+        "p95": 198.0,
+        "min": 0.0,
+        "max": 205.0
+      }
+    },
+    "A*-ML": {
+      "rows": 270,
+      "reachable": 261,
+      "no_route": 9,
+      "error": 0,
+      "route_checks_passed": 261,
+      "optimal_matches": 57,
+      "gap_pct": {
+        "count": 261,
+        "mean": 4.963405920965991,
+        "median": 2.7977945463708536,
+        "p95": 15.983217750063053,
+        "min": 0.0,
+        "max": 18.61392008034278
+      },
+      "query_prepare_ms": {
+        "count": 270,
+        "mean": 15.305548147363071,
+        "median": 13.293800002429634,
+        "p95": 23.041199980070814,
+        "min": 10.589799989247695,
+        "max": 42.506300000241026
+      },
+      "search_wall_ms": {
+        "count": 270,
+        "mean": 2908.409088888934,
+        "median": 2211.3816999917617,
+        "p95": 7625.715700007277,
+        "min": 101.25009997864254,
+        "max": 11463.543899997603
+      },
+      "query_ms": {
+        "count": 270,
+        "mean": 2923.7172288877277,
+        "median": 2227.696100002504,
+        "p95": 7643.356899992796,
+        "min": 120.65879997680895,
+        "max": 11480.420299980324
+      },
+      "runtime_ms": {
+        "count": 270,
+        "mean": 2908.0266896297903,
+        "median": 2211.0628500086023,
+        "p95": 7624.958400003379,
+        "min": 101.23250001925044,
+        "max": 11462.333600007696
+      },
+      "expansions": {
+        "count": 270,
+        "mean": 2887.988888888889,
+        "median": 1963.0,
+        "p95": 7519.0,
+        "min": 7.0,
+        "max": 11753.0
+      },
+      "reopen_count": {
+        "count": 270,
+        "mean": 760.4666666666667,
+        "median": 335.5,
+        "p95": 2540.0,
+        "min": 0.0,
+        "max": 7793.0
+      },
+      "stale_pops": {
+        "count": 270,
+        "mean": 124.54444444444445,
+        "median": 68.5,
+        "p95": 391.0,
+        "min": 0.0,
+        "max": 602.0
+      }
+    }
+  },
+  "ml_diagnostics": {
+    "heuristic_requests": 859392,
+    "model_predictions": 609471,
+    "predictor_requests": 609471,
+    "cache_hits": 249921,
+    "cache_entries_sum_per_query": 609471,
+    "cache_hit_ratio_pct": 29.081141,
+    "nonfinite_fallbacks": 0,
+    "negative_clamps": 0,
+    "goal_shortcuts": 0,
+    "feature_extraction_calls": 609471,
+    "inference_time_ms": 726112.4199,
+    "feature_extraction_ms": 12092.2102,
+    "event_prepare_ms": 734.2481
+  },
+  "resource_reference": {
+    "python": "3.13.14",
+    "cpu_thread_limit": 6,
+    "sampled_peak_rss_mib": 307.7578125,
+    "d05_total_execution_seconds": 928.6317808000022,
+    "cache_comparison": "No matched cache-disabled control; no causal cache speedup or cache-only memory claim."
+  },
+  "prediction_metrics_reference": {
+    "status": "completed",
+    "reachable_origin_scenarios": 87,
+    "repeat_policy": "first repeat per reachable OD/scenario",
+    "overestimation_tolerance_s": 1e-06,
+    "ml": {
+      "mae_s": 46.27500553003132,
+      "rmse_s": 60.464374194392455,
+      "overestimation_rate_pct": 80.45977011494253,
+      "max_overestimation_s": 127.66831381363619
+    },
+    "geographic": {
+      "mae_s": 109.65650996303997,
+      "rmse_s": 132.9232821809896,
+      "overestimation_rate_pct": 0.0,
+      "max_overestimation_s": 0.0
+    }
+  },
+  "research_integrity": {
+    "gate_decision": "GO",
+    "historical_holdout_exposure_disclosed": true,
+    "test_set_is_pristine_unseen": false,
+    "traffic_is_simulated": true,
+    "ml_admissibility_guaranteed": false,
+    "ml_optimality_guaranteed": false
+  },
+  "issues": []
+}

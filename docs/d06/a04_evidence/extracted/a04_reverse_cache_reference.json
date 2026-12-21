@@ -1,0 +1,394 @@
+{
+  "report_id": "ambulance-a04-reverse-cache-reference-v1",
+  "task": "A04",
+  "status": "PASS",
+  "generated_at_utc": "2026-12-20T14:19:13.570217+00:00",
+  "provenance": {
+    "a03_release_commit": "ccd23734237a325377b392d6faaa83b24751c070",
+    "graph_sha256": "7a160ba119536bc9095976a6ed552ffb5618f334f2ea13b207da593267bda1b0",
+    "d05_raw_results_sha256": "92dfa1a157ec0b4c40efafc0592621330168d66364404d69dc0537d7923af4dc",
+    "d05_schedule_sha256": "cc381ab1e613d1dcb27c2a0fb46968a8537f9addb315f6bacc0ebb05c8438ec1"
+  },
+  "workload": {
+    "dijkstra_queries": 270,
+    "distinct_od_scenario_pairs": 90,
+    "distinct_goal_event_cache_keys": 63,
+    "cache_reuse_queries": 207,
+    "mean_queries_per_cache_key": 4.285714285714286,
+    "queries_validated": 270,
+    "no_route_queries": 9
+  },
+  "timing_ms": {
+    "static_reverse_index_build": 179.442646,
+    "event_tree_build_total": 13467.388209,
+    "event_tree_build_per_key": {
+      "count": 63,
+      "mean": 213.76806680952382,
+      "median": 213.211892,
+      "p95": 220.710686,
+      "min": 206.167607,
+      "max": 227.683207
+    },
+    "warm_lookup_and_route_reconstruction": {
+      "count": 270,
+      "mean": 0.4367663407407407,
+      "median": 0.4187505,
+      "p95": 0.7534,
+      "min": 0.003486,
+      "max": 0.917787
+    },
+    "cold_amortized_per_query": {
+      "count": 270,
+      "mean": 50.98058432222223,
+      "median": 71.48682572592594,
+      "p95": 74.05356872592593,
+      "min": 8.038290059259259,
+      "max": 77.32080972592593
+    },
+    "cold_total_workload": 13764.757767000001,
+    "cold_total_average_per_query": 50.98058432222223,
+    "dijkstra_search_reference": {
+      "count": 270,
+      "mean": 56.571808889943725,
+      "median": 48.05080000369344,
+      "p95": 133.7927000131458,
+      "min": 0.043100008042529225,
+      "max": 232.84020001301542
+    },
+    "warm_queries_faster_than_dijkstra_count": 270,
+    "cold_amortized_queries_faster_than_dijkstra_count": 131
+  },
+  "memory": {
+    "static_reverse_index_retained_python_bytes": 8486624,
+    "largest_event_tree_incremental_peak_python_bytes": 5016512,
+    "tracemalloc_peak_bytes": 13503136,
+    "largest_cached_tree_nodes": 36867,
+    "largest_cached_tree_next_edges": 36866,
+    "measurement_note": "Python allocations of reverse index/event tree only; preloaded graph/D03 objects and native allocations are excluded."
+  },
+  "cache_groups": [
+    {
+      "goal": "node_7707090492",
+      "event_key_sha256": "f9d526a7a806697d48cdfff8ad33a8a2eb8022f1cb0577bcba86b577822d56be",
+      "queries_reused": 30
+    },
+    {
+      "goal": "node_7707090492",
+      "event_key_sha256": "e5c0692c29c49c931cb77f1c1cab41f482a9d8dfe9aa6afc8e69f72457129701",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_7707090492",
+      "event_key_sha256": "6445c402727863fbfd1c0e907ef77b376127012c0bab2260a2bfa1e64eddf1a8",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_7707090492",
+      "event_key_sha256": "9cc4df6165f5deb988adcde22e51a2af084790a44d283ce58dccfd64ceae5ffc",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_7707090492",
+      "event_key_sha256": "b3183a1aaf49213ce63d01aee6ef125a8a141a4992cb7e46249abcfb19e1eb51",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_7707090492",
+      "event_key_sha256": "2a75a3325581d30a98e61f0dd83a83cc5bc47c6fe32ebf401514777252340cd7",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_7707090492",
+      "event_key_sha256": "610be711fcee6b8acabe2522de18afb8884ace7d3e55a9c6a79fe1875c160817",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_7707090492",
+      "event_key_sha256": "42b20a208506edbd07f9caddebca865293a837c55491127421d4caefec22228f",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_7707090492",
+      "event_key_sha256": "d05f0b5a3fe30df11627c56b60903eba1e8e43710a29c91fd0e08d5e4ac541e5",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_7707090492",
+      "event_key_sha256": "2458aaabc935f51c1aa2dd68bd9c0ea23fc75150e593108cb8bdba648643cc33",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_7707090492",
+      "event_key_sha256": "f8e918646a0eb27a8d0c8dd0fc23b6864d111643b156c15eb245c3c1202152f9",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_7707090492",
+      "event_key_sha256": "56db0289a7add4b7ae04b2fc911470b668ef2f8d2a7b2278f8c71b912cf0728e",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_7707090492",
+      "event_key_sha256": "7ac35e6426dcbea143e629de3970cbde6679ce12dafec8ed27d8b445484d105f",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_7707090492",
+      "event_key_sha256": "6b2f61fb098362eab757681e62ce8a3313149bac739d5e07ab37c9a61264d02a",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_7707090492",
+      "event_key_sha256": "cf07b8b9bcbaffb21cae08cb73be1efd9206a207e3a986b6e63b601c7e170557",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_7707090492",
+      "event_key_sha256": "5d21f1a06ef2c580ef4dff8ca359490b6483b3a90434f93b59a33e7f6b8e28c5",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_7707090492",
+      "event_key_sha256": "dc92510681b4261ebd5746d0e22c4c846cefb55e88cfbb9061c6ce0c217c252f",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_7707090492",
+      "event_key_sha256": "dffade113b494e9adb6342cdf46ff40f7669cf7a9f30719230eaa5daa968843c",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_7707090492",
+      "event_key_sha256": "be63005b6e4c513760dcb49324783f18ab34f5657f400453c773f0e25d03aed9",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_7707090492",
+      "event_key_sha256": "7b272946dcf826cb9ef7ffa4ca8c926b7b046df0f0147c43241e9d674958ee7f",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_7707090492",
+      "event_key_sha256": "9312d017a3b3ae09a01f56e1eed92c0fdbb3a113cc41f96b32e38786b74e4eed",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_8909952787",
+      "event_key_sha256": "f9d526a7a806697d48cdfff8ad33a8a2eb8022f1cb0577bcba86b577822d56be",
+      "queries_reused": 30
+    },
+    {
+      "goal": "node_8909952787",
+      "event_key_sha256": "8de385980a9624bbcba434e9f331fec9a7c40592b57b5008024931fb1a3eea8b",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_8909952787",
+      "event_key_sha256": "a5f5f58d2cfb696f3ffae22aa58d7b8f2ce5b2a5fa58cedfae9cc17c61a90223",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_8909952787",
+      "event_key_sha256": "5ea31ca1b4d1e6341244d67cc659cba78f8e76ee705fe6e729ab1b16bd8a35d9",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_8909952787",
+      "event_key_sha256": "dca514dd0b369874ac9a658c181e14707635b01916e3cc03f58cc46291c64af3",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_8909952787",
+      "event_key_sha256": "31f1a56f790dcada0c633e182e50774e9dd3a41621c8f8da642fe0134ffd9878",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_8909952787",
+      "event_key_sha256": "da025d2a116044f75d5e38b1f27b02b5d80607c64329d4bf026ef2a9b6eac54e",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_8909952787",
+      "event_key_sha256": "de754777098eb7af7ba572536a20175e18e5499a09a8a17372be9b7a974b1c81",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_8909952787",
+      "event_key_sha256": "b394d1b7768144d00e6948df681dc499cca69d8282b5a3de177994b061177719",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_8909952787",
+      "event_key_sha256": "2835f63c92f75870e885a978cb0d6fea821f06e9e668ebb5268bc3e1457b3976",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_8909952787",
+      "event_key_sha256": "731e0cd8e22799e978c7d63147ed23d0af6ffe5dcfeef15187f37b10e78e5463",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_8909952787",
+      "event_key_sha256": "e8d9f35737de21a5793586e29fd87f87aa838a9a3264f0014b1fe461666209ed",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_8909952787",
+      "event_key_sha256": "2dfa8701217f3bfc8f395ecdfa728366b289fa51640f3a69874d4629a33851e7",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_8909952787",
+      "event_key_sha256": "afc6114ce8a36027b39d93b5d01dd5cb6eb7b064e5d6a0ec04ce36a14673f0fb",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_8909952787",
+      "event_key_sha256": "341e0bb17e6480a6db4f32d9accb44b01c0738bd2dbac4ec3da764e9b35a44b9",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_8909952787",
+      "event_key_sha256": "862dcd12d87ad9e7dd7739f4aa3bba0debb02179bf722423816c9bc9199e1539",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_8909952787",
+      "event_key_sha256": "eb13e1220f3b0a349c92b54dcb39159ebf2a7cb09851c90364a165f031b24847",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_8909952787",
+      "event_key_sha256": "21feed23c0d27b6ee2b44882f020efabba2e120aabe020d945ca04e9ccbafb75",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_8909952787",
+      "event_key_sha256": "eb6e162520f7d84d85b6b789ac26ebce9b7d64c7043abacdd1369ddca0df5876",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_8909952787",
+      "event_key_sha256": "a3c642995ea470403bb53130aa99c0e6baa0f42903bf696f7319b24a30b4be58",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_8909952787",
+      "event_key_sha256": "6220aa67f52be42addd26f35af8ad4c7b8b9c3c2a65d95332593f6c16de3b2d3",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_12058600565",
+      "event_key_sha256": "f9d526a7a806697d48cdfff8ad33a8a2eb8022f1cb0577bcba86b577822d56be",
+      "queries_reused": 30
+    },
+    {
+      "goal": "node_12058600565",
+      "event_key_sha256": "3a22875048238332e4211f6b7617b9a93ee1fb21067e295494ef34093b22349a",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_12058600565",
+      "event_key_sha256": "32e90ebe03d79c025fb45409d637df9d52a9444a8a544cc71757850c2ad8f4e8",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_12058600565",
+      "event_key_sha256": "15685b1e021e1f0f82abe5e618a99b3cd51410fd80ba68e10e4726a55dfd29c8",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_12058600565",
+      "event_key_sha256": "788cb0d6b307245a5daf652ced39cdeef7dac81b07f68cd34ae4bd0a99e7c060",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_12058600565",
+      "event_key_sha256": "e17932f899233787415ef124df3b0b4f628a83b54543daa713b010bdc3fe405c",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_12058600565",
+      "event_key_sha256": "e4711dea569a57d1404e1afe2a3d2d5ce27538cf52c4a2aa9ad8bd4b9f7d2736",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_12058600565",
+      "event_key_sha256": "7003199aca22d48260aa5a70fcd1045e64e75679047f750a73210cc8180b8c12",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_12058600565",
+      "event_key_sha256": "25b7d419550549bb1fd0b4aae5a1d336b9b2db6a50275512aa8162a4f7de82aa",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_12058600565",
+      "event_key_sha256": "2b839b245d500f6577df110710efec718f928300d2d6bb88443461b95d563c21",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_12058600565",
+      "event_key_sha256": "069003f6477a99af3fa6f0d7e336b64b40ee14f09d7dedc985a9b73acc96ec84",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_12058600565",
+      "event_key_sha256": "77a9a4c1724600b6c8d72c13d510d86cf6811f08ba210d68bbd2027e29616361",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_12058600565",
+      "event_key_sha256": "5113109a0bb6b314c42b13f26ba3a3ecee8150386ecc56c2f31b8743ab0b3cf8",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_12058600565",
+      "event_key_sha256": "3f9c20659945998faadef4386fb5f89bee763b4841c72fd28f2851ebcba2f099",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_12058600565",
+      "event_key_sha256": "bc30dba20711d8c0226b5fdec2f0569f9e575fc8dad591973c2ccd358b9d8608",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_12058600565",
+      "event_key_sha256": "de9020325cc8619e9a0a388476597bdd59a874d8580409ceb6ea4df68d9f469d",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_12058600565",
+      "event_key_sha256": "9f46680013cd537a09b227be117f7d78fe49aca7fbf0988c65cb330e747e90f8",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_12058600565",
+      "event_key_sha256": "b42efa01a2689c2c2933c4ad265479a02372495391faa545555c06e671a9a9c1",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_12058600565",
+      "event_key_sha256": "7001efbe0dcbddfd082a3dafd8895cd362d53dd7b2dd1813ea748fd80924bb00",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_12058600565",
+      "event_key_sha256": "bde32b2c6a659bf65b2fd78d345b55d6f82ffa09bb01d7581a0fa43816025ff5",
+      "queries_reused": 3
+    },
+    {
+      "goal": "node_12058600565",
+      "event_key_sha256": "dafafa2e8e80ceff39f7d2ff750d8be409fdb81b29b214a9d91659b5dc321bec",
+      "queries_reused": 3
+    }
+  ],
+  "limitations": [
+    "Reference experiment only; not part of D05's timed algorithm matrix.",
+    "Warm time includes lookup plus full route reconstruction, not lookup-only.",
+    "Cold time includes one static reverse-index build, event-tree builds and all warm queries.",
+    "A tree is reusable only for the exact destination and identical directed slow/closed event sets.",
+    "Only three repeats per frozen OD/scenario are available; do not extrapolate reuse depth to a production workload.",
+    "Memory is tracemalloc Python allocation, not full process RSS."
+  ]
+}

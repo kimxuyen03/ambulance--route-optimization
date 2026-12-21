@@ -1,0 +1,181 @@
+{
+  "status": "PASS",
+  "task": "D06",
+  "generated_at_utc": "2026-12-21T07:15:15.381659+00:00",
+  "plot_count": 8,
+  "png_count": 8,
+  "pdf_count": 8,
+  "png_dpi": 300,
+  "matplotlib_version": "3.11.2",
+  "numpy_version": "2.5.5",
+  "p95_method": "nearest rank",
+  "source_checksums": {
+    "main_algorithm_summary.csv": "aab11a9af5fad28fba90e88a3a3d17b93d396b99a13d291f2eef9a07d83a30e7",
+    "main_scenario_summary.csv": "ed2942d625f44ffb0bb165deb7bb25b6934651b2f792a732a7837976ce86da8c",
+    "rq2_summary.csv": "5fdf5d7035468542120f25e516b7a09f3058e9898dbf82f4f2823f1bf7e9c439",
+    "ml_prediction_summary.csv": "3fe414a965cf66a816ed09184b526ad328ce14df64c69b98ce9edf9122a33265",
+    "ml_overhead_summary.csv": "690dd867bc5fd9ab627dc8a2632ce25feff5e74452092423a330b85e5c713dfa",
+    "cache_reference_summary.csv": "e9736a01d5f28af6b9829409e905fdfad116f097093b686fe8c5dbde6f7f0028"
+  },
+  "source_validation_checksums": {
+    "main_summary_validation.json": "a6673b5757bb3a2f72bb715b7efebaac9db4f0e497bcbc20f9f4ffe3459008c7",
+    "supplementary_summary_validation.json": "0ef4016331922f4ae04c225b15fa93ca3b4964636861a4e015013ba996bd05b6"
+  },
+  "plot_script_sha256": "c2b8c5dae228b23fb2ece79370e5ef77d023f1b6583d784a59fc837609b71e03",
+  "main_results_modified": false,
+  "cache_reference_separate": true,
+  "figures": [
+    {
+      "plot_id": "P01",
+      "description": "Median and P95 end-to-end query runtime",
+      "source_files": [
+        "main_algorithm_summary.csv"
+      ],
+      "outputs": [
+        {
+          "file": "plots/P01_query_runtime.png",
+          "sha256": "ef599078cd682eccda784aeb43da452d86f17e6a8d28cc9f7efa7e7b37e17994",
+          "size_bytes": 98757
+        },
+        {
+          "file": "plots/P01_query_runtime.pdf",
+          "sha256": "11b84ca3818008a179d8883c5154973c29d2d1fe27a94951fb9acb27f51e5726",
+          "size_bytes": 21995
+        }
+      ]
+    },
+    {
+      "plot_id": "P02",
+      "description": "Mean and P95 node expansions",
+      "source_files": [
+        "main_algorithm_summary.csv"
+      ],
+      "outputs": [
+        {
+          "file": "plots/P02_node_expansions.png",
+          "sha256": "6652ab744fa8de4dc67d9b4f9fef9af6e2127277479ef7ef56c78a842786e700",
+          "size_bytes": 94533
+        },
+        {
+          "file": "plots/P02_node_expansions.pdf",
+          "sha256": "30650dc4292ad3a9496fe77b786f636ea8db210cf157117c7820a399f5ae6450",
+          "size_bytes": 21576
+        }
+      ]
+    },
+    {
+      "plot_id": "P03",
+      "description": "Median ETA and empirical optimality gaps",
+      "source_files": [
+        "main_algorithm_summary.csv"
+      ],
+      "outputs": [
+        {
+          "file": "plots/P03_eta_and_gap.png",
+          "sha256": "58c97d2e63b06e2e6355b15742a6916c70e7a590949bd822aca0ce377a15a243",
+          "size_bytes": 178967
+        },
+        {
+          "file": "plots/P03_eta_and_gap.pdf",
+          "sha256": "e9105f95dbf0ccf588d4d462bbcbfb122447f811f5167975b8b58ea4bb194fe4",
+          "size_bytes": 24156
+        }
+      ]
+    },
+    {
+      "plot_id": "P04",
+      "description": "Median query runtime across traffic scenarios",
+      "source_files": [
+        "main_scenario_summary.csv"
+      ],
+      "outputs": [
+        {
+          "file": "plots/P04_scenario_runtime.png",
+          "sha256": "f1c7d128a9662b195bb2923f039c3c09b31421fc2828bbe9ad726aa5fccc2e0f",
+          "size_bytes": 121866
+        },
+        {
+          "file": "plots/P04_scenario_runtime.pdf",
+          "sha256": "6605d5939b701335f13030c13a6664869df7a29f9a16857a75ebcfecda5b0d7a",
+          "size_bytes": 23865
+        }
+      ]
+    },
+    {
+      "plot_id": "P05",
+      "description": "RQ2 paired time and distance comparison",
+      "source_files": [
+        "rq2_summary.csv"
+      ],
+      "outputs": [
+        {
+          "file": "plots/P05_rq2_comparison.png",
+          "sha256": "37ae861858201ffb796facc444b8993b077061b56bf4546ded5988366895cc79",
+          "size_bytes": 147342
+        },
+        {
+          "file": "plots/P05_rq2_comparison.pdf",
+          "sha256": "7ea900715b9044f4cc07411d161e333929dd25093028c660517d16cc8677d3c7",
+          "size_bytes": 15843
+        }
+      ]
+    },
+    {
+      "plot_id": "P06",
+      "description": "ML and geographic heuristic prediction metrics",
+      "source_files": [
+        "ml_prediction_summary.csv"
+      ],
+      "outputs": [
+        {
+          "file": "plots/P06_ml_prediction.png",
+          "sha256": "42cd00f3a2fc37373daa0f2f60d6ecf12e59344df4ec6eab0d678c1a289ba32d",
+          "size_bytes": 144881
+        },
+        {
+          "file": "plots/P06_ml_prediction.pdf",
+          "sha256": "69afb60d9d849f8d3ff538e08385991222d6351951697ced78d54b2286ac8bbf",
+          "size_bytes": 23076
+        }
+      ]
+    },
+    {
+      "plot_id": "P07",
+      "description": "ML inference overhead and cache accounting",
+      "source_files": [
+        "ml_overhead_summary.csv"
+      ],
+      "outputs": [
+        {
+          "file": "plots/P07_ml_overhead.png",
+          "sha256": "43acfca2443eaf4712c93c801a85c04eaf44c368589c3f1032bd65fcf6367b9c",
+          "size_bytes": 169634
+        },
+        {
+          "file": "plots/P07_ml_overhead.pdf",
+          "sha256": "332473f21cab6a5beca24d06bfa79f8c8d97a590318a305bd287689ef1e0827e",
+          "size_bytes": 18350
+        }
+      ]
+    },
+    {
+      "plot_id": "P08",
+      "description": "Independent reverse-Dijkstra cache reference",
+      "source_files": [
+        "cache_reference_summary.csv"
+      ],
+      "outputs": [
+        {
+          "file": "plots/P08_reverse_cache_reference.png",
+          "sha256": "15b4413ca625f0eec969aee9e48896421872c0e25faf3a3457d64bf7e5bc4c7d",
+          "size_bytes": 141061
+        },
+        {
+          "file": "plots/P08_reverse_cache_reference.pdf",
+          "sha256": "3424b57bb71eff43c1b19440934f26ea72dbc71ae51d135e3889ad9f8a5e16f8",
+          "size_bytes": 18391
+        }
+      ]
+    }
+  ]
+}

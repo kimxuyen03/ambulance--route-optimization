@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "task": "D06",
+  "input_manifest_sha256": "81470ef3765073564e1e5d5c99caf486aa5005b06b6b1110f93e25ccb116d494",
+  "source_raw_sha256": "92dfa1a157ec0b4c40efafc0592621330168d66364404d69dc0537d7923af4dc",
+  "a04_validation_sha256": "5b90d19c09cfaf867d30bf0c206665c91586f1df75e2114e5673f5a55cb1a401",
+  "total_main_runs": 1350,
+  "reachable_runs": 1305,
+  "no_route_runs": 45,
+  "error_runs": 0,
+  "algorithm_summary_rows": 5,
+  "scenario_summary_rows": 15,
+  "a04_statistical_comparisons": 240,
+  "p95_method": "nearest_rank",
+  "output_checksums": {
+    "main_algorithm_summary.csv": "aab11a9af5fad28fba90e88a3a3d17b93d396b99a13d291f2eef9a07d83a30e7",
+    "main_scenario_summary.csv": "ed2942d625f44ffb0bb165deb7bb25b6934651b2f792a732a7837976ce86da8c"
+  }
+}

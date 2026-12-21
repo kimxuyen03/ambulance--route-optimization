@@ -1,0 +1,22 @@
+{
+  "task": "D06",
+  "status": "PASS",
+  "input_manifest_sha256": "81470ef3765073564e1e5d5c99caf486aa5005b06b6b1110f93e25ccb116d494",
+  "main_summary_validation_sha256": "a6673b5757bb3a2f72bb715b7efebaac9db4f0e497bcbc20f9f4ffe3459008c7",
+  "rq2_summary_rows": 4,
+  "prediction_summary_rows": 2,
+  "ml_overhead_summary_rows": 4,
+  "cache_reference_summary_rows": 47,
+  "prediction_samples": 87,
+  "ml_overhead_runs": 270,
+  "cache_reference_run_id": "50636447927",
+  "cache_reference_separate": true,
+  "cache_memory_measurement": "tracemalloc Python allocations",
+  "no_cache_disabled_ml_control": true,
+  "output_checksums": {
+    "rq2_summary.csv": "5fdf5d7035468542120f25e516b7a09f3058e9898dbf82f4f2823f1bf7e9c439",
+    "ml_prediction_summary.csv": "3fe414a965cf66a816ed09184b526ad328ce14df64c69b98ce9edf9122a33265",
+    "ml_overhead_summary.csv": "690dd867bc5fd9ab627dc8a2632ce25feff5e74452092423a330b85e5c713dfa",
+    "cache_reference_summary.csv": "e9736a01d5f28af6b9829409e905fdfad116f097093b686fe8c5dbde6f7f0028"
+  }
+}
