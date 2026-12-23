@@ -2,10 +2,12 @@ from fastapi import FastAPI
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.exceptions import RequestValidationError
 from fastapi.staticfiles import StaticFiles
+from fastapi.middleware.cors import CORSMiddleware
 from pathlib import Path
 import uvicorn
 import asyncio
 import logging
+import os
 from contextlib import asynccontextmanager
 from src.routing import RoadNetwork
 from src.osm_graph import resolve_graph_path
@@ -34,6 +36,25 @@ async def lifespan(app):
 
 
 app = FastAPI(lifespan=lifespan)
+
+# The deployed Vite frontend has a different origin from this API.
+# Set CORS_ORIGINS on the hosting platform to the exact frontend URL(s),
+# separated by commas. Local Vite ports remain allowed for development.
+allowed_origins = [
+    origin.strip()
+    for origin in os.getenv(
+        "CORS_ORIGINS",
+        "http://localhost:5173,http://localhost:5174,http://127.0.0.1:5173,http://127.0.0.1:5174",
+    ).split(",")
+    if origin.strip()
+]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=allowed_origins,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type"],
+)
 
 
 @app.exception_handler(RequestValidationError)
