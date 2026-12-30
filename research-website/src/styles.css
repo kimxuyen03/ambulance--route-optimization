@@ -508,3 +508,231 @@ button{cursor:pointer}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+
+/* Readability pass: larger labels, subsection titles and body copy */
+.topbar-brand>span:last-child{font-size:19px}
+.topbar-brand small{font-size:9px}
+.topbar-center{font-size:10px}
+.topbar-actions>a{font-size:10px}
+.environment-pill{font-size:9px}
+.sidebar{padding:27px 19px 18px}
+.sidebar-label,.sidebar-nav-label{font-size:9px}
+.workspace-chip strong{font-size:15px}
+.workspace-chip small{font-size:9px}
+.sidebar-nav a{font-size:14px;line-height:1.45;padding:13px 10px;grid-template-columns:30px 1fr 14px}
+.sidebar-nav-number{font-size:9px}
+.sidebar-record>strong{font-size:11px}
+.sidebar-record>div span,.sidebar-record>div b{font-size:9px}
+.sidebar-record>small,.sidebar-footer,.sidebar-footer small{font-size:8px}
+.overview-heading h1{font-size:clamp(44px,5vw,68px)}
+.overview-deck{font-size:16px;line-height:1.85;max-width:850px;color:#b4c6d6}
+.overview-meta span{font-size:9px}
+.overview-index>span{font-size:9px}
+.overview-index>strong{font-size:42px}
+.overview-index>small{font-size:9px;line-height:1.7}
+.map-panel-title strong{font-size:10px}
+.map-panel-title small{font-size:8px}
+.map-panel-tools{font-size:8px}
+.map-panel-bottom{font-size:8px;line-height:1.5}
+.inspector-head{font-size:9px}
+.inspector-city span,.inspector-stat span,.inspector-foot>span{font-size:8px}
+.inspector-city strong{font-size:32px}
+.inspector-city small{font-size:11px}
+.inspector-stat{padding:15px 0}
+.inspector-stat span{font-size:9px}
+.inspector-stat strong{font-size:22px}
+.inspector-foot code{font-size:10px}
+.inspector-foot small{font-size:10px;line-height:1.7}
+.inspector-link{font-size:8px}
+.overview-stats-title span{font-size:9px}
+.overview-stats-title small{font-size:8px}
+.overview-stat strong{font-size:32px}
+.overview-stat span{font-size:8px;line-height:1.55}
+.overview-stats-end{font-size:8px}
+.section-heading{grid-template-columns:64px minmax(0,900px);gap:19px;margin-bottom:44px}
+.section-heading-index{font-size:10px}
+.section-heading-copy .eyebrow{font-size:9px}
+.section-heading h2{font-size:clamp(36px,3.7vw,49px);line-height:1.06}
+.section-heading-copy>p:last-child{font-size:16px;line-height:1.85;max-width:850px;color:#a8bacb}
+.challenge-copy>p{font-size:15px;line-height:1.95;color:#afc0d0}
+.research-questions span{font-size:9px}
+.research-questions p{font-size:14px;line-height:1.8}
+.mini-panel-head{font-size:8px}
+.route-sketch-legend span{font-size:9px}
+.method-step{padding:20px 16px;min-height:130px}
+.method-step>span{font-size:10px}
+.method-step h3{font-size:21px;line-height:1.25}
+.method-step p{font-size:13px;line-height:1.85;color:#9db1c3}
+.model-parameters>div{padding:19px}
+.model-parameters span{font-size:8px}
+.model-parameters strong{font-size:22px}
+.model-parameters p{font-size:11px;line-height:1.7}
+.algorithm-console-head{font-size:8px}
+.algorithm-record{padding:22px 17px;gap:17px}
+.algorithm-number{font-size:10px}
+.algorithm-record-name h3{font-size:25px}
+.algorithm-record-name small{font-size:9px}
+.algorithm-formula{font-size:13px}
+.algorithm-record>p{font-size:13px;line-height:1.85;color:#a5b7c8}
+.finding-primary>span,.finding-secondary>div>span{font-size:8px}
+.finding-primary h3{font-size:29px;line-height:1.2}
+.finding-primary p{font-size:13px;line-height:1.85}
+.finding-secondary strong{font-size:31px}
+.subsection-heading>div>span{font-size:8px}
+.subsection-heading h3{font-size:24px}
+.subsection-heading>small{font-size:8px}
+.scenario-result>span{font-size:13px}
+.scenario-result>span small{font-size:9px}
+.scenario-result>strong{font-size:10px}
+.fine-print{font-size:11px;line-height:1.8}
+.benchmark-heading>div>span{font-size:8px}
+.benchmark-heading h3{font-size:26px}
+.benchmark-heading>small{font-size:9px}
+.benchmark-counts span{font-size:8px}
+.benchmark-counts strong{font-size:31px}
+.benchmark-chart h4{font-size:22px}
+.benchmark-chart>p{font-size:11px}
+.benchmark-bar>span{font-size:11px}
+.benchmark-bar>b{font-size:10px}
+.benchmark-chart>small{font-size:10px;line-height:1.75}
+.benchmark-table-title{font-size:8px}
+.benchmark-table-scroll table{font-size:10px}
+.benchmark-table-scroll thead th{font-size:8px}
+.benchmark-table-scroll tbody td{font-size:9px}
+.benchmark-table-wrap>p{font-size:10px;line-height:1.75}
+.finding-notes article{grid-template-columns:165px .9fr 1.15fr;padding:21px 0}
+.finding-notes article>span{font-size:8px}
+.finding-notes h3{font-size:22px;line-height:1.25}
+.finding-notes p{font-size:13px;line-height:1.9;color:#a9bbcb}
+.ml-diagnostics>div:first-child>span,.validation-record>div:first-child>span{font-size:8px}
+.ml-diagnostics h3,.validation-record h3{font-size:25px;line-height:1.2}
+.ml-diagnostics p,.validation-record p{font-size:13px;line-height:1.9}
+.ml-values span{font-size:11px}
+.ml-values strong{font-size:25px}
+.ml-values small{font-size:10px}
+.validation-record>div:last-child>strong{font-size:23px}
+.simulator-heading>div:first-child>span{font-size:9px}
+.simulator-heading h2{font-size:clamp(36px,3.8vw,48px)}
+.simulator-heading p{font-size:15px;line-height:1.85}
+.simulator-badge{font-size:9px}
+.simulator-warning p{font-size:11px;line-height:1.75}
+.demo-head{font-size:11px}
+.demo-head b{font-size:9px}
+.demo-head .btn{font-size:11px;min-height:38px;padding:9px 12px}
+.demo-form{gap:11px}
+.demo-form h3{font-size:29px;line-height:1.2}
+.demo-form label{font-size:9px;line-height:1.5}
+.demo-form select,.demo-form input{font-size:15px;min-height:51px;padding:12px 13px}
+.demo-form small{font-size:12px;line-height:1.75}
+.demo-form .btn{font-size:14px;min-height:51px}
+.demo-message{font-size:12px;line-height:1.8}
+.try-this b{font-size:18px}
+.try-this span{font-size:12px;line-height:1.8}
+.route-output div{font-size:12px}
+.route-output b{font-size:11px}
+.route-output small{font-size:11px;line-height:1.75}
+.disclaimer{font-size:9px;line-height:1.8}
+.limits-grid article>span{font-size:8px}
+.limits-grid h3{font-size:27px}
+.limits-grid ul{font-size:13px;line-height:1.95;color:#a8bac8}
+.scope-warning p{font-size:12px;line-height:1.8}
+.people-intro>span{font-size:8px}
+.people-intro h3{font-size:32px}
+.people-intro p{font-size:13px;line-height:1.9}
+.people-steps>div>span{font-size:9px}
+.people-steps strong{font-size:19px}
+.people-steps small{font-size:12px;line-height:1.8}
+.team-credits>span{font-size:8px}
+.team-credits p{font-size:clamp(24px,2.9vw,33px)}
+.team-credits small{font-size:11px}
+.sources-grid>div>span{font-size:8px}
+.sources-grid>div>a{font-size:12px;line-height:1.75}
+.sources-grid strong{font-size:12px}
+.sources-grid small{font-size:10px;line-height:1.7}
+.reference-entry strong{font-size:11px}
+.reference-entry p{font-size:11px;line-height:1.75}
+.reference-entry>a,.reference-entry>small{font-size:9px}
+.repro-line>span{font-size:8px}
+.repro-line code{font-size:9px}
+.repro-line a{font-size:8px}
+.copyright-note{font-size:8px;line-height:1.8}
+.site-footer p{font-size:10px;line-height:1.8}
+.site-footer>a:last-child{font-size:8px}
+
+/* OpenStreetMap public tiles: darken the real street map without CARTO API keys */
+.hanoi-leaflet .leaflet-tile{
+  filter:invert(.88) hue-rotate(180deg) brightness(.86) contrast(1.12) saturate(.72);
+}
+.hanoi-leaflet .leaflet-tile-pane{background:#081522}
+
+@media(max-width:1250px){
+  .sidebar-nav a{font-size:13px}
+  .overview-deck{font-size:15px}
+  .section-heading-copy>p:last-child{font-size:15px}
+  .challenge-copy>p{font-size:14px}
+  .method-step h3{font-size:20px}
+  .method-step p{font-size:12px}
+  .algorithm-record-name h3{font-size:23px}
+  .algorithm-record>p{font-size:12px}
+}
+@media(max-width:980px){
+  .sidebar-nav a{font-size:12px}
+  .overview-stat span{font-size:7px}
+  .inspector-stat span{font-size:8px}
+  .inspector-city strong{font-size:28px}
+}
+@media(max-width:760px){
+  .sidebar-nav a{font-size:14px}
+  .overview-deck{font-size:13px;line-height:1.8}
+  .overview-meta span{font-size:7px}
+  .map-panel-title strong{font-size:8px}
+  .map-panel-tools{font-size:6px}
+  .map-panel-bottom{font-size:6px}
+  .inspector-stat span{font-size:8px}
+  .inspector-stat strong{font-size:17px}
+  .section-heading h2{font-size:clamp(29px,7.8vw,40px)}
+  .section-heading-copy>p:last-child{font-size:13px;line-height:1.75}
+  .challenge-copy>p{font-size:12px;line-height:1.85}
+  .research-questions p{font-size:11px}
+  .method-step h3{font-size:18px}
+  .method-step p{font-size:11px}
+  .model-parameters strong{font-size:18px}
+  .algorithm-record-name h3{font-size:20px}
+  .algorithm-record>p{font-size:10px}
+  .finding-primary h3{font-size:23px}
+  .finding-primary p{font-size:11px}
+  .finding-secondary strong{font-size:24px}
+  .subsection-heading h3{font-size:19px}
+  .scenario-result>span{font-size:10px}
+  .fine-print{font-size:9px}
+  .benchmark-heading h3{font-size:20px}
+  .benchmark-counts strong{font-size:24px}
+  .benchmark-chart h4{font-size:19px}
+  .benchmark-bar>span{font-size:9px}
+  .benchmark-bar>b{font-size:8px}
+  .finding-notes h3{font-size:18px}
+  .finding-notes p{font-size:10px}
+  .ml-diagnostics h3,.validation-record h3{font-size:20px}
+  .ml-diagnostics p,.validation-record p{font-size:11px}
+  .simulator-heading h2{font-size:34px}
+  .simulator-heading p{font-size:12px}
+  .demo-form h3{font-size:24px}
+  .demo-form label{font-size:8px}
+  .demo-form select,.demo-form input{font-size:14px;min-height:45px}
+  .demo-form small{font-size:11px}
+  .demo-form .btn{font-size:12px;min-height:46px}
+  .demo-message{font-size:10px}
+  .try-this b{font-size:16px}
+  .try-this span{font-size:10px}
+  .route-output div,.route-output b{font-size:10px}
+  .route-output small{font-size:9px}
+  .limits-grid h3{font-size:22px}
+  .limits-grid ul{font-size:11px}
+  .people-intro h3{font-size:27px}
+  .people-intro p{font-size:11px}
+  .people-steps strong{font-size:16px}
+  .people-steps small{font-size:10px}
+  .sources-grid>div>a{font-size:11px}
+  .sources-grid small{font-size:9px}
+}
