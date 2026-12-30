@@ -1,0 +1,220 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* RouteLab visual cleanup */
+:root{
+  font-family:"Manrope",Arial,sans-serif;
+  --display:"Manrope",sans-serif;
+}
+body{font-family:"Manrope",Arial,sans-serif;font-size:15px;line-height:1.7}
+.topbar-center{font-size:11px;letter-spacing:.04em}
+.topbar-actions>a{font-size:11px}
+.environment-pill{font-size:10px}
+.sidebar-label,.sidebar-nav-label{font-size:10px}
+.sidebar-nav a{font-size:14px;line-height:1.5}
+.sidebar-nav-number{font-size:10px}
+.sidebar-footer{font-size:10px}
+.sidebar-footer small{font-size:9px}
+.eyebrow{font-size:11px;letter-spacing:.08em}
+.overview-heading{display:block;margin-bottom:28px}
+.overview-heading>div:first-child{max-width:920px}
+.overview-heading h1{font-family:var(--display);font-weight:700;letter-spacing:-.045em;line-height:1.03}
+.overview-deck{font-size:17px;line-height:1.8;max-width:860px;color:#b8c8d7}
+
+/* Remove duplicate identifiers and micro-labels that distract from the research. */
+.section-heading-index,
+.map-coordinates,
+.map-note,
+.map-scale,
+.map-panel-bottom,
+.sidebar-record,
+.overview-meta,
+.overview-index,
+.inspector-foot,
+.overview-stats-title,
+.overview-stats-end,
+.benchmark-counts,
+.ml-diagnostics,
+.validation-record,
+.people-steps,
+.repro-line,
+.sources-grid>div:first-child{display:none!important}
+.section-heading{display:block;margin-bottom:38px}
+.section-heading-copy .eyebrow{font-size:11px;margin-bottom:12px}
+.section-heading h2{font:700 clamp(34px,3.5vw,48px)/1.12 var(--display);letter-spacing:-.04em}
+.section-heading-copy>p:last-child{font-size:16px;line-height:1.85;max-width:880px;color:#b0c1d0}
+
+/* Map card: clear frame, larger map area, and a calm header. */
+.network-layout{grid-template-columns:minmax(0,1fr) 265px;gap:18px;align-items:stretch}
+.map-panel{min-width:0;padding:8px;border:1px solid #365a76;border-radius:18px;background:linear-gradient(145deg,#10263b,#0a1a2b);box-shadow:0 18px 50px #00000045,0 0 0 4px #152b3e80;overflow:hidden}
+.map-panel-top{height:56px;padding:0 16px;border:1px solid #2a4d68;border-bottom:0;border-radius:12px 12px 0 0;background:#10243a}
+.map-panel-title strong{font:700 14px/1.3 var(--display);letter-spacing:-.01em;color:#e7f2fb}
+.map-panel-title small{display:none}
+.map-panel-tools{font:11px/1.4 "DM Mono",monospace;letter-spacing:0;color:#9ab5c8}
+.map-viewport{height:490px;border:1px solid #2a4d68;border-radius:0 0 12px 12px;overflow:hidden}
+.hanoi-leaflet .leaflet-control-attribution{font-size:9px}
+.network-inspector{padding:22px;border:1px solid #294760;border-radius:16px;background:#0e2033;box-shadow:0 12px 32px #00000020}
+.inspector-head{font-size:11px;letter-spacing:.05em}
+.inspector-city span,.inspector-stat span{font-size:10px;letter-spacing:.04em}
+.inspector-city strong{font:700 34px var(--display)}
+.inspector-city small{font-size:12px}
+.inspector-stat{padding:17px 0}
+.inspector-stat span{font-size:11px}
+.inspector-stat strong{font:700 22px var(--display)}
+.inspector-link{font-size:10px;letter-spacing:.04em}
+
+/* Keep the overview focused on the four experiment facts. */
+.overview-stats{grid-template-columns:repeat(4,minmax(0,1fr));border-radius:14px;overflow:hidden;margin-top:18px}
+.overview-stat{min-height:92px;padding:16px 22px;display:flex;align-items:center;gap:14px}
+.overview-stat strong{font:700 clamp(29px,3vw,38px) var(--display)}
+.overview-stat span{font-size:10px;line-height:1.55;letter-spacing:.025em;color:#a9bdce}
+
+.challenge-copy>p{font-size:16px;line-height:1.9;color:#b5c5d3}
+.research-questions span{font-size:10px}
+.research-questions p{font-size:15px;line-height:1.8}
+.mini-panel-head,.route-sketch-legend span{font-size:10px}
+.method-step h3{font-size:22px}
+.method-step p{font-size:14px;line-height:1.8}
+.model-parameters span{font-size:10px}
+.model-parameters p{font-size:12px;line-height:1.7}
+.algorithm-console-head{font-size:10px}
+.algorithm-record{padding:24px 20px;gap:20px}
+.algorithm-number{font-size:11px}
+.algorithm-record-name h3{font:700 26px var(--display)}
+.algorithm-record-name small{font-size:11px}
+.algorithm-formula{font-size:14px}
+.algorithm-record>p{font-size:14px;line-height:1.8}
+.finding-primary>span,.finding-secondary>div>span{font-size:10px;letter-spacing:.04em}
+.finding-primary h3{font-size:30px;line-height:1.25}
+.finding-primary p{font-size:14px;line-height:1.8}
+.finding-secondary strong{font:700 32px var(--display)}
+.subsection-heading>div>span,.subsection-heading>small{font-size:10px}
+.subsection-heading h3{font-size:25px}
+.scenario-result>span{font-size:14px}
+.scenario-result>span small{font-size:11px}
+.scenario-result>strong{font-size:12px}
+.fine-print{font-size:13px;line-height:1.8}
+.benchmark-heading>div>span{font-size:10px}
+.benchmark-heading h3{font-size:28px}
+.benchmark-heading>small{font-size:11px}
+.benchmark-chart h4{font-size:23px}
+.benchmark-chart>p{font-size:13px}
+.benchmark-bar>span{font-size:13px}
+.benchmark-bar>b{font-size:12px}
+.benchmark-chart>small{font-size:12px;line-height:1.75}
+.benchmark-table-title{font-size:10px}
+.benchmark-table-scroll table{font-size:12px}
+.benchmark-table-scroll thead th{font-size:10px}
+.benchmark-table-scroll tbody td{font-size:11px}
+.benchmark-table-wrap>p{font-size:12px;line-height:1.75}
+.finding-notes article{grid-template-columns:165px .9fr 1.15fr;padding:23px 0}
+.finding-notes article>span{font-size:10px}
+.finding-notes h3{font-size:23px;line-height:1.3}
+.finding-notes p{font-size:14px;line-height:1.85;color:#b4c4d2}
+.simulator-heading>div:first-child>span{font-size:11px}
+.simulator-heading h2{font-size:clamp(36px,3.9vw,50px)}
+.simulator-heading p{font-size:16px;line-height:1.8}
+.simulator-warning p{font-size:13px;line-height:1.8}
+.demo-head{font-size:13px}
+.demo-head b{font-size:11px}
+.demo-head .btn{font-size:12px;min-height:42px}
+.demo-form h3{font-size:29px}
+.demo-form label{font-size:11px}
+.demo-form select,.demo-form input{font-size:15px;min-height:50px}
+.demo-form small{font-size:13px;line-height:1.75}
+.demo-form .btn{font-size:14px;min-height:50px}
+.demo-message{font-size:13px;line-height:1.8}
+.try-this b{font-size:18px}
+.try-this span{font-size:13px;line-height:1.8}
+.route-output div,.route-output b{font-size:13px}
+.route-output small{font-size:12px;line-height:1.75}
+.disclaimer{font-size:11px;line-height:1.75}
+.limits-grid article>span{font-size:10px}
+.limits-grid h3{font-size:28px}
+.limits-grid ul{font-size:14px;line-height:1.85;color:#b1c1ce}
+.scope-warning p{font-size:13px;line-height:1.8}
+.people-grid{grid-template-columns:minmax(0,1fr)}
+.people-intro>span,.team-credits>span{font-size:10px}
+.people-intro h3{font-size:34px}
+.people-intro p{font-size:15px;line-height:1.85}
+.team-credits p{font-size:clamp(25px,2.9vw,34px)}
+.team-credits small{font-size:13px}
+.sources-grid{grid-template-columns:1.2fr 1fr}
+.sources-grid>div>span{font-size:10px}
+.sources-grid>div>a{font-size:14px;line-height:1.75}
+.sources-grid strong{font-size:14px}
+.sources-grid small{font-size:12px;line-height:1.7}
+.reference-entry strong{font-size:13px}
+.reference-entry p{font-size:12px;line-height:1.75}
+.reference-entry>a,.reference-entry>small{font-size:11px}
+.copyright-note{margin-left:0;font-size:11px;line-height:1.8}
+.site-footer p{font-size:13px;line-height:1.8}
+.site-footer>a:last-child{font-size:10px}
+
+@media(max-width:1250px){
+  .network-layout{grid-template-columns:minmax(0,1fr) 235px}
+  .map-viewport{height:430px}
+}
+@media(max-width:980px){
+  .network-layout{grid-template-columns:1fr}
+  .map-viewport{height:420px}
+  .network-inspector{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+  .inspector-head,.inspector-city,.inspector-rule,.inspector-link{grid-column:1/-1}
+  .inspector-stat{padding:12px 0}
+}
+@media(max-width:760px){
+  body{font-size:14px}
+  .overview-section{padding:25px 18px 22px}
+  .overview-heading h1{font-size:clamp(39px,10vw,56px)}
+  .overview-deck{font-size:15px;line-height:1.8}
+  .network-layout{gap:13px}
+  .map-panel{padding:6px;border-radius:14px}
+  .map-panel-top{height:50px;padding:0 11px}
+  .map-panel-title strong{font-size:12px}
+  .map-panel-tools{font-size:10px}
+  .map-viewport{height:340px}
+  .network-inspector{padding:16px;border-radius:13px}
+  .overview-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .overview-stat{min-height:82px;padding:13px 15px}
+  .overview-stat:nth-child(2n){border-right:0}
+  .overview-stat span{font-size:9px}
+  .research-section{padding:58px 20px}
+  .section-heading h2{font-size:clamp(30px,7.7vw,40px)}
+  .section-heading-copy>p:last-child{font-size:14px;line-height:1.8}
+  .challenge-grid{margin-left:0;grid-template-columns:1fr;gap:20px}
+  .challenge-copy>p{font-size:14px;line-height:1.8}
+  .research-questions p{font-size:13px}
+  .method-step h3{font-size:19px}
+  .method-step p{font-size:12px}
+  .algorithm-record{grid-template-columns:25px 1fr;gap:10px;padding:18px 13px}
+  .algorithm-formula,.algorithm-record>p{grid-column:2}
+  .algorithm-record-name h3{font-size:22px}
+  .algorithm-record>p{font-size:13px}
+  .finding-primary h3{font-size:24px}
+  .finding-primary p{font-size:12px}
+  .finding-secondary strong{font-size:25px}
+  .benchmark-heading h3{font-size:22px}
+  .benchmark-chart h4{font-size:19px}
+  .benchmark-bar>span{font-size:10px}
+  .benchmark-bar>b{font-size:9px}
+  .benchmark-table-scroll table{font-size:10px}
+  .finding-notes article{grid-template-columns:1fr;gap:8px}
+  .finding-notes h3{font-size:19px}
+  .finding-notes p{font-size:12px}
+  .simulator-heading h2{font-size:33px}
+  .simulator-heading p{font-size:13px}
+  .demo-form h3{font-size:23px}
+  .demo-form label{font-size:9px}
+  .demo-form select,.demo-form input{font-size:14px;min-height:45px}
+  .demo-form small{font-size:11px}
+  .demo-message{font-size:11px}
+  .try-this b{font-size:16px}
+  .try-this span{font-size:11px}
+  .limits-grid ul{font-size:12px}
+  .people-intro h3{font-size:27px}
+  .people-intro p{font-size:13px}
+  .sources-grid{grid-template-columns:1fr}
+  .sources-grid>div>a{font-size:12px}
+  .sources-grid small{font-size:11px}
+  .site-footer{padding:20px;flex-wrap:wrap}
+  .site-footer p{font-size:11px}
+}
