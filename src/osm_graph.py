@@ -1,5 +1,6 @@
 """Fetch and cache a routable Hanoi road graph from the Overpass API."""
 import json
+import ijson
 import logging
 import math
 import os
@@ -16,6 +17,7 @@ from src.scenarios import SOURCE_TEST_CASES
 OVERPASS_URL = "https://overpass-api.de/api/interpreter"
 GRAPH_CACHE_NAME = "hanoi-overpass-graph.json"
 GRAPH_CACHE_TTL_SECONDS = 24 * 60 * 60
+FALLBACK_COMPACT_MIN_BYTES = 25 * 1024 * 1024
 HIGHWAY_TYPES = (
     "motorway", "motorway_link", "trunk", "trunk_link", "primary",
     "primary_link", "secondary", "secondary_link", "tertiary",
@@ -168,6 +170,74 @@ def _write_graph(cache_path, graph):
             temporary_path.unlink()
 
 
+
+def _compact_fallback_graph(fallback_path, cache_dir):
+    """Stream the large city map and retain only roads around the three demo cases.
+
+    This keeps the Render Free instance from materializing the full bundled
+    Hanoi JSON graph in memory when the Overpass API is unavailable.
+    """
+    fallback_path = Path(fallback_path)
+    cache_dir = Path(cache_dir)
+    source_stat = fallback_path.stat()
+    compact_path = cache_dir / (
+        f"hanoi-demo-area-{source_stat.st_size}-{source_stat.st_mtime_ns}.json"
+    )
+    if compact_path.exists():
+        return compact_path
+
+    south, west, north, east = _query_bbox()
+    keep_nodes = {}
+    with fallback_path.open("rb") as source:
+        for node in ijson.items(source, "nodes.item", use_float=True):
+            lat = float(node["lat"])
+            lng = float(node["lng"])
+            if south <= lat <= north and west <= lng <= east:
+                keep_nodes[node["id"]] = (lat, lng)
+
+    if not keep_nodes:
+        raise ValueError("Bundled Hanoi map has no nodes around the demo cases")
+
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    temporary_path = None
+    road_count = 0
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=cache_dir,
+            suffix=".json", delete=False,
+        ) as output:
+            temporary_path = Path(output.name)
+            output.write('{"nodes":[')
+            for index, (node_id, (lat, lng)) in enumerate(sorted(keep_nodes.items())):
+                if index:
+                    output.write(",")
+                json.dump(
+                    {"id": node_id, "lat": lat, "lng": lng},
+                    output, separators=(",", ":"),
+                )
+            output.write('],"roads":[')
+            with fallback_path.open("rb") as source:
+                for road in ijson.items(source, "roads.item", use_float=True):
+                    if road.get("from") not in keep_nodes or road.get("to") not in keep_nodes:
+                        continue
+                    if road_count:
+                        output.write(",")
+                    json.dump(road, output, separators=(",", ":"))
+                    road_count += 1
+            output.write("]}")
+        if not road_count:
+            raise ValueError("Bundled Hanoi map has no roads around the demo cases")
+        os.replace(temporary_path, compact_path)
+        logging.info(
+            "Compacted bundled Hanoi map for demo area: %s nodes, %s roads (%.1f MiB)",
+            len(keep_nodes), road_count, compact_path.stat().st_size / (1024 * 1024),
+        )
+        return compact_path
+    finally:
+        if temporary_path is not None and temporary_path.exists():
+            temporary_path.unlink()
+
+
 def resolve_graph_path(cache_dir, fallback_path):
     """Refresh the cached Overpass graph daily, with an explicit local fallback."""
     cache_path = Path(cache_dir) / GRAPH_CACHE_NAME
@@ -185,6 +255,12 @@ def resolve_graph_path(cache_dir, fallback_path):
             )
             return cache_path
         if fallback_path.exists():
+            if fallback_path.stat().st_size >= FALLBACK_COMPACT_MIN_BYTES:
+                compact_path = _compact_fallback_graph(fallback_path, cache_dir)
+                logging.warning(
+                    "Overpass is unavailable; using compacted bundled OSM demo graph: %s", error
+                )
+                return compact_path
             logging.warning(
                 "Overpass is unavailable; using bundled OSM graph: %s", error
             )
