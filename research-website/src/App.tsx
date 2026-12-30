@@ -158,6 +158,7 @@ function App(){
           <div>
             <p className="eyebrow"><span className="signal-dot"/> URBAN MOBILITY / EMERGENCY RESPONSE STUDY</p>
             <h1>Find the route.<br/><em>Save the minutes.</em></h1>
+            <p className="overview-slogan" aria-label="Every second. Every route. Every life."><span>EVERY SECOND.</span><span>EVERY ROUTE.</span><span>EVERY LIFE.</span></p>
             <p className="overview-deck">How should an ambulance move through Hanoi when the shortest road is not the fastest? RouteLab studies pathfinding algorithms under controlled congestion and road-closure scenarios.</p>
             <div className="overview-meta"><span><MapPin size={13}/> HÀ NỘI, VIET NAM</span><span><Database size={13}/> FROZEN OSM SNAPSHOT</span><span><Activity size={13}/> SIMULATED TRAFFIC</span></div>
           </div>
