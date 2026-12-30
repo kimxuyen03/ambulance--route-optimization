@@ -47,11 +47,41 @@ class OsmGraphTests(unittest.TestCase):
                 self.assertEqual(resolve_graph_path(root / "cache", fallback), cached_path)
                 fetch.assert_called_once()
 
-    def test_resolve_graph_uses_bundled_graph_when_overpass_is_unavailable(self):
+    def test_resolve_graph_compacts_large_bundled_graph_when_overpass_is_unavailable(self):
+        graph = {
+            "nodes": [
+                {"id": "a", "lat": 21.0, "lng": 105.0},
+                {"id": "b", "lat": 21.001, "lng": 105.001},
+                {"id": "outside", "lat": 22.0, "lng": 106.0},
+            ],
+            "roads": [
+                {"from": "a", "to": "b", "distance_km": 0.1},
+                {"from": "b", "to": "outside", "distance_km": 1.0},
+            ],
+        }
         with TemporaryDirectory() as directory:
             root = Path(directory)
             fallback = root / "bundled.json"
-            fallback.write_text("{}")
+            fallback.write_text(json.dumps(graph))
+            with (
+                patch("src.osm_graph.FALLBACK_COMPACT_MIN_BYTES", 1),
+                patch("src.osm_graph._query_bbox", return_value=(20.9, 104.9, 21.1, 105.1)),
+                patch("src.osm_graph.fetch_graph", side_effect=URLError("offline")),
+            ):
+                compact = resolve_graph_path(root / "cache", fallback)
+                compact_graph = json.loads(compact.read_text())
+                self.assertNotEqual(compact, fallback)
+                self.assertEqual([node["id"] for node in compact_graph["nodes"]], ["a", "b"])
+                self.assertEqual(compact_graph["roads"], [graph["roads"][0]])
+                self.assertEqual(resolve_graph_path(root / "cache", fallback), compact)
+
+    def test_resolve_graph_uses_small_bundled_graph_when_overpass_is_unavailable(self):
+        graph = {"nodes": [{"id": "a", "lat": 21, "lng": 105}],
+                 "roads": [{"from": "a", "to": "b", "distance_km": 0.1}]}
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            fallback = root / "bundled.json"
+            fallback.write_text(json.dumps(graph))
             with patch("src.osm_graph.fetch_graph", side_effect=URLError("offline")):
                 self.assertEqual(resolve_graph_path(root / "cache", fallback), fallback)
 
