@@ -145,7 +145,7 @@ function App(){
   const maxExpansion=Math.max(...algorithms.map(a=>a.exp));
   return <div className="control-site" id="overview">
     <header className="topbar">
-      <a href="#overview" className="topbar-brand"><span className="brand-symbol"><RouteIcon size={19}/></span><span>ROUTELAB<small>URBAN RESPONSE INTELLIGENCE</small></span></a>
+      <a href="#overview" className="topbar-brand"><span className="brand-symbol"><RouteIcon size={19}/></span><span>ROUTELAB<small>AMBULANCE ROUTE OPTIMIZATION · GROUP 09</small></span></a>
       <div className="topbar-center"><span className="topbar-breadcrumb">RESEARCH NETWORK <b>/</b> HÀ NỘI, VIET NAM</span><span className="topbar-divider"/><span className="topbar-period">COSE202 · GROUP 09</span></div>
       <div className="topbar-actions"><span className="environment-pill"><i/> STUDY ENVIRONMENT</span><a href={repository} target="_blank" rel="noreferrer" aria-label="Open GitHub repository"><Github size={17}/><span>GITHUB</span><ArrowUpRight size={12}/></a><button className="mobile-menu-button" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle menu">{menuOpen?<X size={18}/>:<Menu size={18}/>}</button></div>
     </header>
@@ -285,7 +285,7 @@ function App(){
       </section>
 
       <section className="simulator-section" id="demo">
-        <div className="simulator-heading"><div><span>05 / INTERACTIVE ROUTE SIMULATOR</span><h2>Test the network yourself.</h2><p>Choose a hospital case, select a search method and apply a simulated traffic event. The map displays the route returned by the project API.</p></div><div className="simulator-badge"><Gauge size={18}/><span>HANOI NETWORK<br/>MODELLED CONDITIONS</span></div></div>
+        <div className="simulator-heading"><div><span>05 / INTERACTIVE ROUTE SIMULATOR</span><h2>Route simulation laboratory.</h2><p>Configure a controlled test, run a pathfinding method and inspect the resulting route, distance and estimated travel time on the Hanoi road network.</p></div><div className="simulator-badge"><Gauge size={18}/><span>HANOI NETWORK<br/>MODELLED CONDITIONS</span></div></div>
         <div className="simulator-warning"><ShieldCheck size={16}/><p>Research prototype. Assumed speeds and simulated events only — not live dispatch or a real-time traffic service.</p></div>
         <Demo/>
       </section>
@@ -319,7 +319,7 @@ function App(){
         <p className="copyright-note">Road network and map tiles: © OpenStreetMap contributors · ODbL 1.0. Research conclusions remain limited to the stated graph, cases and simulated conditions.</p>
       </section>
 
-      <footer className="site-footer"><a className="footer-brand" href="#overview"><span className="brand-symbol"><RouteIcon size={17}/></span><span>ROUTELAB<small>URBAN RESPONSE INTELLIGENCE</small></span></a><p>COSE202 · Group 09 · Foreign Trade University<br/>Student research prototype — not an emergency dispatch service.</p><a href={repository} target="_blank" rel="noreferrer">SOURCE REPOSITORY <ArrowUpRight size={12}/></a></footer>
+      <footer className="site-footer"><a className="footer-brand" href="#overview"><span className="brand-symbol"><RouteIcon size={17}/></span><span>ROUTELAB<small>AMBULANCE ROUTE OPTIMIZATION · GROUP 09</small></span></a><p>COSE202 · Group 09 · Foreign Trade University<br/>Student research prototype — not an emergency dispatch service.</p><a href={repository} target="_blank" rel="noreferrer">SOURCE REPOSITORY <ArrowUpRight size={12}/></a></footer>
     </main>
   </div>;
 }
