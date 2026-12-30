@@ -414,3 +414,21 @@ body{font-family:"Manrope",Arial,sans-serif;font-size:15px;line-height:1.7}
   .simulation-empty-result{align-items:flex-start}
   .simulation-controls-heading h3{font-size:20px}
 }
+
+
+/* Overview mission statement */
+.overview-slogan{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:7px 13px;
+  margin:16px 0 0;
+  color:#c0d3df;
+  font:800 clamp(12px,1.08vw,15px)/1.5 "Manrope",sans-serif;
+  letter-spacing:.13em;
+}
+.overview-slogan span:last-child{color:#65d4e2}
+.overview-deck{margin-top:9px}
+@media(max-width:760px){
+  .overview-slogan{gap:5px 9px;margin-top:13px;font-size:10px;letter-spacing:.09em}
+}
