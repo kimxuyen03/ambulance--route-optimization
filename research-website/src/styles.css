@@ -433,3 +433,108 @@ tbody td{font-size:10px}
   .section-head h2{font-size:34px}
   .section-head p{font-size:13px}
 }
+
+
+/* Stronger subsection and reading-copy scale */
+.body-copy p,.questions p{font-size:15px;line-height:1.95;color:#45544a}
+.questions span{font-size:11px}
+.method-steps strong{font-size:18px;line-height:1.3}
+.method-steps p{font-size:14px;line-height:1.9;color:#59665c}
+.technical-notes strong{font-size:21px}
+.technical-notes p{font-size:14px;line-height:1.85;color:#59665c}
+.graph-record strong{font-size:14px}
+.graph-record p{font-size:13px;line-height:1.8;color:#626d63}
+.algorithm-name h3{font-size:31px;line-height:1.12}
+.algorithm-name small{font-size:12px;line-height:1.65}
+.algorithm-description strong{font-size:15px}
+.algorithm-description p{font-size:15px;line-height:1.85;color:#4f5e54}
+.test-total span{font-size:16px}
+.test-breakdown span{font-size:14px}
+.test-breakdown small{font-size:12px;line-height:1.65}
+.method-footnote{font-size:12px;line-height:1.8;color:#667166}
+.review-line strong{font-size:14px}
+.review-line small{font-size:12px;line-height:1.6}
+.result-counts span{font-size:13px}
+.chart-block h3,.limits-columns h3{font-size:29px;line-height:1.12}
+.chart-unit{font-size:10px}
+.result-bar>div{font-size:14px}
+.result-bar>div strong{font-size:12px}
+.chart-block>small{font-size:12px;line-height:1.8}
+.table-caption strong{font-size:25px}
+.table-caption span{font-size:10px}
+table{font-size:12px}
+thead th{font-size:10px}
+tbody td{font-size:11px}
+.table-wrap>p{font-size:11px;line-height:1.8}
+.interpretations article>span{font-size:9px}
+.interpretations h3{font-size:27px;line-height:1.18}
+.interpretations p{font-size:14px;line-height:1.9;color:#4f5e54}
+.rq2-lead h3,.ml-record h3,.validation-record h3{font-size:28px;line-height:1.15}
+.rq2-lead p,.ml-record p,.validation-record p{font-size:14px;line-height:1.9;color:#4f5e54}
+.rq2-data>div>span{font-size:12px}
+.rq2-data>div>strong{font-size:27px}
+.rq2-data>p{font-size:11px;line-height:1.8}
+.ml-values span{font-size:12px}
+.ml-values strong{font-size:27px}
+.ml-values small{font-size:11px}
+.validation-record>div:nth-child(2)>strong{font-size:23px}
+.limits-columns h3{font-size:28px}
+.limits-columns ul{font-size:14px;line-height:1.95;color:#4f5e54}
+.scope-note{font-size:12px;line-height:1.85;color:#59665c}
+.team-journal strong{font-size:24px;line-height:1.2}
+.team-journal p{font-size:13px;line-height:1.85;color:#59665c}
+.contributors p{font-size:29px;line-height:1.35}
+.contributors small{font-size:12px}
+.source-columns>div>a{font-size:13px;line-height:1.7}
+.source-columns>div>a small{font-size:11px;line-height:1.7}
+.reference-item strong{font-size:12px}
+.reference-item span,.reference-item small{font-size:11px;line-height:1.75}
+.repro-line code,.repro-line a{font-size:11px}
+
+@media(max-width:1000px){
+  .algorithm-name h3{font-size:28px}
+  .interpretations h3{font-size:25px}
+}
+@media(max-width:760px){
+  .body-copy p,.questions p{font-size:14px;line-height:1.85}
+  .method-steps strong{font-size:17px}
+  .method-steps p,.technical-notes p,.graph-record p{font-size:13px}
+  .algorithm-name h3{font-size:26px}
+  .algorithm-name small{font-size:11px}
+  .algorithm-description strong{font-size:14px}
+  .algorithm-description p{font-size:13px;line-height:1.8}
+  .test-breakdown span{font-size:13px}
+  .test-breakdown small{font-size:11px}
+  .method-footnote{font-size:11px}
+  .review-line strong{font-size:13px}
+  .review-line small{font-size:11px}
+  .result-counts span{font-size:11px}
+  .chart-block h3,.limits-columns h3{font-size:25px}
+  .result-bar>div{font-size:13px}
+  .result-bar>div strong{font-size:11px}
+  .chart-block>small{font-size:11px}
+  .table-caption strong{font-size:22px}
+  .table-caption span{font-size:9px}
+  table{font-size:11px}
+  thead th{font-size:9px}
+  tbody td{font-size:10px}
+  .table-wrap>p{font-size:10px}
+  .interpretations h3{font-size:24px}
+  .interpretations p,.rq2-lead p,.ml-record p,.validation-record p{font-size:13px;line-height:1.8}
+  .rq2-lead h3,.ml-record h3,.validation-record h3{font-size:25px}
+  .rq2-data>div>span,.ml-values span{font-size:11px}
+  .rq2-data>div>strong,.ml-values strong{font-size:23px}
+  .limits-columns ul{font-size:13px;line-height:1.85}
+  .scope-note{font-size:11px}
+  .team-journal strong{font-size:21px}
+  .team-journal p{font-size:12px}
+  .contributors p{font-size:22px}
+  .contributors small{font-size:11px}
+  .source-columns>div>a{font-size:12px}
+  .source-columns>div>a small,.reference-item span,.reference-item small{font-size:10px}
+}
+@media(max-width:420px){
+  .body-copy p,.questions p,.method-steps p,.algorithm-description p,.interpretations p,.limits-columns ul{font-size:13px}
+  .algorithm-name h3{font-size:24px}
+  .section-head p{font-size:13px}
+}
