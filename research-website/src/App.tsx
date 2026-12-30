@@ -66,7 +66,7 @@ function HanoiMap(){
     </div>
     <div className="map-viewport">
       <MapContainer center={[21.0285,105.8542]} zoom={12} scrollWheelZoom={false} className="hanoi-leaflet">
-        <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>' url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"/>
+        <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>' url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"/>
         <CircleMarker center={[21.0285,105.8542]} radius={8} pathOptions={{color:"#d8fbff",weight:2,fillColor:"#55d8e7",fillOpacity:.95}}/>
         <CircleMarker center={[21.0126,105.8678]} radius={4} pathOptions={{color:"#bdeaf1",weight:1,fillColor:"#438cf3",fillOpacity:.9}}/>
       </MapContainer>
