@@ -1,0 +1,263 @@
+{
+  "task": "D07",
+  "status": "PASS",
+  "verified_at_utc": "2027-01-01T03:33:25.872711+00:00",
+  "gate_decision": "GO",
+  "dataset_repository": {
+    "status": "PASS",
+    "repo_id": "NgocMinh1107/hanoi-ambulance-routing-dataset",
+    "repo_type": "dataset",
+    "url": "https://huggingface.co/datasets/NgocMinh1107/hanoi-ambulance-routing-dataset",
+    "revision": "feef9bcbcb9e6580b79fa58010d8bae8e9327e06",
+    "revision_url": "https://huggingface.co/datasets/NgocMinh1107/hanoi-ambulance-routing-dataset/tree/feef9bcbcb9e6580b79fa58010d8bae8e9327e06",
+    "private": true,
+    "payload_files_verified": 29,
+    "checksum_manifest_verified": true,
+    "additional_remote_files": [
+      ".gitattributes"
+    ],
+    "files": {
+      "README.md": {
+        "sha256": "31e4452b3791315d909d66743a04d08cfc091448e2460c391f4e15005e356810",
+        "size_bytes": 7719,
+        "status": "PASS"
+      },
+      "cases.json": {
+        "sha256": "55fcdbf1caf900b848e1c2085010716e9bfa330ba6327cd25f42aaaa98012f52",
+        "size_bytes": 4979,
+        "status": "PASS"
+      },
+      "d03_protocol_validation.json": {
+        "sha256": "32625314c7bafb72c042b2b2a9465fa1825b9d0de3031fb32b3e3efc0a295dac",
+        "size_bytes": 1232,
+        "status": "PASS"
+      },
+      "event_manifest.json": {
+        "sha256": "d560b234054526db3147e5d555adf44580053ff590d8963e949328e33f99bd88",
+        "size_bytes": 22103,
+        "status": "PASS"
+      },
+      "experiment_config.json": {
+        "sha256": "e53ade9436bf4d968de909505cb98f6d9483e438fce8634959295b9ce6d1eefd",
+        "size_bytes": 915,
+        "status": "PASS"
+      },
+      "hanoi-road-graph.json": {
+        "sha256": "7a160ba119536bc9095976a6ed552ffb5618f334f2ea13b207da593267bda1b0",
+        "size_bytes": 13770058,
+        "status": "PASS"
+      },
+      "hospital_manifest.json": {
+        "sha256": "5521ac3b51be9104b6105141093aabcc91f837a2fbfab02dff7ea2f881b0ad2e",
+        "size_bytes": 5039,
+        "status": "PASS"
+      },
+      "hospital_sources.json": {
+        "sha256": "f1752dbc8d877ef8c76f4c1394c05caadc3170b33e80c49f8a951ed056673d96",
+        "size_bytes": 5138,
+        "status": "PASS"
+      },
+      "label_manifest.json": {
+        "sha256": "e817c9495e887b95b4cec7c10701072bd9f05df21b58c1c5e50f999b54823214",
+        "size_bytes": 12599,
+        "status": "PASS"
+      },
+      "label_validation.json": {
+        "sha256": "5c382f530b0748b4d577486e577616640f05307963d99634038aa149448a94a5",
+        "size_bytes": 588,
+        "status": "PASS"
+      },
+      "metadata.approved.json": {
+        "sha256": "3f18f8253936d33b35b1a37817eea8ebb9270b9e9f4503e8f814a7d546fd4c8f",
+        "size_bytes": 2867,
+        "status": "PASS"
+      },
+      "metadata.json": {
+        "sha256": "7d2b8fbfe317ca6a81a6a9cb803a2bb4b5da4b2cb4880115b87e4615e674a14a",
+        "size_bytes": 2692,
+        "status": "PASS"
+      },
+      "ml_event_manifest.json": {
+        "sha256": "c38216d103ccccb1ae2b060738dab45529e789edff2f22df48644bd416089104",
+        "size_bytes": 8903,
+        "status": "PASS"
+      },
+      "ml_protocol_config.json": {
+        "sha256": "d4ac3ed406e30024b9f00a269ff7711fbc10e55fe5d0447acb8f27198570f5ea",
+        "size_bytes": 1130,
+        "status": "PASS"
+      },
+      "ml_reference_cases.json": {
+        "sha256": "ecf90f1811ad0869909f9b0f8f9a4839a33ed4b9947664fd397f5bc1bd82fa16",
+        "size_bytes": 5536,
+        "status": "PASS"
+      },
+      "ml_scenarios.json": {
+        "sha256": "624efde3596be229d026d35c367f3829358305cdc6bef6c585882ec68cc8e0a5",
+        "size_bytes": 26733,
+        "status": "PASS"
+      },
+      "ml_split_manifest.json": {
+        "sha256": "276260d76948a34ccd0834f3d75312e6e5e1ddf985e9fdefc4f0c00b190696da",
+        "size_bytes": 4120,
+        "status": "PASS"
+      },
+      "od_manifest.json": {
+        "sha256": "01c8b8cb61cf2d678e3aac9930f178d55817b80b9e6f8bd950ae46cf22b411a9",
+        "size_bytes": 1194,
+        "status": "PASS"
+      },
+      "protocol_feature_data_manifest.json": {
+        "sha256": "a0f0b2a772ceb99f540a4bf55ea33f981055e1e71bf6894d9e985cb12bf2cc8e",
+        "size_bytes": 1402,
+        "status": "PASS"
+      },
+      "protocol_feature_manifest.json": {
+        "sha256": "8bc3f282c6a42753974ba2cf847da1596180a0b4986c50dcd40966c40d140802",
+        "size_bytes": 1479,
+        "status": "PASS"
+      },
+      "protocol_train_features.csv.gz": {
+        "sha256": "2be0e3caeb500d9db5af16b65a8abebc7f04983e33c957a5899a3bd76754f2bf",
+        "size_bytes": 2190429,
+        "status": "PASS"
+      },
+      "protocol_val_features.csv.gz": {
+        "sha256": "f2cea860ae5c7ffdd2133b00ec6d0eeb802d8f67e56a08624e325ec778f7a274",
+        "size_bytes": 564043,
+        "status": "PASS"
+      },
+      "sampled_train_labels.csv.gz": {
+        "sha256": "a9fd876aa0748960b369e299b8f55f026e115663e94f00ca806ce9eade9acec2",
+        "size_bytes": 819473,
+        "status": "PASS"
+      },
+      "sampled_val_labels.csv.gz": {
+        "sha256": "26ca2a90dcdae3f3bd1bec04d00e0bbf89621bd31aaeddf317111027673f1fb2",
+        "size_bytes": 210555,
+        "status": "PASS"
+      },
+      "sampling_manifest.json": {
+        "sha256": "60d1968d02ac70d36ef60e63c983e87aaf483a36723f52f02d6901cfd9ae9e06",
+        "size_bytes": 31899,
+        "status": "PASS"
+      },
+      "scenarios.json": {
+        "sha256": "1d84f33c06c16e747644d238e769aa378b94aae6f37a82fd75aa09cb88cd4217",
+        "size_bytes": 21333,
+        "status": "PASS"
+      },
+      "test_freeze_manifest.json": {
+        "sha256": "761a6fcdaee2bfb3300a92736b870f97a0dbf14a6ef9a57e331deecccf895025",
+        "size_bytes": 1165,
+        "status": "PASS"
+      },
+      "train_labels.csv.gz": {
+        "sha256": "5629e57db09f5bce8d214a8f6a4e290e5793c6cb51db8fb4096dc2597259f982",
+        "size_bytes": 31779474,
+        "status": "PASS"
+      },
+      "val_labels.csv.gz": {
+        "sha256": "cd9c3b63536bc7d2ccc558c18e41997f8861ecd7d2e26f602c841bc184b1e28d",
+        "size_bytes": 8186257,
+        "status": "PASS"
+      }
+    }
+  },
+  "model_repository": {
+    "status": "PASS",
+    "repo_id": "NgocMinh1107/hanoi-ambulance-routing-ml",
+    "repo_type": "model",
+    "url": "https://huggingface.co/NgocMinh1107/hanoi-ambulance-routing-ml",
+    "revision": "f727454acb3f82de220753f766f4ba713e66d785",
+    "revision_url": "https://huggingface.co/NgocMinh1107/hanoi-ambulance-routing-ml/tree/f727454acb3f82de220753f766f4ba713e66d785",
+    "private": true,
+    "payload_files_verified": 13,
+    "checksum_manifest_verified": true,
+    "additional_remote_files": [
+      ".gitattributes"
+    ],
+    "files": {
+      "README.md": {
+        "sha256": "db7a1d9e385ef1ee0b6bf3b74aec55108976ce678436887f768936056805b6db",
+        "size_bytes": 7284,
+        "status": "PASS"
+      },
+      "d07_runtime_validation.json": {
+        "sha256": "57f681184e03937a451915a5505dc3f0260d73ce520130fab8117628a9fcf95b",
+        "size_bytes": 489,
+        "status": "PASS"
+      },
+      "feature_extractor.py": {
+        "sha256": "ee40c124355650ccfaa0b85d446046c4e078318f29f15226c4a7af252866cdde",
+        "size_bytes": 8001,
+        "status": "PASS"
+      },
+      "feature_manifest.json": {
+        "sha256": "8bc3f282c6a42753974ba2cf847da1596180a0b4986c50dcd40966c40d140802",
+        "size_bytes": 1479,
+        "status": "PASS"
+      },
+      "generate_events.py": {
+        "sha256": "0b40b8112459a87f3bb3bd9abddd7cd235091dfb8ee7faf1fa62645a108d862d",
+        "size_bytes": 7332,
+        "status": "PASS"
+      },
+      "model.joblib": {
+        "sha256": "ce8e59b8e19fe5ec309006a05da8778ebc975073a8c896c031244084c60b5db2",
+        "size_bytes": 85736,
+        "status": "PASS"
+      },
+      "model_schema.json": {
+        "sha256": "cf3d3361b8bf0cf56c0ae25b661db55b225f2fc1d13f73ce5763f20305d326eb",
+        "size_bytes": 5772,
+        "status": "PASS"
+      },
+      "reproducibility_check.json": {
+        "sha256": "60f7e34450c709f07962aff165f86157a905a4f607b575a8f00e5e92cb6fe069",
+        "size_bytes": 1028,
+        "status": "PASS"
+      },
+      "requirements.txt": {
+        "sha256": "5bca6eaf1a262ea90feb08aebdf266ad88141ca3ecce487b0e39374854e43b44",
+        "size_bytes": 97,
+        "status": "PASS"
+      },
+      "runtime_dependencies.json": {
+        "sha256": "2c4c68440a49d9685f7c19b66379144fb66e8461338d83d9f4b75933746d5a97",
+        "size_bytes": 667,
+        "status": "PASS"
+      },
+      "runtime_interface_validation.json": {
+        "sha256": "242b8cc4a5ad1b9ff0afaaf5c69b0697e08e470f382280498db595aaee0bb067",
+        "size_bytes": 1480,
+        "status": "PASS"
+      },
+      "training_summary.json": {
+        "sha256": "d9175b48135a710c8522e5f73e3dfd5d9219623e69a61a655f52dcf57f355b6f",
+        "size_bytes": 4014,
+        "status": "PASS"
+      },
+      "validation_metrics.json": {
+        "sha256": "4169251dbaf9303f75e4f298bdbb8d1bd52ab37043559e50604c83972b852b84",
+        "size_bytes": 1286,
+        "status": "PASS"
+      }
+    }
+  },
+  "total_payload_files_verified": 42,
+  "checksum_manifests_verified": 2,
+  "graph_sha256": "7a160ba119536bc9095976a6ed552ffb5618f334f2ea13b207da593267bda1b0",
+  "model_sha256": "ce8e59b8e19fe5ec309006a05da8778ebc975073a8c896c031244084c60b5db2",
+  "extractor_sha256": "ee40c124355650ccfaa0b85d446046c4e078318f29f15226c4a7af252866cdde",
+  "training_feature_sha256": "2be0e3caeb500d9db5af16b65a8abebc7f04983e33c957a5899a3bd76754f2bf",
+  "validation_feature_sha256": "f2cea860ae5c7ffdd2133b00ec6d0eeb802d8f67e56a08624e325ec778f7a274",
+  "feature_count": 13,
+  "training_samples": 29250,
+  "validation_samples": 7500,
+  "test_od_pairs": 30,
+  "test_scenarios": 90,
+  "downloaded_from_hugging_face": true,
+  "source_artifacts_modified": false,
+  "public_access_review": "pending"
+}

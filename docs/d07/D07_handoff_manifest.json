@@ -1,0 +1,57 @@
+{
+  "dataset_revision": "feef9bcbcb9e6580b79fa58010d8bae8e9327e06",
+  "dataset_url": "https://huggingface.co/datasets/NgocMinh1107/hanoi-ambulance-routing-dataset",
+  "files": {
+    ".gitattributes": {
+      "sha256": "730a35ae3d558080083c3103d9ac8100c3f6561678092abe341701dfa331eb1d",
+      "size_bytes": 29
+    },
+    "D07_hf_verification.json": {
+      "sha256": "0b469bc7114bea6c109d89f77693db443e3e03f7e09c9093589173f90c98cc63",
+      "size_bytes": 9992
+    },
+    "README.md": {
+      "sha256": "df5d384203437b5b6ff650d62b492412f7068bef8c4427c5b1defcdcac0bc762",
+      "size_bytes": 4216
+    },
+    "d07_runtime_validation.json": {
+      "sha256": "57f681184e03937a451915a5505dc3f0260d73ce520130fab8117628a9fcf95b",
+      "size_bytes": 489
+    },
+    "dataset_SHA256SUMS.txt": {
+      "sha256": "16096951e4d16e36867c2cc90a9c5ebe7930f1981341316d853b675cc35f5235",
+      "size_bytes": 2565
+    },
+    "dataset_card.md": {
+      "sha256": "31e4452b3791315d909d66743a04d08cfc091448e2460c391f4e15005e356810",
+      "size_bytes": 7719
+    },
+    "model_SHA256SUMS.txt": {
+      "sha256": "8e0f9182ab2a276cc19edcd7b09575412f238230025d8f9243343ae1f24b2d66",
+      "size_bytes": 1139
+    },
+    "model_card.md": {
+      "sha256": "db7a1d9e385ef1ee0b6bf3b74aec55108976ce678436887f768936056805b6db",
+      "size_bytes": 7284
+    },
+    "requirements.txt": {
+      "sha256": "5bca6eaf1a262ea90feb08aebdf266ad88141ca3ecce487b0e39374854e43b44",
+      "size_bytes": 97
+    },
+    "runtime_dependencies.json": {
+      "sha256": "2c4c68440a49d9685f7c19b66379144fb66e8461338d83d9f4b75933746d5a97",
+      "size_bytes": 667
+    },
+    "verify_d07_hf_release.py": {
+      "sha256": "c02922632b880e8027ec5e42eee130dcf4404932d2f10c983cb2128b769faa81",
+      "size_bytes": 8722
+    }
+  },
+  "model_revision": "f727454acb3f82de220753f766f4ba713e66d785",
+  "model_url": "https://huggingface.co/NgocMinh1107/hanoi-ambulance-routing-ml",
+  "payload_files": 11,
+  "public_access_review": "pending",
+  "status": "PASS",
+  "task": "D07",
+  "technical_verification": "PASS"
+}

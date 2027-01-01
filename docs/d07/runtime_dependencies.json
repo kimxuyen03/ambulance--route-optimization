@@ -1,0 +1,19 @@
+{
+  "external_packages": {
+    "joblib": "1.6.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.8.0"
+  },
+  "extractor_sha256": "ee40c124355650ccfaa0b85d446046c4e078318f29f15226c4a7af252866cdde",
+  "local_dependencies": {
+    "generate_events.py": "0b40b8112459a87f3bb3bd9abddd7cd235091dfb8ee7faf1fa62645a108d862d"
+  },
+  "model_sha256": "ce8e59b8e19fe5ec309006a05da8778ebc975073a8c896c031244084c60b5db2",
+  "original_artifacts_modified": false,
+  "python_version": "3.13.14",
+  "requirements_sha256": "5bca6eaf1a262ea90feb08aebdf266ad88141ca3ecce487b0e39374854e43b44",
+  "status": "PASS"
+}
